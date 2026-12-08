@@ -9,10 +9,10 @@ Extensión para navegadores Chromium (Chrome, Edge, Brave, Vivaldi, Opera) que b
 
 ## Instalación (2 minutos)
 
-1. Descarga este repositorio (botón **Code → Download ZIP**) y descomprímelo. Guarda la carpeta en un sitio fijo (si la borras o la mueves, la extensión deja de funcionar).
+1. Descarga `centinela-vX.Y.Z.zip` de la última [release](https://github.com/andrefgv97/centinela/releases/latest) y descomprímelo. Guarda la carpeta en un sitio fijo (si la borras o la mueves, la extensión deja de funcionar).
 2. Abre `chrome://extensions` (en Edge: `edge://extensions`, en Brave: `brave://extensions`).
 3. Activa **Modo de desarrollador** (interruptor arriba a la derecha; en Edge, abajo a la izquierda).
-4. Pulsa **Cargar descomprimida** y elige la carpeta `extension` (la que contiene `manifest.json`).
+4. Pulsa **Cargar descomprimida** y elige la carpeta descomprimida (la que contiene `manifest.json`).
 5. Fija el icono rojo en la barra (icono de pieza de puzle → chincheta).
 
 Listo. El número sobre el icono indica cuántas peticiones se bloquearon en la pestaña.
@@ -54,3 +54,9 @@ AUDITORIA.md        informe de auditoría
 ## Licencias de las listas
 
 EasyList y EasyPrivacy son obra de los autores de EasyList (https://easylist.to) y se distribuyen bajo doble licencia GPLv3 o Creative Commons BY-SA 3.0. Las copias en `listas/` y las reglas derivadas en `extension/reglas/` y `extension/cosmetico.css` mantienen esa licencia.
+
+## Publicar una nueva versión
+
+1. Cambia `"version"` en `extension/manifest.json` (por ejemplo `1.1.0`) y súbelo a `main`.
+2. Crea y sube la etiqueta con el mismo número: `git tag v1.1.0 && git push origin v1.1.0`.
+3. GitHub Actions comprueba que la versión coincide y que no hay llamadas de red, empaqueta la carpeta `extension` y publica la release con el zip y su huella SHA-256.
