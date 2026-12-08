@@ -1,0 +1,76 @@
+# Informe de auditoría
+
+Fecha: 8 de diciembre de 2026.
+
+## 1. Qué recursos externos se usan
+
+| Recurso | Origen | Tipo | Uso |
+|---|---|---|---|
+| EasyList | github.com/easylist/easylist (rama `master`, archivos fuente unidos según `easylist.template`) | Texto con reglas, sin código | Bloqueo de anuncios |
+| EasyPrivacy | mismo repositorio, según `easyprivacy.template` | Texto con reglas, sin código | Bloqueo de rastreadores |
+
+Huellas SHA-256 de las copias auditadas (en `listas/SHA256SUMS`):
+
+```
+4450f4d51a7008cf6e4f2828d12723aa8635268aebc1779fd9340fb65b06e25d  easylist.txt     (82.049 líneas)
+8f6462c22a41f4ee7cf4e0a3621da449719aca6eb0344f903e8ba3fe92452527  easyprivacy.txt  (57.738 líneas)
+```
+
+No se usa código de terceros. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. No hay dependencias, bibliotecas ni paso de compilación con paquetes externos.
+
+## 2. Auditoría de las listas
+
+Las listas son datos, no programas. En el navegador no pueden ejecutar nada por sí solas: el riesgo está en ciertas *opciones* de regla que, en otros bloqueadores, sí tienen efectos activos. Se buscaron todas:
+
+| Qué se buscó | EasyList | EasyPrivacy | Riesgo | Decisión |
+|---|---|---|---|---|
+| Scriptlets (`##+js`, `#$#`, `#%#`): inyectan JavaScript en páginas | 0 | 39 | Ejecución de código en webs | **Descartados todos** |
+| Redirecciones (`$redirect`, `$rewrite`) | 7 | 31 | Sustituyen recursos | **Descartadas** |
+| Cabeceras CSP (`$csp`) | 3 | 2 | Modifican la página | **Descartadas** |
+| `$removeparam`, `$replace`, `$header` | 0 | 0 | Modifican peticiones | No presentes; el conversor las rechaza igualmente |
+| Ventanas emergentes (`$popup`) | 2.701 | 0 | No representables en MV3 | Descartadas |
+| Excepciones de página completa (`@@…$document`, `$generichide`) | 727 | 0 | Desactivan todo el bloqueo en una web | **Descartadas** |
+| Excepciones globales (sin dominio) a dominios que la propia lista bloquea | 14 | 38 | Dejan pasar un rastreador en todas las webs | **Descartadas** (lista completa en `informe-conversion.json`) |
+| Direcciones URL de contacto/descarga en comentarios | 40 | 67 | Solo texto informativo | Ignoradas, no generan reglas |
+
+**Resultado: no hay puertas traseras ni telemetría.** Las listas no contienen ningún mecanismo para enviar datos ni para descargar código.
+
+Hallazgos que conviene conocer (no son maliciosos, pero se eliminaron por ir contra el objetivo de privacidad):
+
+- EasyPrivacy incluye 2 scriptlets que **desactivan la señal de privacidad GPC** (`navigator.globalPrivacyControl = false`) en 57 webs (Spotify, X/Twitter, Uber, Vimeo…). Sirven para evitar fallos en esas webs, pero reducen tu privacidad. Esta extensión no ejecuta scriptlets, así que no se aplican.
+- Hay excepciones globales que dejan cargar bibliotecas de analítica en todas partes (por ejemplo `cdn.segment.com/analytics-next/`, `adobedtm.com/launch-`, `ensighten.com`, `pubads.g.doubleclick.net/ssai/`). Se añadieron para evitar roturas. Aquí se descartaron: más privacidad a cambio de que alguna web concreta pueda fallar (para eso está "Pausar en este sitio").
+- Las excepciones que se mantienen (1.309) están limitadas a un sitio concreto, a recursos propios de la web o a dominios que la lista no bloquea (p. ej. captchas). Solo pueden *permitir* una petición, nunca enviar nada.
+
+Conversión resultante: 3.824 reglas de anuncios + 9.322 de rastreadores (las reglas de solo-dominio se agrupan, así que cubren unos 97.000 dominios), más 13.634 selectores CSS genéricos. Solo se generan acciones `block` y `allow`; el conversor no sabe producir redirecciones ni cambios de cabeceras.
+
+## 3. Auditoría del código propio
+
+- Ninguna llamada de red: no hay `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` ni URLs remotas (comprobado con búsqueda en todo `extension/`).
+- Sin `eval`, `new Function` ni código remoto. La política de seguridad del manifiesto lo prohíbe explícitamente: `default-src 'none'; script-src 'self'; connect-src 'none'`, así que aunque alguien añadiera una llamada de red, el navegador la bloquearía en las páginas de la extensión.
+- No guarda datos. El estado (activado, sitios en pausa) lo guarda el propio navegador en las reglas dinámicas; no hay permiso `storage`, ni `tabs`, ni `history`, ni `cookies`, ni `webRequest`.
+- `declarativeNetRequest` hace que sea el navegador quien filtra: el código de la extensión nunca ve tus URLs ni el contenido de las páginas.
+- `activeTab` solo da acceso a la dirección de la pestaña actual cuando abres el panel, para el botón "Pausar en este sitio".
+- El permiso de sitios es opcional y solo se pide si activas "Ocultar huecos". Lo que inyecta es un archivo CSS, no JavaScript.
+
+## 4. Pruebas realizadas
+
+En Chrome 158 (headless) con la extensión cargada:
+
+- Las 13.146 reglas se aceptaron sin errores.
+- Bloqueados: `pagead2.googlesyndication.com`, `ad.doubleclick.net`, `sb.scorecardresearch.com`. Permitido: un dominio normal.
+- "Pausar en este sitio" y "Bloqueo activo" desbloquean y vuelven a bloquear correctamente.
+- Las 13.634 reglas CSS son válidas y ocultan los elementos marcados; se desactivan al apagar el bloqueo.
+- Sin errores de JavaScript en el panel ni en el trabajador de fondo.
+
+## 5. Cómo repetir la auditoría
+
+Con las listas nuevas en `listas/`:
+
+```sh
+grep -cE '#@?(\+js|\$#|%#)' listas/*.txt          # scriptlets (se descartan igual)
+grep -cE '\$.*(redirect|rewrite|csp|removeparam|replace|header)' listas/*.txt
+./construir.sh && cat informe-conversion.json      # qué se descartó y por qué
+grep -rnE 'fetch|XMLHttpRequest|WebSocket|sendBeacon|eval|https?://' extension/*.js extension/*.html
+```
+
+Lo esencial es que el conversor solo genera `block` y `allow`, así que una lista modificada podría como mucho bloquear o permitir peticiones de más, nunca enviar tus datos.

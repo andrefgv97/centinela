@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Centinela</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <img src="iconos/icono32.png" alt="" width="24" height="24">
+  <h1>Centinela</h1>
+</header>
+<main>
+  <label class="fila">
+    <span><strong>Bloqueo activo</strong><small id="estado"></small></span>
+    <input type="checkbox" id="global" role="switch">
+  </label>
+  <label class="fila">
+    <span><strong>Pausar en este sitio</strong><small id="sitio">—</small></span>
+    <input type="checkbox" id="pausa" role="switch">
+  </label>
+  <label class="fila">
+    <span><strong>Ocultar huecos de anuncios</strong><small>Pide permiso de lectura de sitios. Solo aplica CSS, sin código.</small></span>
+    <input type="checkbox" id="cosmetico" role="switch">
+  </label>
+  <p class="nota">Listas locales: EasyList y EasyPrivacy. Esta extensión no hace ninguna conexión propia.</p>
+  <p class="nota">Si cambias algo, recarga la página para verlo.</p>
+</main>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

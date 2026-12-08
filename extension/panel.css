@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; --rojo: #c4202e; }
+body { margin: 0; width: 300px; font: 13px/1.4 system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #8884; }
+h1 { font-size: 15px; margin: 0; }
+main { padding: 4px 12px 10px; }
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #8882; cursor: pointer; }
+.fila span { display: flex; flex-direction: column; }
+small { opacity: .7; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--rojo); flex: none; }
+input:disabled + * , input:disabled { cursor: not-allowed; }
+.nota { font-size: 11px; opacity: .7; margin: 8px 0 0; }
