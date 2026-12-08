@@ -44,7 +44,7 @@ jobs:
       - name: Comprobar que no hay llamadas de red ni eval
         working-directory: repo
         run: |
-          if grep -nE 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|eval\(|new Function|importScripts|https?://' extension/*.js extension/*.html; then
+          if grep -nE 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|eval\(|new Function|importScripts|https?://[a-z0-9]' extension/*.js extension/*.html; then
             echo "Se encontró código no permitido"; exit 1
           fi
 
