@@ -51,6 +51,10 @@ construir.sh        regenera las reglas
 AUDITORIA.md        informe de auditoría
 ```
 
+## Licencia
+
+El código de Centinela (la extensión, el conversor y los scripts) es MIT: puedes usarlo, copiarlo, modificarlo y redistribuirlo, también con fines comerciales, siempre que conserves el aviso de copyright. Se ofrece sin garantía. El texto completo está en [LICENSE](LICENSE). La licencia MIT no cubre las listas ni las reglas que salen de ellas: esas tienen la suya, abajo.
+
 ## Licencias de las listas
 
 EasyList y EasyPrivacy son obra de los autores de EasyList (https://easylist.to) y se distribuyen bajo doble licencia GPLv3 o Creative Commons BY-SA 3.0. Las copias en `listas/` y las reglas derivadas en `extension/reglas/` y `extension/cosmetico.css` mantienen esa licencia.
