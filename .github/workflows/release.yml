@@ -5,6 +5,9 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  # También se puede lanzar a mano desde la pestaña Actions: toma la versión
+  # de manifest.json y crea la etiqueta vX.Y.Z sobre main.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,17 +16,29 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Elegir versión
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            v=$(gh api "repos/$GITHUB_REPOSITORY/contents/extension/manifest.json?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])")
+            echo "TAG=v$v" >> "$GITHUB_ENV"; echo "REF=$GITHUB_SHA" >> "$GITHUB_ENV"
+          else
+            echo "TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"; echo "REF=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Descargar código
         run: |
-          git clone --depth 1 --branch "$GITHUB_REF_NAME" \
-            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" repo
+          git init -q repo && cd repo
+          git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$REF"
+          git checkout -q FETCH_HEAD
 
       - name: Comprobar versión del manifiesto
         working-directory: repo
         run: |
           v=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
-          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
-            echo "manifest.json dice $v pero la etiqueta es $GITHUB_REF_NAME"; exit 1
+          if [ "v$v" != "$TAG" ]; then
+            echo "manifest.json dice $v pero la etiqueta es $TAG"; exit 1
           fi
 
       - name: Comprobar que no hay llamadas de red ni eval
@@ -36,18 +51,18 @@ jobs:
       - name: Empaquetar
         working-directory: repo
         run: |
-          cp -r extension "centinela-$GITHUB_REF_NAME"
-          zip -qr "../centinela-$GITHUB_REF_NAME.zip" "centinela-$GITHUB_REF_NAME"
-          cd .. && sha256sum "centinela-$GITHUB_REF_NAME.zip" > "centinela-$GITHUB_REF_NAME.zip.sha256"
+          cp -r extension "centinela-$TAG"
+          zip -qr "../centinela-$TAG.zip" "centinela-$TAG"
+          cd .. && sha256sum "centinela-$TAG.zip" > "centinela-$TAG.zip.sha256"
 
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          f="centinela-$GITHUB_REF_NAME.zip"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$f" "$f.sha256" --clobber
+          f="centinela-$TAG.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$f" "$f.sha256" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$f" "$f.sha256" --title "Centinela $GITHUB_REF_NAME" --generate-notes
+            gh release create "$TAG" "$f" "$f.sha256" --target "$GITHUB_SHA" --title "Centinela $TAG" --generate-notes
           fi

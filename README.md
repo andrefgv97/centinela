@@ -58,5 +58,5 @@ EasyList y EasyPrivacy son obra de los autores de EasyList (https://easylist.to)
 ## Publicar una nueva versión
 
 1. Cambia `"version"` en `extension/manifest.json` (por ejemplo `1.1.0`) y súbelo a `main`.
-2. Crea y sube la etiqueta con el mismo número: `git tag v1.1.0 && git push origin v1.1.0`.
+2. En GitHub, ve a **Actions → Release → Run workflow** (o sube la etiqueta `v1.1.0` con git).
 3. GitHub Actions comprueba que la versión coincide y que no hay llamadas de red, empaqueta la carpeta `extension` y publica la release con el zip y su huella SHA-256.
