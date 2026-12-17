@@ -29,7 +29,7 @@ Tipografías: descargadas de la revisión `214da10a99e5a6d390cb7465c4bd217f4d3f4
 
 Una prueba (`pruebas/empaquetado.test.js`) comprueba estas huellas antes de cada release: si alguien cambia un archivo de tipografía, la publicación se detiene.
 
-No se usa código de terceros. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. No hay dependencias, bibliotecas ni paso de compilación con paquetes externos. La mascota (el farol), la señal de alto y la filigrana del fondo son dibujos propios.
+No se usa código de terceros. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. No hay dependencias, bibliotecas ni paso de compilación con paquetes externos. La mascota (el centinela, un autómata de latón con un farol por cabeza), la señal de alto de los iconos, la filigrana del fondo, la fibra del papel y la tinta de los sellos son dibujos propios, hechos con código: `extension/dibujos.js`, tres archivos SVG en `extension/imagenes/` que no cargan nada de fuera y `herramientas/iconos.js`, que dibuja los cuatro iconos.
 
 ## 2. Auditoría de las listas
 
@@ -81,7 +81,7 @@ Qué se guarda, y dónde. Todo queda en el navegador (`chrome.storage.local` y l
 | Reglas dinámicas del navegador | Si el bloqueo está activo y los sitios en pausa |
 | `youtube`, `correo` | Sí o no: si cada módulo está encendido |
 | `idioma` | `auto`, `es` o `en` |
-| `ajustes` | Tema, fondo animado sí o no y opacidad de los paneles |
+| `ajustes` | Tema, animaciones (fondo y centinela) sí o no y opacidad de los paneles |
 | `correoLimpios` | Sí o no: si se muestra la línea de «sin alertas» |
 | `correoConfiables` | Las direcciones de correo en las que dijiste confiar (500 como mucho) |
 | `localStorage` de las páginas de la extensión | Una copia del idioma y de los ajustes, para pintar a la primera sin parpadeo |
@@ -159,7 +159,7 @@ Errores de la demo corregidos en la v1.2.0 (cada uno tiene su prueba en `pruebas
 **Las páginas de la extensión** (panel, revisor y práctica).
 
 - Idioma: español o inglés, según el navegador (`navigator.languages`), con cambio manual en Ajustes. La descripción de la extensión usa `_locales`.
-- Accesibilidad: se revisaron contra una lista de unas cien reglas (teclado, foco, lectores de pantalla, zonas de toque, movimiento, contraste, idiomas). La prueba de navegador recorre cada pantalla con el tabulador y comprueba que se llega a todos los controles, que todos enseñan el foco y que sus zonas de toque miden al menos 44 px. Las 25 parejas de color de texto y fondo, de día y de noche, pasan el nivel AA (la menor da 4,68 a 1). El fondo animado se puede apagar y se detiene solo si el sistema pide menos movimiento.
+- Accesibilidad: se revisaron contra una lista de unas cien reglas (teclado, foco, lectores de pantalla, zonas de toque, movimiento, contraste, idiomas). La prueba de navegador recorre cada pantalla con el tabulador y comprueba que se llega a todos los controles, que todos enseñan el foco y que sus zonas de toque miden al menos 44 px. Las parejas de color de texto y fondo, de día y de noche, pasan el nivel AA (la menor da 4,58 a 1). Lo que se mueve sin parar (el fondo y los gestos de reposo del centinela) se apaga con un ajuste y se detiene solo si el sistema pide menos movimiento; en ese caso tampoco se animan la barrera ni los cambios de gesto. Dentro de Gmail y Outlook el aviso no lleva ninguna animación que se repita.
 - Vaciar la lista de remitentes de confianza pide confirmación.
 
 **Límites conocidos.**
@@ -190,7 +190,7 @@ Módulo de YouTube, sobre una página de prueba servida como `www.youtube.com` (
 Módulo Correo seguro (v1.3.0):
 
 - `node --test pruebas/*.test.js`: 58 pruebas. Cubren el motor (27), el corpus de correos (4), el revisor de archivos (11), los textos en los dos idiomas (6), los correos de la práctica (4) y el empaquetado (6: ni red ni `eval`, permisos mínimos, páginas sin código en línea, recursos que existen, tipografías intactas). Se ejecutan también antes de cada release.
-- `node pruebas/e2e/navegador.js`: 118 comprobaciones en un Chromium real con la extensión cargada, sobre páginas servidas como `mail.google.com` y `outlook.live.com` con una política de seguridad estricta. El navegador de la prueba tiene la salida a Internet cortada, y la prueba comprueba además que ninguna página de la extensión pide nada de fuera. Cubre el aviso (veredicto, par Dice/Es, letras rodeadas, clic frenado con botón izquierdo, rueda y teclado, enlace recién llegado, enlace legítimo intacto, tema oscuro, conversación con un dominio parecido, confiar y dejar de confiar, línea discreta, Outlook con Safe Links), el panel (cabe en la ventana del icono, que no puede pasar de 800 × 600), los ajustes, el revisor de archivos y una ronda completa de práctica en los dos idiomas, en escritorio y en celular. Terminó sin errores ni avisos en la consola.
+- `node pruebas/e2e/navegador.js`: 134 comprobaciones en un Chromium real con la extensión cargada, sobre páginas servidas como `mail.google.com` y `outlook.live.com` con una política de seguridad estricta. El navegador de la prueba tiene la salida a Internet cortada, y la prueba comprueba además que ninguna página de la extensión pide nada de fuera. Cubre el aviso (veredicto, par Dice/Es, letras rodeadas, clic frenado con botón izquierdo, rueda y teclado, enlace recién llegado, enlace legítimo intacto, tema oscuro, conversación con un dominio parecido, confiar y dejar de confiar, línea discreta, Outlook con Safe Links), el alto con su barrera (también con movimiento reducido), el panel (cabe en la ventana del icono, que no puede pasar de 800 × 600), los ajustes, el revisor de archivos, una ronda completa de práctica en los dos idiomas, en escritorio y en celular, y los gestos del centinela en cada pantalla (incluido que se queda quieto al apagar las animaciones). Terminó sin errores ni avisos en la consola.
 - Rendimiento: un boletín de 64.000 caracteres con 300 enlaces se analiza en unos 25 ms en la máquina de pruebas; un correo corriente, en menos de 1 ms.
 
 ## 5. Cómo repetir la auditoría

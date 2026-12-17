@@ -13,9 +13,19 @@
   // Tu dirección de mentira, para que el aviso sepa cuál es «tu» dominio.
   document.documentElement.dataset.centinelaPropio = D.propio;
 
-  const farol = P.farol({ cara: true, nivel: "precaucion" });
-  farol.classList.add("vivo");
-  $("farol").replaceWith(farol);
+  $("farol").replaceWith(P.farol({ nivel: "guardia" }));
+  // El centinela del puesto es uno solo: pregunta, reacciona a tu respuesta y
+  // al final da el parte. Su lente y su manómetro enseñan el veredicto del
+  // correo solo cuando ya has respondido; el gesto dice cómo te fue.
+  const guardia = P.centinela({ nivel: "guardia" });
+  guardia.classList.add("vivo");
+  let cita = 0;
+  function gesto(nivel, pose) {
+    cancelAnimationFrame(cita);
+    P.encender(guardia, nivel);
+    // El gesto cambia un cuadro después de colocarlo, para que se vea moverse.
+    cita = requestAnimationFrame(() => P.posar(guardia, pose));
+  }
 
   const dato = (c) => c[L.idioma] || c.es;
   const aciertos = () => [...respuestas.values()].filter((r) => r.bien).length;
@@ -61,7 +71,7 @@
 
   function decision(c) {
     return h("div", { class: "decision" },
-      h("p", { class: "pregunta", id: "pregunta", text: L.t("ronda.pregunta") }),
+      h("div", { class: "habla" }, guardia, h("p", { class: "pregunta dicho", id: "pregunta", text: L.t("ronda.pregunta") })),
       h("div", { class: "botones", role: "group", "aria-labelledby": "pregunta" },
         h("button", { type: "button", class: "boton", text: L.t("ronda.pasar"), onclick: () => responder(c, "pasar") }),
         h("button", { type: "button", class: "boton alto", text: L.t("ronda.alto"), onclick: () => responder(c, "alto") })));
@@ -71,11 +81,12 @@
     const ambas = c.respuesta === "ambas";
     const titulo = ambas ? "dudoso" : r.bien ? "acierto" : c.respuesta === "alto" ? "colado" : "legitimo";
     return h("div", { class: `fallo ${ambas ? "ambas" : r.bien ? "bien" : "mal"}`, id: "fallo", tabindex: "-1" },
-      h("div", null, h("strong", { text: L.t("ronda." + titulo) }), h("p", { text: dato(c).clave })),
+      guardia,
+      h("div", null, h("strong", { class: "sello revela", text: L.t("ronda." + titulo) }), h("p", { text: dato(c).clave })),
       h("button", { type: "button", class: "boton lleno", text: L.t(quedan() ? "ronda.siguiente" : "ronda.verFin"), onclick: siguiente }));
   }
 
-  function abrir(i, enfocar) {
+  function abrir(i, enfocar, recien) {
     terminado = false;
     actual = i;
     const c = D.correos[i], d = dato(c), r = respuestas.get(c.id);
@@ -87,15 +98,16 @@
       ...d.mensajes.map((m) => mensaje(m, !r)),
       r ? fallo(c, r) : decision(c)));
     pintarLista();
-    // Antes de responder el farol no da pistas; después enseña el veredicto.
-    P.encender(farol, r ? c.nivel : "precaucion");
+    // Antes de responder el centinela no da pistas; después enseña el veredicto
+    // y, si acabas de responder, lo celebra o lo lamenta.
+    gesto(r ? c.nivel : "guardia", !r ? "guardia" : c.respuesta === "ambas" ? "atento" : !r.bien ? "pena" : recien ? "celebra" : "guardia");
     if (r) document.dispatchEvent(new CustomEvent("centinela-revisar"));
     if (enfocar) $("asunto").focus();
   }
 
   function responder(c, eligio) {
     respuestas.set(c.id, { eligio, bien: c.respuesta === "ambas" || c.respuesta === eligio });
-    abrir(actual, false);
+    abrir(actual, false, true);
     $("fallo").focus();
   }
 
@@ -119,8 +131,7 @@
     const detenidos = buenos.filter((c) => eligio(c) === "alto").length;
     const fallados = D.correos.map((c, i) => ({ c, i })).filter(({ c }) => respuestas.has(c.id) && !respuestas.get(c.id).bien);
     const [titulo, nivel] = a === N ? ["fin3", "sin-alertas"] : a >= N - 2 ? ["fin2", "precaucion"] : ["fin1", "sospechoso"];
-    const retrato = P.farol({ cara: true, nivel: colados ? "sospechoso" : a === N ? "sin-alertas" : "precaucion" });
-    retrato.classList.add("vivo");
+    gesto(colados ? "sospechoso" : a === N ? "sin-alertas" : "precaucion", colados ? "pena" : a === N && enfocar ? "celebra" : "guardia");
     $("lector").replaceChildren(h("section", { class: `hoja fin n-${nivel}`, "aria-labelledby": "fin-t" },
       h("div", { class: "franja", "aria-hidden": "true" }),
       h("div", { class: "fin-cuerpo" },
@@ -129,7 +140,7 @@
             h("h2", { class: "sello revela", id: "fin-t", tabindex: "-1", text: L.t("ronda." + titulo) }),
             h("p", { class: "lema", text: L.t("ronda.finD", { n: a, m: N }) }),
             h("p", { text: L.t(colados ? "ronda.moralColados" : detenidos ? "ronda.moralDetenidos" : "ronda.moral3") })),
-          retrato),
+          guardia),
         h("section", { "aria-labelledby": "parte-t" },
           h("h3", { id: "parte-t", text: L.t("ronda.parte") }),
           h("dl", { class: "parte" },
@@ -147,7 +158,6 @@
           h("button", { type: "button", class: "boton lleno", text: L.t("ronda.reiniciar"), onclick: () => { respuestas.clear(); abrir(0, true); } }),
           h("a", { class: "boton", href: "analizar.html", text: L.t("ronda.revisor") })))));
     pintarLista();
-    P.encender(farol, a === N ? "sin-alertas" : "precaucion");
     if (enfocar) $("fin-t").focus();
   }
 

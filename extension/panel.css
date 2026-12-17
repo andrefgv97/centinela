@@ -1,11 +1,26 @@
 /* Centinela — ventana del icono. Usa el tema común (tema.css).
-   Dos columnas, una por módulo, para que todo quepa sin desplazarse: la
-   ventana de una extensión no puede medir más de 800 × 600. */
-body.panel { width: 716px; min-height: 0; padding: 12px 12px 10px; font-size: .9375rem; line-height: 1.4;
-  background: radial-gradient(90% 70% at 8% -10%, var(--resplandor) 0, transparent 62%), var(--mesa); }
-.panel .cabecera { padding: 2px 4px 10px; flex-wrap: nowrap; }
-.panel .marca .farol { width: 44px; height: 55px; }
-.panel .marca h1 { font-size: 2rem; }
+   Arriba, el centinela en su puesto dando el parte; debajo, dos hojas, una por
+   módulo, para que todo quepa sin desplazarse: la ventana de una extensión no
+   puede medir más de 800 × 600. */
+body.panel { width: 716px; min-height: 0; padding: 6px 12px 10px; font-size: .9375rem; line-height: 1.4;
+  background: radial-gradient(70% 62% at 9% 4%, var(--resplandor) 0, transparent 64%),
+    radial-gradient(120% 100% at 50% 30%, transparent 58%, rgba(22, 32, 43, .12) 100%),
+    url("imagenes/papel.svg") 0 0 / 240px 240px, var(--mesa); }
+:root[data-tema="noche"] body.panel { background: radial-gradient(64% 58% at 9% 6%, var(--resplandor) 0, transparent 66%),
+    radial-gradient(120% 100% at 50% 30%, transparent 50%, rgba(0, 0, 0, .4) 100%),
+    url("imagenes/papel-noche.svg") 0 0 / 240px 240px, var(--mesa); }
+
+/* El puesto: el centinela de pie a la izquierda, con los pies casi sobre las
+   hojas; a su lado el nombre y su parte. */
+.panel .cabecera { position: relative; z-index: 1; align-items: flex-end; flex-wrap: nowrap; padding: 0 4px 0 2px; margin-bottom: -3px; }
+.panel .marca { align-items: flex-end; gap: .55rem; min-width: 0; }
+.panel .marca .centinela { width: 62px; margin: 0 0 -1px; }
+.panel .marca > div { display: grid; gap: 4px; padding-bottom: 12px; justify-items: start; }
+.panel .marca h1 { font-size: 2.125rem; letter-spacing: .07em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+:root[data-tema="noche"] .panel .marca h1 { text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.panel .dicho { --pico: 46%; margin-left: 3px; max-width: 30rem; font-size: .9375rem; color: var(--tinta); }
+.panel #ajustes { align-self: flex-start; margin-top: 6px; }
+
 .panel main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .panel .hoja { display: flex; flex-direction: column; padding: 0 14px 6px; }
 .panel .franja { margin: 0 -14px; }

@@ -16,22 +16,23 @@ body.pagina { padding: clamp(1rem, 2.6vw, 2rem) max(clamp(1rem, 4vw, 3.5rem), en
 .honesto { margin-top: .6rem; padding: .9rem 1.1rem; border-left: 5px solid var(--ambar); color: var(--suave); max-width: 34rem; }
 
 /* La mesa de luz: un marco oscuro con el cristal encendido por debajo. */
-.zona { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 2rem; align-items: center; min-height: 21rem;
+.zona { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem clamp(1rem, 2.4vw, 2rem); align-items: center; min-height: 21rem;
   padding: clamp(1.25rem, 3vw, 2.5rem); border: 12px solid #16202b; border-radius: 12px; color: #16202b;
   background: radial-gradient(95% 120% at 28% 42%, #fffaf0 0, #fff3cf 26%, var(--luz) 62%, #e7b755 100%);
-  box-shadow: 0 0 0 1px #000 inset, 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 40px -26px rgba(0, 0, 0, .75); }
+  box-shadow: 0 0 0 1px #000 inset, 0 2px 0 rgba(255, 255, 255, .2) inset, 0 0 26px rgba(122, 86, 0, .35) inset, 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 40px -26px rgba(0, 0, 0, .75); }
 .zona::before { content: ""; position: absolute; inset: 12px; border: 2px dashed rgba(22, 32, 43, .4); border-radius: 4px; pointer-events: none; }
 .zona.encima { background: radial-gradient(95% 120% at 28% 42%, #fff 0, #fffaf0 40%, #ffe7a8 100%); }
 .zona.encima::before { border-style: solid; border-color: #16202b; }
-.zona .farol { width: clamp(84px, 11vw, 132px); height: auto; aspect-ratio: 4 / 5; filter: drop-shadow(0 6px 5px rgba(22, 32, 43, .35)); }
+/* El centinela, de pie sobre el cristal; lo que dice va arriba, a la altura de su cabeza. */
+.zona .centinela { width: clamp(104px, 12.5vw, 156px); filter: drop-shadow(0 8px 6px rgba(122, 86, 0, .45)); }
 .zona h2 { font-size: 1.75rem; }
 .zona .hacer { display: grid; gap: .8rem; justify-items: start; }
+.zona .dicho { order: -1; --pico: 50%; max-width: 27rem; margin-bottom: .35rem; }
 .zona .boton { border-color: #16202b; color: #16202b; }
 .zona .boton.lleno { background: #16202b; color: #f6f1e6; }
 .zona input:focus-visible + label { outline: 3px solid #1f4e8c; outline-offset: 3px; }
-.zona .estado { min-height: 1.5em; font-weight: 600; }
-.zona.compacta { min-height: 0; padding-block: 1.9rem 1.6rem; }
-.zona.compacta .farol { width: 56px; }
+.zona.compacta { min-height: 0; padding-block: 1.5rem 1.4rem; }
+.zona.compacta .centinela { width: 84px; }
 .zona.compacta h2 { font-size: 1.375rem; }
 
 .ficha-archivo { margin-top: 1.25rem; }
@@ -93,6 +94,9 @@ details.texto pre { max-height: 22rem; overflow: auto; overscroll-behavior: cont
 .sobre.visto .quien { font-weight: 500; }
 .sobre .marca-estado.bien { border-color: var(--verde); background: var(--verde); color: #fff; }
 .sobre .marca-estado.mal { border-color: var(--rojo); background: var(--rojo); color: #fff; }
+/* Lo visto queda sellado: tinta de caucho, un poco torcida. */
+.sobre .marca-estado.bien, .sobre .marca-estado.mal { transform: rotate(-3deg);
+  -webkit-mask: url("../imagenes/tinta.svg") center / 200px 100px; mask: url("../imagenes/tinta.svg") center / 200px 100px; }
 
 .carta { overflow: hidden; }
 .carta .asunto-cab { padding: 1.1rem clamp(1rem, 2.4vw, 1.6rem) .3rem; }
@@ -108,16 +112,20 @@ details.texto pre { max-height: 22rem; overflow: auto; overscroll-behavior: cont
 .carta .a3s a { color: var(--azul); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .carta .adjuntos { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; }
 .carta .adjuntos li { display: flex; gap: .5rem; align-items: baseline; padding: .45rem .7rem; border: 1px solid var(--linea); border-radius: 4px; background: var(--velo); }
-.decision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding: 1rem clamp(1rem, 2.4vw, 1.6rem) 1.2rem;
+.decision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding: .7rem clamp(1rem, 2.4vw, 1.6rem) .9rem;
   border-top: 1px solid var(--linea); background: var(--velo); }
-.decision .pregunta { font: 700 1.25rem/1.25 var(--f-texto); }
+/* El centinela hace la pregunta, y después dice cómo te fue. */
+.habla { display: flex; align-items: center; gap: .85rem; min-width: 0; }
+.habla .centinela, .fallo .centinela { width: 66px; }
+.decision .pregunta { font: 700 1.125rem/1.25 var(--f-texto); --pico: 42%; }
 .decision .botones { display: flex; flex-wrap: wrap; gap: .6rem; }
 .decision .boton { min-width: 9rem; }
 .decision .boton.alto { font: 800 1.25rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; }
-.fallo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1.5rem; align-items: center; padding: 1rem clamp(1rem, 2.4vw, 1.6rem) 1.2rem;
+.fallo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem 1.1rem; align-items: center; padding: .7rem clamp(1rem, 2.4vw, 1.6rem) .9rem;
   border-top: 1px solid var(--linea); border-left: 6px solid var(--c); background: var(--velo); }
 .fallo.bien { --c: var(--verde); } .fallo.mal { --c: var(--rojo); } .fallo.ambas { --c: var(--ambar); }
-.fallo strong { display: block; margin-bottom: .35rem; font: 800 1.75rem/1 var(--f-sello); letter-spacing: .04em; text-transform: uppercase; }
+.fallo .sello { --nivel: var(--c); justify-self: start; margin: .2rem 0 .55rem .15rem; }
+.fallo > .boton { margin-left: .4rem; }
 .fallo p { max-width: 40rem; }
 
 /* El parte de guardia, al terminar la ronda. */
@@ -126,7 +134,7 @@ details.texto pre { max-height: 22rem; overflow: auto; overscroll-behavior: cont
 .fin-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; }
 .fin-cab > div { display: grid; gap: .8rem; justify-items: start; }
 .fin-cab p { max-width: 34rem; }
-.fin-cab .farol { width: clamp(84px, 10vw, 128px); height: auto; aspect-ratio: 4 / 5; filter: drop-shadow(0 6px 5px rgba(22, 32, 43, .35)); }
+.fin-cab .centinela { width: clamp(112px, 12vw, 164px); margin-right: clamp(0rem, 2vw, 1.5rem); }
 .fin .sello { font-size: 1.75rem; }
 .fin h3 { margin-bottom: .3rem; color: var(--suave); }
 .parte { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 30rem; margin: 0; }
@@ -155,8 +163,11 @@ details.texto pre { max-height: 22rem; overflow: auto; overscroll-behavior: cont
   .revisor main, .puesto, .ronda .portada, .ejemplos .botones { grid-template-columns: minmax(0, 1fr); }
   .revisor .portada, .casillero { position: static; }
   .fin-cab { grid-template-columns: minmax(0, 1fr); }
-  .fin-cab .farol { grid-row: 1; }
-  .zona { grid-template-columns: minmax(0, 1fr); justify-items: start; min-height: 0; }
+  .fin-cab .centinela { grid-row: 1; width: 104px; }
+  .zona { min-height: 0; gap: 1rem; }
+  .zona .centinela { width: 84px; align-self: start; }
+  .zona.compacta .centinela { width: 66px; }
+  .zona h2 { font-size: 1.375rem; }
   /* El casillero pasa a ser una tira de sobres numerados que se desliza. */
   .casillero ol { display: flex; gap: .4rem; overflow-x: auto; overscroll-behavior-x: contain; padding: 0 1.1rem .7rem; scroll-snap-type: x proximity; }
   .casillero li { flex: none; scroll-snap-align: start; }
@@ -166,9 +177,11 @@ details.texto pre { max-height: 22rem; overflow: auto; overscroll-behavior: cont
   .sobre .quien, .sobre .asunto { display: none; }
   /* En la tira el estado es una figura: aro (sin revisar), círculo verde
      (acertado) u octágono rojo (fallado). El texto lo lleva la etiqueta del botón. */
-  .sobre .marca-estado, .sobre .marca-estado.pendiente { display: block; width: 16px; height: 16px; padding: 0; font-size: 0; border-radius: 50%; }
+  .sobre .marca-estado, .sobre .marca-estado.pendiente { display: block; width: 16px; height: 16px; padding: 0; font-size: 0; border-radius: 50%; transform: none; -webkit-mask: none; mask: none; }
   .sobre .marca-estado.mal { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-  .fallo { grid-template-columns: minmax(0, 1fr); }
+  .fallo { grid-template-columns: auto minmax(0, 1fr); }
+  .fallo > .boton { grid-column: 1 / -1; margin-left: 0; }
+  .habla .centinela, .fallo .centinela { width: 56px; }
   .decision .botones { width: 100%; }
   .decision .boton { flex: 1 1 8rem; }
 }

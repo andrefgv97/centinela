@@ -1,9 +1,11 @@
 /* Centinela — tema común de las páginas de la extensión (panel, revisor de
-   archivos y práctica). Todo es local: las tipografías y la filigrana van
-   dentro de la extensión.
+   archivos y práctica). Todo es local: las tipografías, la fibra del papel y
+   la filigrana van dentro de la extensión.
 
-   Idea: mirar una carta al trasluz. El papel es la mesa del centinela; la luz
-   de su farol recorre el fondo y descubre la filigrana. */
+   Idea: el puesto de guardia tiene una sola luz, la del farol del centinela.
+   Lo que el farol alumbra se revela: la filigrana del papel, la dirección
+   verdadera, el veredicto. El papel es la mesa; el latón, las piezas que se
+   tocan. La luz viene siempre de arriba a la izquierda. */
 
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fuentes/AtkinsonHyperlegibleNext.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("fuentes/AtkinsonHyperlegibleMono.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
@@ -18,8 +20,15 @@
   --rojo-letra: #a81a27;   /* el rojo, cuando es letra sobre el papel */
   --linea: rgba(22, 32, 43, .26); --velo: rgba(22, 32, 43, .055);
   --resplandor: rgba(255, 250, 232, .96);
-  --sombra: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 1px 2px rgba(22, 32, 43, .14), 0 22px 36px -26px rgba(22, 32, 43, .65);
+  /* El papel tiene cara: más claro arriba, donde le da la luz. */
+  --papel-alto: #fdfaf2; --papel-bajo: #eee6d5;
+  --sombra: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 -1px 0 rgba(22, 32, 43, .05) inset, 0 1px 1px rgba(22, 32, 43, .16),
+    0 7px 12px -7px rgba(22, 32, 43, .3), 0 26px 40px -28px rgba(22, 32, 43, .72);
+  --hundido: inset 0 1px 2px rgba(22, 32, 43, .3), inset 0 0 0 1px rgba(22, 32, 43, .06);
+  /* El botón lleno es una placa esmaltada; el de noche, de hueso. */
+  --placa-a: #2b3d52; --placa-b: #16202b; --placa-c: #0c1219; --placa-letra: #f6f1e6;
   --opacidad: .94;
+  --resorte: cubic-bezier(.32, .72, 0, 1);
   --f-texto: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-sello: "Big Shoulders Stencil", "Arial Narrow", "Roboto Condensed", sans-serif;
   --f-maquina: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -28,8 +37,11 @@
   color-scheme: dark;
   --mesa: #101922; --papel: #1e2a37; --tinta: #f6f1e6; --suave: #c9c2b3; --azul: #9cc4ff; --rojo-letra: #ffa39c;
   --linea: rgba(246, 241, 230, .26); --velo: rgba(246, 241, 230, .06);
-  --resplandor: rgba(255, 217, 138, .24);
-  --sombra: 0 1px 0 rgba(246, 241, 230, .08) inset, 0 22px 36px -22px rgba(0, 0, 0, .9);
+  --resplandor: rgba(255, 217, 138, .26);
+  --papel-alto: #263544; --papel-bajo: #19232e;
+  --sombra: 0 1px 0 rgba(246, 241, 230, .1) inset, 0 1px 1px rgba(0, 0, 0, .5), 0 8px 14px -8px rgba(0, 0, 0, .6), 0 26px 40px -24px rgba(0, 0, 0, .95);
+  --hundido: inset 0 1px 2px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .25);
+  --placa-a: #fffdf6; --placa-b: #f6f1e6; --placa-c: #d9cfb9; --placa-letra: #16202b;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,9 +62,16 @@ p { margin: 0; }
 /* La filigrana se pinta con el color de la mesa: solo se ve donde pasa la luz. */
 .fondo .filigrana { position: absolute; inset: 0; background: var(--mesa); opacity: .85;
   -webkit-mask: url("imagenes/filigrana.svg") 0 0 / 320px 320px repeat; mask: url("imagenes/filigrana.svg") 0 0 / 320px 320px repeat; }
+/* El verjurado del papel y, encima, su fibra. Los bordes de la mesa quedan en
+   penumbra: la luz no llega igual a todas partes. */
 .fondo .verjurado { position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, var(--velo) 0 1px, transparent 1px 38px); }
+  background: radial-gradient(120% 90% at 50% 38%, transparent 55%, rgba(22, 32, 43, .13) 100%),
+    url("imagenes/papel.svg") 0 0 / 240px 240px,
+    repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, var(--velo) 0 1px, transparent 1px 38px); }
 :root[data-tema="noche"] .fondo .filigrana { opacity: .5; }
+:root[data-tema="noche"] .fondo .verjurado { background: radial-gradient(120% 90% at 50% 38%, transparent 45%, rgba(0, 0, 0, .42) 100%),
+    url("imagenes/papel-noche.svg") 0 0 / 240px 240px,
+    repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, var(--velo) 0 1px, transparent 1px 38px); }
 @keyframes ronda { 0% { transform: translate(-24vw, -22vh); } 50% { transform: translate(20vw, -8vh); } 100% { transform: translate(27vw, 24vh); } }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-fondo="si"] .fondo .luz { animation: ronda 54s ease-in-out infinite alternate; }
@@ -60,10 +79,18 @@ p { margin: 0; }
 
 /* ------------------------------------------------------------------- papel */
 .hoja { position: relative; border: 1px solid var(--linea); border-radius: 6px; box-shadow: var(--sombra);
-  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), color-mix(in srgb, var(--papel) calc(var(--opacidad) * 100%), transparent);
+  background: url("imagenes/papel.svg") 0 0 / 240px 240px,
+    repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, color-mix(in srgb, var(--papel-alto) calc(var(--opacidad) * 100%), transparent) 0, color-mix(in srgb, var(--papel) calc(var(--opacidad) * 100%), transparent) 34%, color-mix(in srgb, var(--papel-bajo) calc(var(--opacidad) * 100%), transparent) 100%);
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.franja { height: 6px; border-radius: 5px 5px 0 0;
-  background: repeating-linear-gradient(135deg, var(--rojo) 0 10px, transparent 10px 20px, var(--azul) 20px 30px, transparent 30px 40px); }
+:root[data-tema="noche"] .hoja { background-image: url("imagenes/papel-noche.svg"),
+    repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, color-mix(in srgb, var(--papel-alto) calc(var(--opacidad) * 100%), transparent) 0, color-mix(in srgb, var(--papel) calc(var(--opacidad) * 100%), transparent) 34%, color-mix(in srgb, var(--papel-bajo) calc(var(--opacidad) * 100%), transparent) 100%); }
+/* El filo de correo aéreo: rojo y azul impresos, con el brillo del papel arriba. */
+.franja { height: 7px; border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .34), transparent 45%, rgba(22, 32, 43, .14)),
+    repeating-linear-gradient(135deg, var(--rojo) 0 10px, transparent 10px 20px, var(--azul) 20px 30px, transparent 30px 40px);
+  box-shadow: 0 1px 0 var(--linea); }
 
 /* ------------------------------------------------------------------ letras */
 h1, h2, h3 { margin: 0; }
@@ -84,26 +111,40 @@ h3 { font: 700 1rem/1.3 var(--f-texto); text-wrap: balance; }
 .marca span { display: block; font-size: .8125rem; color: var(--suave); }
 .acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 
-/* El farol del centinela: su lente es el ojo y parpadea de vez en cuando. */
-.farol .parpado { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.2); }
-.farol[data-nivel="peligroso"] .parpado { transform: scaleY(.06); }
-.farol[data-nivel="apagado"] .parpado { transform: scaleY(.42); }
-@keyframes parpadeo { 0%, 91%, 100% { transform: scaleY(.2); } 94%, 96% { transform: scaleY(1); } }
-/* El parpadeo se apaga con el mismo ajuste que el fondo animado. */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-fondo="si"] .farol.vivo:not([data-nivel="apagado"]) .parpado { animation: parpadeo 6.4s ease-in-out infinite; }
-}
+/* El centinela de cuerpo entero. Sus gestos van con el dibujo (dibujos.js). */
+.centinela { display: block; flex: none; height: auto; aspect-ratio: 130 / 178; filter: drop-shadow(0 3px 3px rgba(22, 32, 43, .28)); }
+:root[data-tema="noche"] .centinela, :root[data-tema="noche"] .marca .farol { filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .6)); }
+
+/* Lo que dice el centinela: una nota de papel con su pico hacia él. */
+.dicho { position: relative; padding: .45rem .7rem; border: 1px solid var(--linea); border-radius: 9px; color: var(--tinta); font-weight: 600; line-height: 1.3; text-wrap: pretty;
+  background: linear-gradient(180deg, var(--papel-alto), var(--papel)); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 3px -1px rgba(22, 32, 43, .25); }
+.dicho:empty { display: none; }
+.dicho::before { content: ""; position: absolute; left: -6px; top: var(--pico, 50%); width: 11px; height: 11px; margin-top: -6px; transform: rotate(45deg);
+  background: var(--papel); border-left: 1px solid var(--linea); border-bottom: 1px solid var(--linea); border-radius: 0 0 0 3px; }
+:root[data-tema="noche"] .dicho { box-shadow: 0 1px 0 rgba(246, 241, 230, .1) inset, 0 2px 4px -1px rgba(0, 0, 0, .7); }
 
 /* ----------------------------------------------------------------- botones */
+/* Papel con relieve: sube al pasar, se hunde al pulsar. */
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.1rem;
-  border: 1.5px solid var(--tinta); border-radius: 4px; background: transparent; color: var(--tinta);
-  font: 600 1rem/1.2 var(--f-texto); text-decoration: none; cursor: pointer; }
-.boton:hover { background: var(--velo); }
-.boton.lleno { background: var(--tinta); color: var(--papel); }
-.boton.lleno:hover { background: color-mix(in srgb, var(--tinta) 86%, var(--papel)); }
-.boton.alto { background: var(--rojo); border-color: var(--rojo); color: #fff; }
-.boton.alto:hover { background: color-mix(in srgb, var(--rojo) 88%, #000); }
-.boton:active { transform: translateY(1px); }
+  border: 1.5px solid var(--tinta); border-radius: 5px; color: var(--tinta);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--papel-alto) 85%, transparent), color-mix(in srgb, var(--papel-bajo) 55%, transparent));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 2px 0 -1px var(--linea), 0 3px 5px -3px rgba(22, 32, 43, .45);
+  font: 600 1rem/1.2 var(--f-texto); text-decoration: none; cursor: pointer;
+  transition: transform .12s var(--resorte); }
+.boton:hover { background-color: var(--velo); box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 3px 0 -1px var(--linea), 0 6px 9px -5px rgba(22, 32, 43, .55); }
+.boton.lleno { color: var(--placa-letra); border-color: var(--placa-c);
+  background: linear-gradient(180deg, var(--placa-a), var(--placa-b) 52%, var(--placa-c));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .22) inset, 0 -2px 0 rgba(0, 0, 0, .28) inset, 0 2px 4px -1px rgba(22, 32, 43, .55); }
+.boton.lleno:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--placa-a) 86%, var(--placa-letra)), color-mix(in srgb, var(--placa-b) 90%, var(--placa-letra)) 52%, var(--placa-c));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .22) inset, 0 -2px 0 rgba(0, 0, 0, .28) inset, 0 5px 9px -3px rgba(22, 32, 43, .6); }
+/* El alto: esmalte rojo con el filete blanco de la señal. */
+.boton.alto { color: #fff; border-color: #7d0f18;
+  background: linear-gradient(170deg, #cf2734, var(--rojo) 46%, #9c1622);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .82) inset, 0 -2px 0 2px rgba(0, 0, 0, .14) inset, 0 2px 4px -1px rgba(125, 15, 24, .7); }
+.boton.alto:hover { background: linear-gradient(170deg, #c4202e, #b01a27 46%, #8f1420);
+  box-shadow: 0 0 0 1.5px #fff inset, 0 -2px 0 2px rgba(0, 0, 0, .14) inset, 0 5px 9px -3px rgba(125, 15, 24, .8); }
+.boton:active, .boton.lleno:active, .boton.alto:active { transform: translateY(1.5px) scale(.985); }
+.boton:active { box-shadow: 0 1px 2px rgba(22, 32, 43, .3) inset; }
 .boton:disabled { opacity: .5; cursor: not-allowed; }
 .enlace { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .15rem; border: 0; background: none; color: var(--azul);
   font: 600 1rem/1.2 var(--f-texto); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
@@ -113,56 +154,67 @@ h3 { font: 700 1rem/1.3 var(--f-texto); text-wrap: balance; }
    midiendo 44 px gracias a este margen invisible. */
 .enlace.bajo { min-height: 32px; padding-block: .2rem; }
 .enlace.bajo::after { content: ""; position: absolute; inset: -6px -4px; }
+@media (prefers-reduced-motion: reduce) { .boton { transition: none; } }
 
-/* Interruptor: una pieza de latón que corre por su guía. */
-.interruptor { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 48px; height: 28px; margin: 0;
-  border: 1.5px solid var(--suave); border-radius: 14px; background: var(--velo); cursor: pointer; }
+/* Interruptor: una pieza de latón que corre por su guía hundida en el papel. */
+.interruptor { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 50px; height: 28px; margin: 0;
+  border: 1.5px solid var(--suave); border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, rgba(22, 32, 43, .2), rgba(22, 32, 43, .06)); box-shadow: var(--hundido); }
 .interruptor:hover:not(:disabled) { border-color: var(--tinta); }
 /* La pieza mide 28 px de alto; su zona de toque, 46. */
 .interruptor::before { content: ""; position: absolute; inset: -9px -4px; }
 .interruptor::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fff3c4 0, #d9b95c 34%, var(--laton) 62%, #7d6226 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 0 0 1px #4a3912; transition: transform .15s ease-out; }
-.interruptor:checked, .interruptor:checked:hover:not(:disabled) { background: var(--verde); border-color: var(--verde); }
-.interruptor:checked:hover:not(:disabled) { box-shadow: 0 0 0 1.5px var(--tinta); }
-.interruptor:checked::after { transform: translateX(20px); }
+  background: radial-gradient(circle at 34% 28%, #fffbe6 0, #f0d68a 16%, #d9b95c 36%, var(--laton) 62%, #7d6226 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 3px rgba(0, 0, 0, .5), 0 0 0 1px #4a3912; transition: transform .22s var(--resorte); }
+.interruptor:checked, .interruptor:checked:hover:not(:disabled) { border-color: #145c38; background: linear-gradient(180deg, #17663f, var(--verde) 60%, #25905c); }
+.interruptor:checked:hover:not(:disabled) { box-shadow: var(--hundido), 0 0 0 1.5px var(--tinta); }
+.interruptor:checked::after { transform: translateX(22px); }
+.interruptor:active:not(:disabled)::after { width: 24px; }
+.interruptor:checked:active:not(:disabled)::after { transform: translateX(19px); }
 .interruptor:disabled { opacity: .5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .interruptor::after { transition: none; } }
 
 select, input[type="range"] { font: inherit; color: inherit; }
-select { min-height: 44px; padding: .35rem 2rem .35rem .7rem; border: 1.5px solid var(--suave); border-radius: 4px; background-color: var(--papel); color: var(--tinta); cursor: pointer; }
+select { min-height: 44px; padding: .35rem 2rem .35rem .7rem; border: 1.5px solid var(--suave); border-radius: 5px; background-color: var(--papel); color: var(--tinta); cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 0 -1px var(--linea); }
 select:hover { border-color: var(--tinta); }
 input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--rojo); cursor: pointer; }
 
 /* ------------------------------------------------------- sello y trasluz */
 .n-peligroso { --nivel: var(--rojo); } .n-sospechoso { --nivel: var(--naranja); }
 .n-precaucion { --nivel: var(--ambar); } .n-sin-alertas { --nivel: var(--verde); }
-.sello { display: inline-block; font: 800 1.5rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; color: #fff;
-  padding: .42rem .8rem .34rem; border-radius: 3px; transform: rotate(-2.5deg);
-  background: radial-gradient(circle at 12% 30%, rgba(255, 255, 255, .18) 0 1px, transparent 1.5px) 0 0 / 9px 7px,
-    radial-gradient(circle at 70% 80%, rgba(0, 0, 0, .16) 0 1px, transparent 1.5px) 0 0 / 11px 9px, var(--nivel);
-  box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--nivel); }
+/* Sello de caucho: la tinta no carga pareja (la máscara le deja calvas) y el
+   golpe lo deja un poco torcido. */
+.sello { display: inline-block; position: relative; font: 800 1.5rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  padding: .46rem .85rem .38rem; border-radius: 4px; transform: rotate(-2.5deg);
+  background: var(--nivel);
+  -webkit-mask: url("imagenes/tinta.svg") center / 200px 100px; mask: url("imagenes/tinta.svg") center / 200px 100px; }
+.sello::before { content: ""; position: absolute; inset: 2.5px; border: 1.5px solid rgba(255, 255, 255, .8); border-radius: 2px; pointer-events: none; }
 
-.trasluz { border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; font: 500 1rem/1.35 var(--f-maquina); }
+/* Dice / Es. «Dice» va en papel; «Es», sobre el cristal de la mesa de luz. */
+.trasluz { border: 1px solid var(--linea); border-radius: 5px; overflow: hidden; font: 500 1rem/1.35 var(--f-maquina);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6), 0 2px 4px -2px rgba(22, 32, 43, .35); }
 .trasluz .renglon { display: grid; grid-template-columns: 4.4rem 1fr; }
 .trasluz .renglon + .renglon { border-top: 1px solid var(--linea); }
-.trasluz .et { font: 700 1.0625rem/1 var(--f-sello); letter-spacing: .1em; text-transform: uppercase; padding: .82rem .6rem 0; background: #16202b; color: #f6f1e6; }
+.trasluz .et { font: 700 1.0625rem/1 var(--f-sello); letter-spacing: .1em; text-transform: uppercase; padding: .82rem .6rem 0; color: #f6f1e6;
+  background: linear-gradient(180deg, #24344a, #16202b 60%); box-shadow: 0 1px 0 rgba(255, 255, 255, .14) inset; }
 .trasluz .val { padding: .62rem .85rem; min-width: 0; overflow-wrap: anywhere; }
 .trasluz .dice .val { background: color-mix(in srgb, var(--papel) 60%, transparent); color: var(--suave); }
-.trasluz .es .et { background: #7d6226; }
+.trasluz .es .et { background: linear-gradient(180deg, #86692c, #7d6226 55%, #6a521e); }
 .trasluz .es .val { position: relative; overflow: hidden; color: #16202b; font-weight: 700;
-  background: radial-gradient(130% 190% at 16% 50%, #fff3cf 0, var(--luz) 40%, #eec160 100%); }
+  background: radial-gradient(130% 190% at 16% 50%, #fff7dc 0, var(--luz) 40%, #eec160 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -10px 14px -12px rgba(122, 86, 0, .55); }
 .trasluz mark { background: transparent; color: #a3111f; font-weight: 800; border-radius: 45%; box-shadow: 0 0 0 1.6px #c4202e; padding: 0 2px; margin: 0 1.5px; }
 @keyframes haz { to { transform: translateX(110%); } }
 @keyframes revelar { from { opacity: .9; } to { opacity: 0; } }
-@keyframes estampar { 0% { opacity: 0; transform: rotate(-9deg) scale(1.7); } 70% { opacity: 1; transform: rotate(-2.5deg) scale(.96); } 100% { transform: rotate(-2.5deg) scale(1); } }
+@keyframes estampar { 0% { opacity: 0; transform: rotate(-9deg) scale(1.7); } 62% { opacity: 1; transform: rotate(-2.5deg) scale(.94); } 100% { transform: rotate(-2.5deg) scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
   .revela .es .val::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(100deg, transparent 0, rgba(255, 255, 255, .85) 45%, transparent 70%); transform: translateX(-110%); animation: haz .9s .25s ease-out 1 both; }
   /* Un velo del color del cristal tapa el texto y se retira: solo cambia su opacidad. */
   .revela .es .val::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
     background: radial-gradient(130% 190% at 16% 50%, #fff3cf 0, var(--luz) 40%, #eec160 100%); animation: revelar .9s .25s ease-out 1 both; }
-  .revela .sello, .sello.revela { animation: estampar .32s cubic-bezier(.2, .8, .3, 1.2) 1 both; }
+  .revela .sello, .sello.revela { animation: estampar .34s cubic-bezier(.2, .8, .3, 1.2) 1 both; }
 }
 
 /* ----------------------------------------------------------------- motivos */
@@ -170,7 +222,7 @@ input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: va
 .motivos li { display: grid; grid-template-columns: 18px 1fr; gap: .65rem; padding: .5rem 0; }
 .oct { position: relative; width: 18px; height: 18px; margin-top: .2rem; background: var(--anillo, var(--c)); }
 .oct, .oct::after { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.oct::after { content: ""; position: absolute; inset: 2px; background: var(--c); }
+.oct::after { content: ""; position: absolute; inset: 2px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 84%, #000)); }
 :root[data-tema="noche"] .oct { --anillo: var(--tinta); }
 .s-critica { --c: var(--rojo); } .s-alta { --c: var(--naranja); } .s-media { --c: var(--ambar); } .s-baja, .s-info { --c: #44505c; }
 .sev { display: inline-block; font: 700 .9375rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--c);
@@ -180,8 +232,11 @@ input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: va
 
 /* ----------------------------------------------------------------- ajustes */
 dialog.hoja { padding: 0; color: var(--tinta); width: min(26rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); overflow: auto; overscroll-behavior: contain;
-  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), var(--papel); }
-dialog.hoja::backdrop { background: rgba(10, 16, 23, .62); }
+  background: url("imagenes/papel.svg") 0 0 / 240px 240px, repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--papel-alto), var(--papel) 34%, var(--papel-bajo)); }
+:root[data-tema="noche"] dialog.hoja { background: url("imagenes/papel-noche.svg") 0 0 / 240px 240px, repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--papel-alto), var(--papel) 34%, var(--papel-bajo)); }
+dialog.hoja::backdrop { background: radial-gradient(70% 55% at 50% 42%, rgba(255, 217, 138, .16), transparent 70%), rgba(10, 16, 23, .66); }
+@keyframes llegar { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { dialog.hoja[open] { animation: llegar .24s var(--resorte) 1 both; } }
 .ajustes { padding: 1.1rem 1.25rem 1.25rem; display: grid; gap: .25rem; }
 .ajustes h2 { margin-bottom: .5rem; }
 .ajuste { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; border-top: 1px dashed var(--linea); }
@@ -194,13 +249,14 @@ dialog.hoja::backdrop { background: rgba(10, 16, 23, .62); }
 
 /* Aviso breve que aparece abajo y se va solo. */
 .aviso-breve { position: fixed; left: 50%; bottom: 1.25rem; z-index: 50; transform: translateX(-50%); max-width: min(30rem, calc(100vw - 2rem));
-  padding: .7rem 1rem; border-radius: 4px; background: #16202b; color: #f6f1e6; border-left: 5px solid var(--luz);
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .7); font-weight: 600; }
+  padding: .7rem 1rem; border-radius: 5px; background: linear-gradient(180deg, #24344a, #16202b 60%); color: #f6f1e6; border-left: 5px solid var(--luz);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .16) inset, 0 10px 24px -10px rgba(0, 0, 0, .7); font-weight: 600; }
 :root[data-tema="noche"] .aviso-breve { background: #f6f1e6; color: #16202b; border-left-color: var(--laton); }
 /* Su voz para los lectores de pantalla: no se ve ni ocupa sitio. */
 .voz { top: 0; left: 0; }
 
 @media (forced-colors: active) {
-  .hoja, .sello, .sev, .trasluz, .interruptor { border: 1px solid CanvasText; }
+  .hoja, .sello, .sev, .trasluz, .interruptor, .dicho { border: 1px solid CanvasText; }
+  .sello { -webkit-mask: none; mask: none; }
   .oct { forced-color-adjust: none; }
 }

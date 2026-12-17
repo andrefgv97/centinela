@@ -5,8 +5,10 @@
 //   ajustes  { tema: "auto" | "dia" | "noche", fondo: sí/no, opacidad: 0.7 a 1 }
 (() => {
   "use strict";
-  const X = globalThis.CentinelaTextos;
+  const X = globalThis.CentinelaTextos, P = globalThis.CentinelaDibujos;
   const raiz = document.documentElement;
+  // Los gestos del centinela van con su dibujo; aquí solo se suman a la página.
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, P.estilo()];
   const almacen = globalThis.chrome?.storage?.local || null;
   const sistemaOscuro = matchMedia("(prefers-color-scheme: dark)");
   const DE_FABRICA = Object.freeze({ idioma: "auto", tema: "auto", fondo: true, opacidad: 0.94 });
@@ -77,6 +79,7 @@
   async function iniciar(alCambiar) {
     if (alCambiar) oyentes.add(alCambiar);
     prepararVoz();
+    P.seguirPuntero();
     if (almacen) {
       try { tomar(await almacen.get(["idioma", "ajustes"])); } catch { /* se queda con la copia */ }
     }

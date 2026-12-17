@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Fibra del papel de Centinela: motas de tinta muy tenues que se repiten
+       sin costura. Se dibuja aquí mismo, con ruido; no hay ninguna imagen. -->
+  <filter id="fibra" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".07 .8" numOctaves="2" seed="11" stitchTiles="stitch" result="hebras"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" stitchTiles="stitch" result="motas"/>
+    <feColorMatrix in="hebras" values="0 0 0 0 .09  0 0 0 0 .13  0 0 0 0 .17  0 0 0 .17 -.077" result="a"/>
+    <feColorMatrix in="motas" values="0 0 0 0 .09  0 0 0 0 .13  0 0 0 0 .17  0 0 0 .34 -.158" result="b"/>
+    <feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>
+  </filter>
+  <rect width="240" height="240" filter="url(#fibra)"/>
+</svg>

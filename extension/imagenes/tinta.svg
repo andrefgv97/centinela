@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">
+  <!-- Tinta de sello de caucho: una mancha llena con unas pocas calvas pequeñas,
+       como cuando el tampón no carga parejo. Se usa como máscara de los sellos:
+       las calvas son escasas para que la palabra se lea siempre entera. -->
+  <filter id="tinta" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".09 .16" numOctaves="2" seed="23" stitchTiles="stitch" result="manchas"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="5" stitchTiles="stitch" result="grano"/>
+    <feColorMatrix in="manchas" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="a"/>
+    <feColorMatrix in="grano" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 6.3" result="b"/>
+    <feComposite in="a" in2="b" operator="in"/>
+  </filter>
+  <rect width="200" height="100" filter="url(#tinta)"/>
+</svg>

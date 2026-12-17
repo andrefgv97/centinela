@@ -20,7 +20,7 @@ Listo. El número sobre el icono indica cuántas peticiones se bloquearon en la 
 
 ## Uso
 
-Haz clic en el icono. El panel tiene dos hojas.
+Haz clic en el icono. Arriba está el centinela, un autómata de latón que lleva un farol por cabeza: su nota dice qué vigila en ese momento y, si no hay nada encendido, se queda dormido. Debajo, el panel tiene dos hojas.
 
 **Anuncios y rastreadores**
 
@@ -36,7 +36,7 @@ Haz clic en el icono. El panel tiene dos hojas.
 - **Remitentes de confianza**: cuántos tienes y un botón para vaciar la lista (pregunta antes).
 - **Practicar con ejemplos** y **Revisar un archivo** abren las dos páginas de Correo seguro, que se explican más abajo.
 
-El botón **Ajustes** (en el panel y en las dos páginas) cambia el idioma, el tema (día, noche o el del sistema), apaga el fondo animado y regula la opacidad de los paneles.
+El botón **Ajustes** (en el panel y en las dos páginas) cambia el idioma, el tema (día, noche o el del sistema), apaga las animaciones del fondo y del centinela, y regula la opacidad de los paneles.
 
 Recarga la página tras encender o apagar algo. Los ajustes del aviso del correo (idioma, línea discreta y remitentes de confianza) se aplican al momento.
 
@@ -66,7 +66,7 @@ Qué revisa:
 
 Qué hace con lo que encuentra:
 
-- Los enlaces peligrosos quedan marcados. Si haces clic en uno (también con la rueda o con el teclado), no se abre: sale un **alto** que enseña la dirección real y pregunta. En los casos graves, abrirlo de todos modos queda detrás de «Más opciones».
+- Los enlaces peligrosos quedan marcados. Si haces clic en uno (también con la rueda o con el teclado), no se abre: cae la barrera del puesto y sale un **alto**, con el centinela levantando la señal, que enseña la dirección real y pregunta. En los casos graves, abrirlo de todos modos queda detrás de «Más opciones».
 - En un correo peligroso la ficha llega abierta con lo esencial; en uno sospechoso, plegada con un botón para ver los motivos. Cada motivo dice qué se vio y qué hacer.
 - **Confiar en este remitente** (solo se ofrece cuando no hay nada grave): Centinela deja de avisarte por lo que diga el texto de sus correos y sigue revisando sus enlaces y adjuntos. La lista se guarda en tu navegador, admite 500 direcciones y se vacía desde el panel.
 
@@ -74,7 +74,7 @@ Qué hace con lo que encuentra:
 
 Dentro del correo, Centinela solo ve el **nombre** de los adjuntos. Para mirar uno por dentro, descárgalo **sin abrirlo** y suéltalo en la página **Revisar un archivo**. Se lee en esa pestaña, en memoria: no se sube a ningún sitio, no se ejecuta y no se escribe nada en disco.
 
-La página dice qué es el archivo en realidad (por sus primeros bytes, no por su nombre) y qué lleva dentro:
+El centinela espera sobre la mesa de luz y va diciendo lo que pasa. La página dice qué es el archivo en realidad (por sus primeros bytes, no por su nombre) y qué lleva dentro:
 
 - **Programas disfrazados** de documento, accesos directos (`.lnk`, `.url`), scripts e imágenes de disco.
 - **Comprimidos ZIP**: lista lo que hay dentro y avisa de programas, extensiones dobles, rutas que se salen de la carpeta, contraseñas y «bombas» de descompresión.
@@ -88,7 +88,7 @@ También calcula la huella SHA-256 del archivo, por si tú decides buscarla en u
 
 ### Práctica: Ronda de guardia
 
-Nueve correos inventados, unos buenos y otros no. Decides a cuáles les das el alto y, después de cada respuesta, Centinela te enseña el aviso real que habría puesto y en qué se fijó. Al terminar sale un parte de guardia con lo que frenaste, lo que se coló y los correos que conviene repasar. Ningún enlace de la práctica se abre.
+Nueve correos inventados, unos buenos y otros no. Decides a cuáles les das el alto y, después de cada respuesta, el centinela lo celebra o lo lamenta y Centinela te enseña el aviso real que habría puesto y en qué se fijó. Al terminar sale un parte de guardia con lo que frenaste, lo que se coló y los correos que conviene repasar. Ningún enlace de la práctica se abre.
 
 ### Lo que no hace, a propósito
 
@@ -132,9 +132,9 @@ extension/            ← esto es lo que se carga en el navegador
   panel.html/js/css   ventana del icono
   tema.css, tema.js   colores, idioma y ajustes de las páginas de la extensión
   textos.js           todos los textos, en español y en inglés
-  dibujos.js          el farol (la mascota) y la señal de alto, dibujados con código
+  dibujos.js          el farol y el centinela (la mascota), dibujados con código
   fuentes/            tipografías de las páginas, con su licencia
-  imagenes/           la filigrana del fondo
+  imagenes/           la filigrana del fondo, la fibra del papel y la tinta de los sellos
   _locales/           descripción de la extensión en los dos idiomas
   reglas/*.json       reglas de bloqueo generadas
   cosmetico.css       selectores genéricos de ocultación
@@ -150,6 +150,7 @@ extension/            ← esto es lo que se carga en el navegador
 listas/               listas originales auditadas + SHA256SUMS
 herramientas/convertir.py     conversor de listas a reglas
 herramientas/datos-correo.*   datos del detector de correo y su generador
+herramientas/iconos.js        dibuja los iconos de la extensión
 pruebas/              pruebas (ver «Pruebas»)
 construir.sh          regenera las reglas
 AUDITORIA.md          informe de auditoría

@@ -9,10 +9,17 @@ import {
 const T = globalThis.CentinelaTema, P = globalThis.CentinelaDibujos;
 const h = T.h, $ = (id) => document.getElementById(id);
 
-// El farol del centinela: verde si hay algo de guardia, apagado si no.
-const farol = P.farol({ cara: true, nivel: "apagado" });
-farol.classList.add("vivo");
-$("farol").replaceWith(farol);
+// El centinela: de guardia, con la luz verde, si hay algo encendido; dormido
+// si no. Cuando enciendes algo, lo celebra un momento.
+const guardia = P.centinela({ nivel: "apagado", pose: "dormido" });
+guardia.classList.add("vivo");
+$("guardia").replaceWith(guardia);
+let festejo = 0;
+function celebrar() {
+  clearTimeout(festejo);
+  P.posar(guardia, "celebra");
+  festejo = setTimeout(() => { festejo = 0; pintar(); }, 2400);
+}
 
 async function dominioActual() {
   // activeTab da acceso a la URL de la pestaña solo al abrir este panel.
@@ -49,11 +56,19 @@ async function pintar() {
   $("limpios").disabled = !correo;
   pintarConfiables(pref.confiables.length);
 
-  P.encender(farol, activo || correo ? "sin-alertas" : "apagado");
+  const deGuardia = activo || correo, enPausa = $("pausa").checked;
+  P.encender(guardia, !deGuardia ? "apagado" : enPausa ? "precaucion" : "sin-alertas");
+  if (!festejo) P.posar(guardia, !deGuardia ? "dormido" : enPausa ? "atento" : "guardia");
+  // Su parte: qué vigila ahora mismo. Solo se reescribe si cambia, para que
+  // los lectores de pantalla no lo repitan.
+  const parte = L.t(activo && correo ? "panel.parteTodo" : activo ? "panel.parteBloqueo" : correo ? "panel.parteCorreo" : "panel.parteNada")
+    + (enPausa ? " " + L.t("panel.partePausa") : "");
+  if ($("parte").textContent !== parte) $("parte").textContent = parte;
 }
 
 $("global").addEventListener("change", async (e) => {
   await activarBloqueo(e.target.checked);
+  if (e.target.checked) celebrar();
   await pintar();
 });
 
@@ -68,6 +83,7 @@ $("youtube").addEventListener("change", async (e) => {
   const concedido = quiere ? await pedirYoutube() : false;
   await guardarYoutube(quiere && concedido);
   await sincronizar();
+  if (quiere && concedido) celebrar();
   await pintar();
 });
 
@@ -76,6 +92,7 @@ $("correo").addEventListener("change", async (e) => {
   const concedido = quiere ? await pedirCorreo() : false;
   await guardarCorreo(quiere && concedido);
   await sincronizar();
+  if (quiere && concedido) celebrar();
   await pintar();
 });
 

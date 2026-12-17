@@ -10,14 +10,22 @@
   let L = T.L;
   let ultimo = null;   // { r, huella } del último archivo revisado
   let turno = 0;
-  let aviso = null;    // qué dice la línea de estado: null, "leyendo", "listo" o "error"
+  let aviso = null;    // qué dice el centinela: null (espera), "leyendo", "listo" o "error"
+  let encima = false;  // hay un archivo en el aire, a punto de soltarse
+  let festejo = 0;
 
-  const farol = P.farol({ cara: true, nivel: "apagado" });
-  const lampara = P.farol({ cara: true, nivel: "precaucion" });
-  farol.classList.add("vivo");
-  lampara.classList.add("vivo");
-  $("farol").replaceWith(farol);
-  $("farol-zona").replaceWith(lampara);
+  // En la cabecera, el farol de la marca. En la mesa de luz, el centinela: su
+  // lente y su manómetro dan el veredicto, y su gesto acompaña lo que dice.
+  const guardia = P.centinela({ nivel: "guardia" });
+  guardia.classList.add("vivo");
+  $("farol").replaceWith(P.farol({ nivel: "guardia" }));
+  $("guardia").replaceWith(guardia);
+  const GESTOS = { "peligroso": "alto", "sospechoso": "alto", "precaucion": "atento" };
+  function gesto() {
+    const hay = aviso === "listo" && ultimo;
+    P.encender(guardia, hay ? ultimo.r.nivel : "guardia");
+    P.posar(guardia, encima || aviso === "leyendo" ? "atento" : aviso === "error" ? "pena" : hay ? GESTOS[ultimo.r.nivel] || (festejo ? "celebra" : "guardia") : "guardia");
+  }
 
   // ------------------------------------------------------------- piezas
   const mayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -62,12 +70,14 @@
         par ? trasluz(par.datos.dice, par.datos.es, par) : null));
   }
 
-  // La línea de estado se escribe desde su clave, para que cambie de idioma con
-  // el resto de la página.
+  // Lo que dice el centinela se escribe desde su clave, para que cambie de
+  // idioma con el resto de la página.
   function decir(clave) {
     aviso = clave;
-    const texto = !clave ? "" : clave === "listo" && ultimo ? L.t("archivo.listo", { nivel: L.nivel(ultimo.r.nivel) }) : L.t("archivo." + clave);
+    const texto = encima ? L.t("archivo.suelta") : !clave ? L.t("archivo.espera")
+      : clave === "listo" && ultimo ? L.t("archivo.listo", { nivel: L.nivel(ultimo.r.nivel) }) : L.t("archivo." + clave);
     if (estado.textContent !== texto) estado.textContent = texto;
+    gesto();
   }
 
   function pintar(nuevo) {
@@ -76,9 +86,8 @@
     zona.classList.toggle("compacta", !!ultimo);
     pintarEjemplos();
     decir(aviso);
-    if (!ultimo) { resultado.replaceChildren(); P.encender(farol, "apagado"); return; }
+    if (!ultimo) { resultado.replaceChildren(); return; }
     const { r, huella } = ultimo;
-    P.encender(farol, r.nivel);
 
     const cuerpo = h("div", { class: "cuerpo" },
       h("div", { class: "veredicto" },
@@ -125,6 +134,9 @@
       h("div", { class: "franja", "aria-hidden": "true" }), cuerpo);
     resultado.replaceChildren(hoja);
     if (nuevo) {
+      // Si no hay nada que avisar, lo celebra un momento y vuelve a su guardia.
+      clearTimeout(festejo);
+      festejo = r.nivel === "sin-alertas" ? setTimeout(() => { festejo = 0; gesto(); }, 2400) : 0;
       decir("listo");
       hoja.focus({ preventScroll: true });
       hoja.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -224,16 +236,23 @@
   // Soltar en cualquier punto de la página vale. Y, sobre todo, se impide que
   // el navegador abra el archivo en la pestaña al soltarlo.
   const traeArchivos = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
+  // Con un archivo en el aire, la mesa se enciende y el centinela se asoma.
+  function asomar(si) {
+    if (encima === si) return;
+    encima = si;
+    zona.classList.toggle("encima", si);
+    decir(aviso);
+  }
   for (const tipo of ["dragenter", "dragover"]) {
     document.addEventListener(tipo, (e) => {
       e.preventDefault();
-      if (traeArchivos(e)) { e.dataTransfer.dropEffect = "copy"; zona.classList.add("encima"); }
+      if (traeArchivos(e)) { e.dataTransfer.dropEffect = "copy"; asomar(true); }
     });
   }
-  document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) zona.classList.remove("encima"); });
+  document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) asomar(false); });
   document.addEventListener("drop", (e) => {
     e.preventDefault();
-    zona.classList.remove("encima");
+    asomar(false);
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) revisar(f);
   });

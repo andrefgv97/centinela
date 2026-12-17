@@ -271,13 +271,19 @@
     button::after, summary::after { content: ""; position: absolute; inset: -4px 0; }
     button:hover, summary:hover { text-decoration-thickness: 2px; }
     button:focus-visible, summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
-    .b { text-decoration: none; border: 1.5px solid currentColor; padding: 9px 16px; color: var(--tinta); }
-    .b:hover { background: rgba(22,32,43,.07); }
-    .b:active { transform: translateY(1px); }
-    .noche .b:hover { background: rgba(246,241,230,.1); }
-    .b.prim { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
-    .b.prim:hover { filter: brightness(1.25); }
-    .noche .b.prim:hover { filter: brightness(.9); }
+    .b { text-decoration: none; border: 1.5px solid currentColor; border-radius: 5px; padding: 9px 16px; color: var(--tinta);
+      background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,0) 70%);
+      box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 0 -1px var(--linea), 0 3px 5px -3px rgba(22,32,43,.45); }
+    .b:hover { background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(22,32,43,.07)); }
+    .b:active { transform: translateY(1.5px) scale(.985); box-shadow: 0 1px 2px rgba(22,32,43,.3) inset; }
+    .noche .b { background: linear-gradient(180deg, rgba(246,241,230,.1), rgba(246,241,230,0) 70%); box-shadow: 0 1px 0 rgba(246,241,230,.12) inset, 0 3px 5px -3px rgba(0,0,0,.8); }
+    .noche .b:hover { background: rgba(246,241,230,.12); }
+    /* El botón principal es una placa esmaltada; de noche, de hueso. */
+    .b.prim, .b.prim:hover { color: #f6f1e6; border-color: #0c1219; background: linear-gradient(180deg, #2b3d52, #16202b 52%, #0c1219);
+      box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 -2px 0 rgba(0,0,0,.28) inset, 0 2px 4px -1px rgba(22,32,43,.55); }
+    .noche .b.prim, .noche .b.prim:hover { color: #16202b; border-color: #d9cfb9; background: linear-gradient(180deg, #fffdf6, #f6f1e6 52%, #d9cfb9); }
+    .b.prim:hover { filter: brightness(1.22); }
+    .noche .b.prim:hover { filter: brightness(.92); }
     .pregunta { flex-basis: 100%; margin: 4px 0 2px; }
     .pregunta p { margin: 0 0 6px; }
     .pregunta .fila-b { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -317,9 +323,20 @@
 
     dialog { padding: 0; border: 0; background: transparent; color: inherit; overflow: visible; width: min(580px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); }
     dialog::backdrop { background: radial-gradient(60% 46% at 50% 40%, rgba(255,217,138,.2), transparent 72%), rgba(10,16,23,.74); }
-    .hoja { border-radius: 6px; max-width: none; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain; font-size: 14px; }
-    .hoja .cab { grid-template-columns: 58px 1fr; gap: 14px; padding: 16px 18px 4px; }
-    .alto-senal { width: 58px; height: 58px; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+    .hoja { border-radius: 6px; border-left: 1px solid var(--linea); max-width: none; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain; font-size: 14px; }
+    .hoja .cab { grid-template-columns: 84px 1fr; gap: 14px; align-items: end; padding: 20px 18px 2px 14px; }
+    .hoja .cab > div { padding-bottom: 12px; }
+    .centinela { display: block; width: 84px; height: auto; aspect-ratio: 130 / 178; filter: drop-shadow(0 3px 3px rgba(0,0,0,.32)); }
+    /* La barrera del puesto: cae delante de la hoja y cierra el paso. */
+    .barrera { position: absolute; z-index: 2; left: -14px; right: -14px; top: -9px; height: 18px; pointer-events: none; }
+    .palo { position: absolute; inset: 2px 0 2px 10px; border-radius: 3px 7px 7px 3px; transform-origin: 3px 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 40%, rgba(0,0,0,.24)),
+        repeating-linear-gradient(115deg, #c4202e 0 22px, #fbf8f0 22px 44px);
+      box-shadow: 0 0 0 1px #6e0e18, 0 7px 10px -5px rgba(0,0,0,.7); }
+    .eje { position: absolute; left: -3px; top: -4px; width: 26px; height: 26px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #fffbe6 0, #f0d68a 16%, #d9b95c 36%, #b08d3c 62%, #7d6226 100%);
+      box-shadow: 0 0 0 1px #4a3912, 0 2px 4px rgba(0,0,0,.55); }
+    .eje::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #4a3912; box-shadow: 0 1px 0 rgba(255,255,255,.45); }
     .lema { margin: 0; font: 700 15px/1.1 var(--f-sello); font-stretch: condensed; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo); }
     .noche .lema { color: var(--tinta); }
     h2 { margin: 3px 0 2px; font: 700 21px/1.2 var(--f-texto); letter-spacing: -.01em; }
@@ -345,22 +362,22 @@
     .pista strong { display: block; font-weight: 700; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .n-peligroso .farol .halo { animation: latido 1.6s ease-in-out 3; transform-origin: 24px 33px; }
       dialog[open] .es .val::after { content: ""; position: absolute; inset: 0; pointer-events: none;
         background: linear-gradient(100deg, transparent 0, rgba(255,255,255,.85) 45%, transparent 70%); transform: translateX(-110%); animation: haz .9s .15s ease-out 1 both; }
       dialog[open] .es .val::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
         background: radial-gradient(130% 190% at 16% 50%, #fff3cf 0, var(--luz) 40%, #eec160 100%); animation: revelar .9s .15s ease-out 1 both; }
-      dialog[open] .hoja { animation: llegar .22s ease-out 1 both; }
+      dialog[open] .hoja { animation: llegar .24s cubic-bezier(.32,.72,0,1) 1 both; }
+      dialog[open] .palo { animation: caer .66s cubic-bezier(.3,.1,.3,1) .04s 1 both; }
     }
-    @keyframes latido { 0%, 100% { opacity: .35; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.08); } }
+    @keyframes caer { 0% { transform: rotate(-52deg); opacity: 0; } 14% { opacity: 1; } 62% { transform: rotate(2deg); } 82% { transform: rotate(-.8deg); } 100% { transform: rotate(0); } }
     @keyframes haz { to { transform: translateX(110%); } }
     @keyframes revelar { from { opacity: .9; } to { opacity: 0; } }
     @keyframes llegar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @media (max-width: 520px) {
       .trasluz, .pie { margin-left: 12px; } .pie { padding-left: 12px; }
-      .hoja .cab { grid-template-columns: 44px 1fr; } .alto-senal { width: 44px; height: 44px; }
+      .hoja .cab { grid-template-columns: 58px 1fr; gap: 10px; } .centinela { width: 58px; }
     }
-    @media (forced-colors: active) { .ficha, .hoja, .trasluz, .sello, .sev { border: 1px solid CanvasText; forced-color-adjust: auto; } }
+    @media (forced-colors: active) { .ficha, .hoja, .trasluz, .sello, .sev, .palo { border: 1px solid CanvasText; forced-color-adjust: auto; } }
   `;
   let hojaCss = null;
   function hoja() {
@@ -392,7 +409,7 @@
     host.setAttribute("translate", "no");
     if (atributo) host.setAttribute(atributo, "");
     const raiz = host.attachShadow({ mode: "closed" });
-    raiz.adoptedStyleSheets = [hoja()];
+    raiz.adoptedStyleSheets = [hoja(), P.estilo()];
     aislarTeclas(host);
     return { host, raiz };
   }
@@ -492,7 +509,7 @@
     const ficha = h("div", { class: `ficha ${clases}${v.flota ? " flota" : ""}`, role: "group", "aria-label": L.t("ficha.aria", { nivel: L.nivel(nivel) }), lang: L.idioma },
       h("div", { class: "franja", "aria-hidden": "true" }),
       h("div", { class: "cab" },
-        P.farol({ nivel }),
+        P.farol({ nivel, cara: true }),
         h("div", null,
           h("div", { class: "marca", text: `Centinela · ${L.nombre}${v.flota && (m.remitente.nombre || m.remitente.correo) ? " · " + L.t("ficha.de", { remitente: corto(m.remitente.nombre || m.remitente.correo) }) : ""}` }),
           h("div", { class: "ver" },
@@ -628,10 +645,12 @@
     else if (grave) botones.append(h("details", null, h("summary", { text: L.t("alto.masOpciones") }), abrir(L.t("alto.abrirNoRec"), "enlace")));
     else botones.append(abrir(L.t("alto.abrir"), "enlace"));
 
-    dlg.append(h("div", { class: "hoja" },
-      h("div", { class: "franja", "aria-hidden": "true" }),
+    // El centinela llega en guardia y levanta la señal: el gesto se ve al abrir.
+    const guardia = P.centinela({ nivel: grave ? "peligroso" : "sospechoso", pose: "guardia" });
+    dlg.append(h("div", { class: "barrera", "aria-hidden": "true" }, h("span", { class: "palo" }), h("span", { class: "eje" })),
+      h("div", { class: "hoja" },
       h("div", { class: "cab" },
-        P.alto(),
+        guardia,
         h("div", null,
           h("p", { class: "lema", text: L.t("alto.lema") }),
           h("h2", { id: "ct", text: L.t("alto.titulo") }),
@@ -650,6 +669,7 @@
     dlg.addEventListener("click", (e) => { if (e.target === dlg) cerrarAlto(); });
     try { dlg.showModal(); } catch { dlg.setAttribute("open", ""); }
     noAbrir.focus();
+    requestAnimationFrame(() => P.posar(guardia, "alto"));
   }
 
   // Frena los clics en enlaces graves y pide confirmación.
