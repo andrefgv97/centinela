@@ -842,9 +842,12 @@ async function main() {
       comprobar(m.nota < 44 && m.alto <= 600, `Panel en pausa: en inglés también cabe (${m.alto})`);
       await guardar({ idioma: "es" });
       await dice("En pausa en este sitio: pasan anuncios y rastreadores.");
+      // Cancelar y quitar la pausa seguidos, sin esperar entre un clic y otro:
+      // el segundo no se puede perder aunque el panel aún esté repintando.
       await pulsar("vaciar-no");
       await pulsar("pausa");
       await dice("De guardia: anuncios, rastreadores y correo.");
+      await cuando(() => !!document.querySelector("#vaciar"));
       comprobar(!(await page.isChecked("#pausa")) && (await medir()).puesto === "guardia/sin-alertas", "Panel: al quitar la pausa, el centinela vuelve a su guardia");
       // Con todo apagado, el centinela se duerme.
       await pulsar("global");

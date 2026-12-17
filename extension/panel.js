@@ -74,8 +74,11 @@ $("global").addEventListener("change", async (e) => {
 });
 
 $("pausa").addEventListener("change", async (e) => {
+  // Lo que pediste se lee antes de esperar nada: si otro repintado llega
+  // mientras tanto, devuelve el interruptor a como estaba y el clic se perdería.
+  const pausar = e.target.checked;
   const dominio = await dominioActual();
-  if (dominio) await pausarSitio(dominio, e.target.checked);
+  if (dominio) await pausarSitio(dominio, pausar);
   await pintar();
 });
 
