@@ -1,0 +1,12 @@
+Tipografías de las páginas de Centinela (panel, revisor de archivos y práctica).
+Van dentro de la extensión para no pedir nada a Internet. No se inyectan en las
+páginas de correo: el aviso dentro de Gmail y Outlook usa las letras del sistema.
+
+Las tres se distribuyen bajo la SIL Open Font License 1.1 (el texto completo está
+junto a cada una) y están sin modificar; solo se les cambió el nombre de archivo.
+
+  AtkinsonHyperlegibleNext.ttf   Atkinson Hyperlegible Next, peso variable 200-800
+  AtkinsonHyperlegibleMono.ttf   Atkinson Hyperlegible Mono, peso variable 200-800
+  BigShouldersStencil.ttf        Big Shoulders Stencil, peso variable 100-900
+
+Origen, versión y huellas SHA-256: ver AUDITORIA.md en la raíz del repositorio.

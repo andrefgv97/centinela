@@ -1,6 +1,12 @@
 // Lógica compartida. Sin red, sin eval.
 // Estado: reglas activas y reglas dinámicas (sitios en pausa) del propio
-// navegador, más una única preferencia local ("youtube": sí/no).
+// navegador, más unas pocas preferencias locales (chrome.storage.local):
+//   youtube, correo        módulos opcionales encendidos (sí/no)
+//   idioma                 "auto", "es" o "en"
+//   correoLimpios          avisar también de los correos sin alertas (sí/no)
+//   correoConfiables       direcciones de los remitentes en los que confías
+//   ajustes                tema, fondo animado y opacidad de las páginas
+// Nada de esto sale del navegador.
 
 export const CONJUNTOS = ["anuncios", "rastreadores"];
 const PRIORIDAD_PAUSA = 100;
@@ -87,6 +93,18 @@ export async function guardarCorreo(activo) {
   }
 }
 
+// Preferencias de Correo seguro y del idioma (las lee también correo.js).
+export async function preferencias() {
+  const v = await chrome.storage.local.get(["idioma", "correoLimpios", "correoConfiables"]);
+  return {
+    idioma: v.idioma === "es" || v.idioma === "en" ? v.idioma : "auto",
+    limpios: v.correoLimpios !== false,
+    confiables: Array.isArray(v.correoConfiables) ? v.correoConfiables.filter((x) => typeof x === "string") : []
+  };
+}
+export const guardarLimpios = (activo) => chrome.storage.local.set({ correoLimpios: !!activo });
+export const vaciarConfiables = () => chrome.storage.local.set({ correoConfiables: [] });
+
 // Registra o retira los scripts de contenido según el estado actual.
 // Los sitios en pausa quedan excluidos de todo.
 export async function sincronizar() {
@@ -129,7 +147,7 @@ export async function sincronizar() {
     scripts.push({
       id: "correo",
       matches: ORIGENES_CORREO.origins,
-      js: ["correo/datos.js", "correo/motor.js", "correo/correo.js"],
+      js: ["textos.js", "dibujos.js", "correo/datos.js", "correo/motor.js", "correo/correo.js"],
       css: ["correo/correo.css"],
       runAt: "document_idle",
       persistAcrossSessions: true

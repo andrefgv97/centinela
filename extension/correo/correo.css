@@ -1,14 +1,16 @@
-/* Centinela — Correo seguro: marca los enlaces con riesgo dentro del correo. */
+/* Centinela — Correo seguro: marca los enlaces con riesgo dentro del correo.
+   El aviso en sí vive en un árbol cerrado (Shadow DOM) con sus propios estilos;
+   aquí solo va lo que tiene que tocar la página. */
 a[data-centinela-riesgo="critica"],
 a[data-centinela-riesgo="alta"] {
   outline: 2px solid #c4202e !important;
   outline-offset: 1px !important;
-  background-color: rgba(196, 32, 46, .10) !important;
+  background-color: rgba(196, 32, 46, .12) !important;
   border-radius: 2px !important;
   cursor: help !important;
 }
 a[data-centinela-riesgo="media"] {
-  outline: 2px dashed #b25e00 !important;
+  outline: 2px dashed #a8480a !important;
   outline-offset: 1px !important;
+  border-radius: 2px !important;
 }
-centinela-correo[hidden] { display: none !important; }

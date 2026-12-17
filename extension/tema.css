@@ -1,0 +1,206 @@
+/* Centinela — tema común de las páginas de la extensión (panel, revisor de
+   archivos y práctica). Todo es local: las tipografías y la filigrana van
+   dentro de la extensión.
+
+   Idea: mirar una carta al trasluz. El papel es la mesa del centinela; la luz
+   de su farol recorre el fondo y descubre la filigrana. */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fuentes/AtkinsonHyperlegibleNext.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("fuentes/AtkinsonHyperlegibleMono.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Big Shoulders Stencil"; src: url("fuentes/BigShouldersStencil.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* Paleta de día: 11 colores y blanco. */
+  --mesa: #e9e0cf; --papel: #f6f1e6; --tinta: #16202b; --suave: #44505c;
+  --rojo: #c4202e; --naranja: #a8480a; --ambar: #7a5600; --verde: #1f7a4d; --azul: #1f4e8c;
+  --luz: #ffd98a; --laton: #b08d3c;
+  --rojo-letra: #a81a27;   /* el rojo, cuando es letra sobre el papel */
+  --linea: rgba(22, 32, 43, .26); --velo: rgba(22, 32, 43, .055);
+  --resplandor: rgba(255, 250, 232, .96);
+  --sombra: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 1px 2px rgba(22, 32, 43, .14), 0 22px 36px -26px rgba(22, 32, 43, .65);
+  --opacidad: .94;
+  --f-texto: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-sello: "Big Shoulders Stencil", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-maquina: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-tema="noche"] {
+  color-scheme: dark;
+  --mesa: #101922; --papel: #1e2a37; --tinta: #f6f1e6; --suave: #c9c2b3; --azul: #9cc4ff; --rojo-letra: #ffa39c;
+  --linea: rgba(246, 241, 230, .26); --velo: rgba(246, 241, 230, .06);
+  --resplandor: rgba(255, 217, 138, .24);
+  --sombra: 0 1px 0 rgba(246, 241, 230, .08) inset, 0 22px 36px -22px rgba(0, 0, 0, .9);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(255, 217, 138, .45); }
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+a, button, input, select, label, summary { touch-action: manipulation; }
+body { margin: 0; min-height: 100vh; font: 400 1rem/1.55 var(--f-texto); color: var(--tinta); background: var(--mesa); }
+p { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 3px; }
+::selection { background: var(--luz); color: #16202b; }
+.solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ fondo */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--mesa); pointer-events: none; }
+.fondo .luz { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
+  background: radial-gradient(closest-side, var(--resplandor) 0, transparent 64%); transform: translate(-24vw, -22vh); will-change: transform; }
+/* La filigrana se pinta con el color de la mesa: solo se ve donde pasa la luz. */
+.fondo .filigrana { position: absolute; inset: 0; background: var(--mesa); opacity: .85;
+  -webkit-mask: url("imagenes/filigrana.svg") 0 0 / 320px 320px repeat; mask: url("imagenes/filigrana.svg") 0 0 / 320px 320px repeat; }
+.fondo .verjurado { position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, var(--velo) 0 1px, transparent 1px 38px); }
+:root[data-tema="noche"] .fondo .filigrana { opacity: .5; }
+@keyframes ronda { 0% { transform: translate(-24vw, -22vh); } 50% { transform: translate(20vw, -8vh); } 100% { transform: translate(27vw, 24vh); } }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-fondo="si"] .fondo .luz { animation: ronda 54s ease-in-out infinite alternate; }
+}
+
+/* ------------------------------------------------------------------- papel */
+.hoja { position: relative; border: 1px solid var(--linea); border-radius: 6px; box-shadow: var(--sombra);
+  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), color-mix(in srgb, var(--papel) calc(var(--opacidad) * 100%), transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.franja { height: 6px; border-radius: 5px 5px 0 0;
+  background: repeating-linear-gradient(135deg, var(--rojo) 0 10px, transparent 10px 20px, var(--azul) 20px 30px, transparent 30px 40px); }
+
+/* ------------------------------------------------------------------ letras */
+h1, h2, h3 { margin: 0; }
+h1 { font: 800 clamp(2.9rem, 7.6vw, 5.75rem)/.9 var(--f-sello); letter-spacing: .012em; text-transform: uppercase; text-wrap: balance; }
+h2 { font: 700 1.75rem/1.05 var(--f-sello); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
+h3 { font: 700 1rem/1.3 var(--f-texto); text-wrap: balance; }
+.lema { font: 500 1.25rem/1.35 var(--f-texto); text-wrap: balance; }
+.suave { color: var(--suave); }
+.menor { font-size: .8125rem; line-height: 1.45; }
+.maquina { font-family: var(--f-maquina); overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- cabecera */
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; min-height: 44px; }
+.marca .farol { width: 40px; height: 50px; flex: none; filter: drop-shadow(0 2px 2px rgba(22, 32, 43, .35)); }
+.marca strong, .marca h1 { font: 800 1.75rem/1 var(--f-sello); letter-spacing: .06em; text-transform: uppercase; }
+.marca > div { min-width: 0; }
+.marca span { display: block; font-size: .8125rem; color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* El farol del centinela: su lente es el ojo y parpadea de vez en cuando. */
+.farol .parpado { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.2); }
+.farol[data-nivel="peligroso"] .parpado { transform: scaleY(.06); }
+.farol[data-nivel="apagado"] .parpado { transform: scaleY(.42); }
+@keyframes parpadeo { 0%, 91%, 100% { transform: scaleY(.2); } 94%, 96% { transform: scaleY(1); } }
+/* El parpadeo se apaga con el mismo ajuste que el fondo animado. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-fondo="si"] .farol.vivo:not([data-nivel="apagado"]) .parpado { animation: parpadeo 6.4s ease-in-out infinite; }
+}
+
+/* ----------------------------------------------------------------- botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.1rem;
+  border: 1.5px solid var(--tinta); border-radius: 4px; background: transparent; color: var(--tinta);
+  font: 600 1rem/1.2 var(--f-texto); text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--velo); }
+.boton.lleno { background: var(--tinta); color: var(--papel); }
+.boton.lleno:hover { background: color-mix(in srgb, var(--tinta) 86%, var(--papel)); }
+.boton.alto { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.boton.alto:hover { background: color-mix(in srgb, var(--rojo) 88%, #000); }
+.boton:active { transform: translateY(1px); }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.enlace { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .15rem; border: 0; background: none; color: var(--azul);
+  font: 600 1rem/1.2 var(--f-texto); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.enlace:hover { text-decoration-thickness: 2px; }
+.enlace:active { color: var(--tinta); }
+/* Donde el enlace va más bajo (dentro de un renglón), la zona de toque sigue
+   midiendo 44 px gracias a este margen invisible. */
+.enlace.bajo { min-height: 32px; padding-block: .2rem; }
+.enlace.bajo::after { content: ""; position: absolute; inset: -6px -4px; }
+
+/* Interruptor: una pieza de latón que corre por su guía. */
+.interruptor { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 48px; height: 28px; margin: 0;
+  border: 1.5px solid var(--suave); border-radius: 14px; background: var(--velo); cursor: pointer; }
+.interruptor:hover:not(:disabled) { border-color: var(--tinta); }
+/* La pieza mide 28 px de alto; su zona de toque, 46. */
+.interruptor::before { content: ""; position: absolute; inset: -9px -4px; }
+.interruptor::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3c4 0, #d9b95c 34%, var(--laton) 62%, #7d6226 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 0 0 1px #4a3912; transition: transform .15s ease-out; }
+.interruptor:checked, .interruptor:checked:hover:not(:disabled) { background: var(--verde); border-color: var(--verde); }
+.interruptor:checked:hover:not(:disabled) { box-shadow: 0 0 0 1.5px var(--tinta); }
+.interruptor:checked::after { transform: translateX(20px); }
+.interruptor:disabled { opacity: .5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .interruptor::after { transition: none; } }
+
+select, input[type="range"] { font: inherit; color: inherit; }
+select { min-height: 44px; padding: .35rem 2rem .35rem .7rem; border: 1.5px solid var(--suave); border-radius: 4px; background-color: var(--papel); color: var(--tinta); cursor: pointer; }
+select:hover { border-color: var(--tinta); }
+input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--rojo); cursor: pointer; }
+
+/* ------------------------------------------------------- sello y trasluz */
+.n-peligroso { --nivel: var(--rojo); } .n-sospechoso { --nivel: var(--naranja); }
+.n-precaucion { --nivel: var(--ambar); } .n-sin-alertas { --nivel: var(--verde); }
+.sello { display: inline-block; font: 800 1.5rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  padding: .42rem .8rem .34rem; border-radius: 3px; transform: rotate(-2.5deg);
+  background: radial-gradient(circle at 12% 30%, rgba(255, 255, 255, .18) 0 1px, transparent 1.5px) 0 0 / 9px 7px,
+    radial-gradient(circle at 70% 80%, rgba(0, 0, 0, .16) 0 1px, transparent 1.5px) 0 0 / 11px 9px, var(--nivel);
+  box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--nivel); }
+
+.trasluz { border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; font: 500 1rem/1.35 var(--f-maquina); }
+.trasluz .renglon { display: grid; grid-template-columns: 4.4rem 1fr; }
+.trasluz .renglon + .renglon { border-top: 1px solid var(--linea); }
+.trasluz .et { font: 700 1.0625rem/1 var(--f-sello); letter-spacing: .1em; text-transform: uppercase; padding: .82rem .6rem 0; background: #16202b; color: #f6f1e6; }
+.trasluz .val { padding: .62rem .85rem; min-width: 0; overflow-wrap: anywhere; }
+.trasluz .dice .val { background: color-mix(in srgb, var(--papel) 60%, transparent); color: var(--suave); }
+.trasluz .es .et { background: #7d6226; }
+.trasluz .es .val { position: relative; overflow: hidden; color: #16202b; font-weight: 700;
+  background: radial-gradient(130% 190% at 16% 50%, #fff3cf 0, var(--luz) 40%, #eec160 100%); }
+.trasluz mark { background: transparent; color: #a3111f; font-weight: 800; border-radius: 45%; box-shadow: 0 0 0 1.6px #c4202e; padding: 0 2px; margin: 0 1.5px; }
+@keyframes haz { to { transform: translateX(110%); } }
+@keyframes revelar { from { opacity: .9; } to { opacity: 0; } }
+@keyframes estampar { 0% { opacity: 0; transform: rotate(-9deg) scale(1.7); } 70% { opacity: 1; transform: rotate(-2.5deg) scale(.96); } 100% { transform: rotate(-2.5deg) scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .revela .es .val::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 0, rgba(255, 255, 255, .85) 45%, transparent 70%); transform: translateX(-110%); animation: haz .9s .25s ease-out 1 both; }
+  /* Un velo del color del cristal tapa el texto y se retira: solo cambia su opacidad. */
+  .revela .es .val::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(130% 190% at 16% 50%, #fff3cf 0, var(--luz) 40%, #eec160 100%); animation: revelar .9s .25s ease-out 1 both; }
+  .revela .sello, .sello.revela { animation: estampar .32s cubic-bezier(.2, .8, .3, 1.2) 1 both; }
+}
+
+/* ----------------------------------------------------------------- motivos */
+.motivos { list-style: none; margin: 0; padding: 0; }
+.motivos li { display: grid; grid-template-columns: 18px 1fr; gap: .65rem; padding: .5rem 0; }
+.oct { position: relative; width: 18px; height: 18px; margin-top: .2rem; background: var(--anillo, var(--c)); }
+.oct, .oct::after { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.oct::after { content: ""; position: absolute; inset: 2px; background: var(--c); }
+:root[data-tema="noche"] .oct { --anillo: var(--tinta); }
+.s-critica { --c: var(--rojo); } .s-alta { --c: var(--naranja); } .s-media { --c: var(--ambar); } .s-baja, .s-info { --c: #44505c; }
+.sev { display: inline-block; font: 700 .9375rem/1 var(--f-sello); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--c);
+  padding: .22rem .45rem .16rem; border-radius: 2px; margin-left: .35rem; vertical-align: 1px; }
+.motivos .detalle { color: var(--suave); }
+.motivos .trasluz { margin-top: .45rem; max-width: 34rem; font-size: .9375rem; }
+
+/* ----------------------------------------------------------------- ajustes */
+dialog.hoja { padding: 0; color: var(--tinta); width: min(26rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); overflow: auto; overscroll-behavior: contain;
+  background: repeating-linear-gradient(0deg, var(--velo) 0 1px, transparent 1px 3px), var(--papel); }
+dialog.hoja::backdrop { background: rgba(10, 16, 23, .62); }
+.ajustes { padding: 1.1rem 1.25rem 1.25rem; display: grid; gap: .25rem; }
+.ajustes h2 { margin-bottom: .5rem; }
+.ajuste { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; border-top: 1px dashed var(--linea); }
+.ajuste > span, .ajuste label { font-weight: 600; }
+.ajuste select { flex: 0 1 11.5rem; min-width: 0; }
+.ajuste .rotulo { display: flex; justify-content: space-between; gap: 1rem; }
+.ajuste output { color: var(--suave); font-variant-numeric: tabular-nums; }
+.ajuste.apilado { flex-direction: column; align-items: stretch; gap: 0; padding-top: .6rem; }
+.ajustes .boton { margin-top: .9rem; justify-self: end; }
+
+/* Aviso breve que aparece abajo y se va solo. */
+.aviso-breve { position: fixed; left: 50%; bottom: 1.25rem; z-index: 50; transform: translateX(-50%); max-width: min(30rem, calc(100vw - 2rem));
+  padding: .7rem 1rem; border-radius: 4px; background: #16202b; color: #f6f1e6; border-left: 5px solid var(--luz);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .7); font-weight: 600; }
+:root[data-tema="noche"] .aviso-breve { background: #f6f1e6; color: #16202b; border-left-color: var(--laton); }
+/* Su voz para los lectores de pantalla: no se ve ni ocupa sitio. */
+.voz { top: 0; left: 0; }
+
+@media (forced-colors: active) {
+  .hoja, .sello, .sev, .trasluz, .interruptor { border: 1px solid CanvasText; }
+  .oct { forced-color-adjust: none; }
+}

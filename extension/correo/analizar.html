@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" data-titulo="archivo.titulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centinela</title>
+<meta name="theme-color" content="#e9e0cf">
+<link rel="preload" href="../fuentes/AtkinsonHyperlegibleNext.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fuentes/BigShouldersStencil.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<link rel="stylesheet" href="paginas.css">
+<script src="../textos.js"></script>
+<script src="../dibujos.js"></script>
+<script src="../tema.js"></script>
+</head>
+<body class="pagina revisor">
+<a class="boton lleno salto" href="#contenido" data-t="comun.saltar"></a>
+<header class="cabecera">
+  <div class="marca">
+    <span id="farol"></span>
+    <div><strong translate="no">Centinela</strong><span id="modulo"></span></div>
+  </div>
+  <nav class="acciones" data-t-aria="comun.secciones">
+    <a class="boton" href="demo.html" data-t="archivo.volver"></a>
+    <button type="button" class="boton" id="ajustes" data-t="ajustes.titulo"></button>
+  </nav>
+</header>
+<main id="contenido">
+  <section class="portada">
+    <h1 data-t="archivo.titulo"></h1>
+    <p class="lema" data-t="archivo.lema"></p>
+    <p data-t="archivo.intro"></p>
+    <p class="honesto hoja" data-t="archivo.honesto"></p>
+  </section>
+  <section aria-labelledby="t-soltar">
+    <div class="zona" id="zona">
+      <span id="farol-zona"></span>
+      <div class="hacer">
+        <h2 id="t-soltar" data-t="archivo.soltar"></h2>
+        <input type="file" id="archivo" class="solo-lector">
+        <label class="boton lleno" for="archivo" id="elegir"></label>
+        <p class="estado" id="estado" role="status"></p>
+      </div>
+    </div>
+    <div id="resultado"></div>
+    <section class="ejemplos" aria-labelledby="t-ejemplos">
+      <h2 id="t-ejemplos" data-t="archivo.ejemplos"></h2>
+      <p class="suave" data-t="archivo.ejemplosD"></p>
+      <div class="botones" id="ejemplos"></div>
+    </section>
+  </section>
+</main>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="archivo.js"></script>
+<script src="analizar.js"></script>
+</body>
+</html>

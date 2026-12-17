@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Centinela",
-  "version": "1.2.0",
-  "description": "Bloquea anuncios y rastreadores, y avisa de correos peligrosos en Gmail y Outlook. Sin telemetría ni conexiones propias.",
+  "version": "1.3.0",
+  "description": "__MSG_descripcion__",
+  "default_locale": "en",
   "minimum_chrome_version": "120",
   "permissions": [
     "declarativeNetRequest",
@@ -58,6 +59,6 @@
     ]
   },
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   }
 }

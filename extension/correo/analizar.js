@@ -1,0 +1,244 @@
+// Centinela — revisor de archivos. Lee en esta pestaña el archivo que sueltes,
+// lo pasa por archivo.js y enseña qué es por dentro. El archivo no sale de tu
+// equipo: esta página no puede hacer conexiones (lo impide la política de
+// seguridad de la extensión) y no ejecuta nada de lo que lee.
+(() => {
+  "use strict";
+  const T = globalThis.CentinelaTema, P = globalThis.CentinelaDibujos, A = globalThis.CentinelaArchivo, C = globalThis.CentinelaCorreo;
+  const h = T.h, $ = (id) => document.getElementById(id);
+  const zona = $("zona"), entrada = $("archivo"), estado = $("estado"), resultado = $("resultado");
+  let L = T.L;
+  let ultimo = null;   // { r, huella } del último archivo revisado
+  let turno = 0;
+  let aviso = null;    // qué dice la línea de estado: null, "leyendo", "listo" o "error"
+
+  const farol = P.farol({ cara: true, nivel: "apagado" });
+  const lampara = P.farol({ cara: true, nivel: "precaucion" });
+  farol.classList.add("vivo");
+  lampara.classList.add("vivo");
+  $("farol").replaceWith(farol);
+  $("farol-zona").replaceWith(lampara);
+
+  // ------------------------------------------------------------- piezas
+  const mayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function tamano(n) {
+    const num = (v) => new Intl.NumberFormat(L.idioma, { maximumFractionDigits: 1 }).format(v);
+    const bytes = L.t("archivo.bytes", { n: new Intl.NumberFormat(L.idioma).format(n) });
+    if (n < 1024) return bytes;
+    return n < 1048576 ? `${num(n / 1024)}\u00a0KB (${bytes})` : `${num(n / 1048576)}\u00a0MB (${bytes})`;
+  }
+  function valor(texto, x, frente) {
+    const span = h("span", { class: "val" });
+    const s = String(texto ?? "");
+    const marcas = x ? C.senalar(s, x, frente) : [];
+    let i = 0;
+    for (const d of marcas) {
+      if (d.i < i) continue;
+      if (d.i > i) span.append(s.slice(i, d.i));
+      const pista = d.parece ? L.t("ficha.parece", { letra: d.parece }) : d.parece === "" ? L.t("ficha.rara") : null;
+      span.append(h("mark", { text: s.slice(d.i, d.i + d.n), title: pista }));
+      i = d.i + d.n;
+    }
+    if (i < s.length || !marcas.length) span.append(s.slice(i));
+    return span;
+  }
+  const trasluz = (dice, es, x) => h("div", { class: "trasluz", translate: "no" },
+    h("div", { class: "renglon dice" }, h("span", { class: "et", text: L.par.dice }), valor(dice, x)),
+    h("div", { class: "renglon es" }, h("span", { class: "et", text: L.par.es }), valor(es, x, dice)));
+  // La huella en grupos de ocho, que se comparan mejor a ojo. Entre grupo y
+  // grupo no hay espacios: al copiarla a mano sale entera.
+  const grupos = (hex) => (hex.match(/.{1,8}/g) || []).flatMap((g, i) => (i ? [h("wbr"), h("span", { text: g })] : [h("span", { text: g })]));
+  const octagono = (sev) => h("span", { class: `oct s-${sev || "info"}${sev ? "" : " limpio"}`, "aria-hidden": "true" });
+
+  function motivo(x) {
+    const t = L.motivo(x);
+    // El motivo de un enlace peligroso trae dentro el del propio enlace.
+    const par = x.datos && x.datos.dice && x.datos.es ? x : x.datos && x.datos.hallazgo && x.datos.hallazgo.datos && x.datos.hallazgo.datos.dice ? x.datos.hallazgo : null;
+    return h("li", { class: "s-" + x.sev },
+      octagono(x.sev),
+      h("div", null,
+        h("p", null, h("strong", { text: t.titulo }), " ", h("span", { class: "sev", text: L.sev(x.sev) })),
+        h("p", { class: "detalle", text: t.detalle }),
+        par ? trasluz(par.datos.dice, par.datos.es, par) : null));
+  }
+
+  // La línea de estado se escribe desde su clave, para que cambie de idioma con
+  // el resto de la página.
+  function decir(clave) {
+    aviso = clave;
+    const texto = !clave ? "" : clave === "listo" && ultimo ? L.t("archivo.listo", { nivel: L.nivel(ultimo.r.nivel) }) : L.t("archivo." + clave);
+    if (estado.textContent !== texto) estado.textContent = texto;
+  }
+
+  function pintar(nuevo) {
+    $("modulo").textContent = L.nombre;
+    $("elegir").textContent = L.t(ultimo ? "archivo.otro" : "archivo.elegir");
+    zona.classList.toggle("compacta", !!ultimo);
+    pintarEjemplos();
+    decir(aviso);
+    if (!ultimo) { resultado.replaceChildren(); P.encender(farol, "apagado"); return; }
+    const { r, huella } = ultimo;
+    P.encender(farol, r.nivel);
+
+    const cuerpo = h("div", { class: "cuerpo" },
+      h("div", { class: "veredicto" },
+        h("h2", { class: "sello", text: L.nivel(r.nivel) }),
+        h("p", { class: "frase", text: L.fraseArchivo(r.nivel) })),
+      trasluz(r.nombre || "?", mayuscula(L.real(r.real))),
+      h("dl", { class: "datos" },
+        h("dt", { text: L.t("archivo.tam") }), h("dd", { text: tamano(r.tam) }),
+        h("dt", { text: L.t("archivo.huella") }),
+        h("dd", null, huella
+          ? h("div", { class: "huella" }, h("code", { translate: "no" }, ...grupos(huella)),
+              h("button", { type: "button", class: "enlace bajo", text: L.t("archivo.copiar"), onclick: (e) => copiar(huella, e.currentTarget) }))
+          : h("span", { class: "suave", text: L.t("archivo.huellaNo") }),
+          huella ? h("p", { class: "menor suave", text: L.t("archivo.huellaD") }) : null)));
+
+    if (r.hallazgos.length) {
+      cuerpo.append(h("section", null, h("h3", { text: L.t("archivo.motivos") }), h("ul", { class: "motivos" }, ...r.hallazgos.map(motivo))));
+    }
+    if (r.entradas.length) {
+      const visibles = r.entradas.slice(0, 40);
+      const resto = Math.max(r.totalEntradas, r.entradas.length) - visibles.length;
+      cuerpo.append(h("section", null, h("h3", { text: L.t("archivo.dentro") }),
+        // La gravedad de lo que va dentro se dice también con palabras, no solo con el color.
+        h("ul", { class: "lista-llana" }, ...visibles.map((e) => h("li", { class: e.sev ? "s-" + e.sev : null },
+          octagono(e.sev),
+          h("span", null, h("span", { class: "maquina", translate: "no", text: e.nombre }), e.sev ? h("span", { class: "sev", text: L.sev(e.sev) }) : null),
+          h("span", { class: "tam", text: (e.cifrado ? L.t("archivo.cifrado") + " · " : "") + tamano(e.tam).split(" (")[0] })))),
+        resto > 0 ? h("p", { class: "menor suave", text: L.t("archivo.masEntradas", { n: resto }) }) : null));
+    }
+    if (r.enlaces.length) {
+      // Las direcciones se enseñan como texto: aquí no hay nada en lo que hacer clic.
+      cuerpo.append(h("section", null, h("h3", { text: L.t("archivo.enlaces") }),
+        h("ul", { class: "lista-llana" }, ...r.enlaces.slice(0, 30).map((e) => h("li", null,
+          octagono(e.sev), h("span", { class: "maquina", translate: "no", text: Array.from(e.href).slice(0, 160).join("") }), h("span"),
+          e.hallazgos && e.hallazgos[0] ? h("span", { class: "nota", text: L.motivo(e.hallazgos[0]).titulo }) : null)))));
+    }
+    if (r.texto) {
+      cuerpo.append(h("details", { class: "texto" },
+        h("summary", { text: L.t("archivo.verTexto") }),
+        h("p", { class: "menor suave", text: L.t("archivo.textoNota") }),
+        h("pre", { tabindex: "0", translate: "no", text: r.texto })));
+    }
+    const hoja = h("article", { class: `hoja ficha-archivo n-${r.nivel}${nuevo ? " revela" : ""}`, tabindex: "-1", "aria-label": `${L.nivel(r.nivel)}. ${L.fraseArchivo(r.nivel)}` },
+      h("div", { class: "franja", "aria-hidden": "true" }), cuerpo);
+    resultado.replaceChildren(hoja);
+    if (nuevo) {
+      decir("listo");
+      hoja.focus({ preventScroll: true });
+      hoja.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }
+
+  async function copiar(texto, boton) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      boton.textContent = L.t("archivo.copiada");
+      T.avisar(L.t("archivo.copiada"));
+      setTimeout(() => { if (boton.isConnected) boton.textContent = L.t("archivo.copiar"); }, 2400);
+    } catch {
+      // Sin permiso para el portapapeles: se deja seleccionada para copiarla a mano.
+      const rango = document.createRange();
+      rango.selectNodeContents(boton.previousElementSibling);
+      getSelection().removeAllRanges();
+      getSelection().addRange(rango);
+    }
+  }
+
+  // ------------------------------------------------------------- lectura
+  async function revisar(archivo) {
+    const mio = ++turno;
+    decir("leyendo");
+    try {
+      // Hasta 64 MB se lee entero; de los más grandes, solo el principio.
+      const entero = archivo.size <= A.LIMITE;
+      const bufer = await (entero ? archivo : archivo.slice(0, A.CABEZA)).arrayBuffer();
+      const r = await A.analizarArchivo(new Uint8Array(bufer), archivo.name, { tam: archivo.size });
+      let huella = null;
+      if (entero && globalThis.crypto?.subtle) {
+        const d = new Uint8Array(await crypto.subtle.digest("SHA-256", bufer));
+        huella = Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      if (mio !== turno) return;
+      ultimo = { r, huella };
+      pintar(true);
+    } catch (err) {
+      console.error(err);
+      if (mio !== turno) return;
+      ultimo = null;
+      aviso = "error";
+      pintar(false);
+    }
+  }
+
+  // ------------------------------------------------------------ ejemplos
+  // Tres archivos de mentira para probar el revisor sin tener uno a mano. Se
+  // fabrican aquí, en memoria: no son programas de verdad, no se guardan y
+  // pasan por la misma lectura que un archivo soltado.
+  const letras = (t) => Uint8Array.from(t, (c) => c.charCodeAt(0) & 0xff);
+  const TABLA_CRC = Uint32Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc32 = (b) => { let c = 0xffffffff; for (const x of b) c = TABLA_CRC[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  // Un ZIP con un solo archivo guardado sin comprimir.
+  function zipSencillo(nombre, contenido) {
+    const n = letras(nombre), d = new TextEncoder().encode(contenido), suma = crc32(d);
+    const total = 30 + n.length + d.length + 46 + n.length + 22;
+    const b = new Uint8Array(total), v = new DataView(b.buffer);
+    v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint32(14, suma, true); v.setUint32(18, d.length, true); v.setUint32(22, d.length, true); v.setUint16(26, n.length, true);
+    b.set(n, 30); b.set(d, 30 + n.length);
+    const c = 30 + n.length + d.length;
+    v.setUint32(c, 0x02014b50, true); v.setUint16(c + 4, 20, true); v.setUint16(c + 6, 20, true); v.setUint32(c + 16, suma, true); v.setUint32(c + 20, d.length, true); v.setUint32(c + 24, d.length, true); v.setUint16(c + 28, n.length, true);
+    b.set(n, c + 46);
+    const f = c + 46 + n.length;
+    v.setUint32(f, 0x06054b50, true); v.setUint16(f + 8, 1, true); v.setUint16(f + 10, 1, true); v.setUint32(f + 12, 46 + n.length, true); v.setUint32(f + 16, c, true);
+    return b;
+  }
+  const EJEMPLOS = [
+    { clave: "ej1", nombre: { es: "Comprobante.pdf.exe", en: "Receipt.pdf.exe" }, hacer() {
+      // Solo la cabecera que identifica a un programa de Windows; lo demás son ceros.
+      const b = new Uint8Array(1024);
+      b.set(letras("MZ"), 0); b[0x3c] = 0x80; b.set(letras("PE\0\0"), 0x80); b[0x84] = 0x4c; b[0x85] = 0x01;
+      return b;
+    } },
+    { clave: "ej2", nombre: { es: "Factura.html", en: "Invoice.html" }, hacer(idioma) {
+      // El formulario apunta a una dirección reservada para ejemplos: no existe en Internet.
+      const destino = "http:" + "//203.0.113.9/guardar";
+      const [titulo, entrar] = idioma === "es" ? ["Inicia sesión para ver tu factura", "Entrar"] : ["Sign in to view your invoice", "Sign in"];
+      return new TextEncoder().encode(`<!doctype html>\n<html>\n<body>\n<h1>${titulo}</h1>\n<form action="${destino}" method="post">\n  <input name="usuario">\n  <input type="password" name="clave">\n  <button>${entrar}</button>\n</form>\n</body>\n</html>\n`);
+    } },
+    { clave: "ej3", nombre: { es: "partituras.zip", en: "scores.zip" }, hacer(idioma) {
+      return idioma === "es" ? zipSencillo("notas/ensayo.txt", "Ensayo el jueves a las siete.\n") : zipSencillo("notes/rehearsal.txt", "Rehearsal on Thursday at seven.\n");
+    } },
+  ];
+  function pintarEjemplos() {
+    $("ejemplos").replaceChildren(...EJEMPLOS.map((e) => h("button", { type: "button", class: "ejemplo hoja", onclick: () => revisar(new File([e.hacer(L.idioma)], e.nombre[L.idioma] || e.nombre.es)) },
+      h("span", { class: "maquina", translate: "no", text: e.nombre[L.idioma] || e.nombre.es }),
+      h("span", { class: "menor suave", text: L.t("archivo." + e.clave) }))));
+  }
+
+  entrada.addEventListener("change", () => {
+    const f = entrada.files && entrada.files[0];
+    if (f) revisar(f);
+    entrada.value = "";
+  });
+  // Soltar en cualquier punto de la página vale. Y, sobre todo, se impide que
+  // el navegador abra el archivo en la pestaña al soltarlo.
+  const traeArchivos = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
+  for (const tipo of ["dragenter", "dragover"]) {
+    document.addEventListener(tipo, (e) => {
+      e.preventDefault();
+      if (traeArchivos(e)) { e.dataTransfer.dropEffect = "copy"; zona.classList.add("encima"); }
+    });
+  }
+  document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) zona.classList.remove("encima"); });
+  document.addEventListener("drop", (e) => {
+    e.preventDefault();
+    zona.classList.remove("encima");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) revisar(f);
+  });
+
+  $("ajustes").addEventListener("click", () => T.abrirAjustes());
+  T.ponerFondo();
+  T.iniciar((l) => { L = l; pintar(false); });
+})();
