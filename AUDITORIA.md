@@ -73,6 +73,7 @@ Una tipografía es un archivo de datos, pero la interpreta el navegador, así qu
 - `activeTab` solo da acceso a la dirección de la pestaña actual cuando abres el panel, para el botón "Pausar en este sitio".
 - No hay permiso `tabs`, ni `history`, ni `cookies`, ni `webRequest`, ni `clipboardRead`.
 - Los permisos de sitios son todos opcionales y se piden al encender cada módulo: todos los sitios para "Ocultar huecos" (inyecta un archivo CSS, no JavaScript), YouTube para su módulo, y Gmail y Outlook web para Correo seguro.
+- El paquete lleva solo archivos que se pueden leer y revisar. Las versiones 1.0.0 y 1.1.0 llevaban además `_metadata/`: dos índices binarios de las reglas que Chrome genera él solo al cargar la extensión y que se colaron en el repositorio al probar la 1.0.0. Se quitaron en la 1.3.0. Al cargar la extensión, Chrome los crea de nuevo a partir de `reglas/*.json`, que es lo que se audita; se comprobó cargándola desde una carpeta limpia (los índices que generó eran idénticos, byte a byte, a los que había).
 
 Qué se guarda, y dónde. Todo queda en el navegador (`chrome.storage.local` y las reglas dinámicas); nada se sincroniza ni se envía:
 
