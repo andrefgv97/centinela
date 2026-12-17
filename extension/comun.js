@@ -66,6 +66,27 @@ export async function guardarYoutube(activo) {
   }
 }
 
+// --- Correo seguro (Gmail y Outlook web) ---
+// No depende del bloqueo de anuncios: protege aunque el bloqueo esté apagado.
+const ORIGENES_CORREO = {
+  origins: [
+    "*://mail.google.com/*", "*://outlook.live.com/*", "*://outlook.office.com/*",
+    "*://outlook.office365.com/*", "*://outlook.cloud.microsoft/*"
+  ]
+};
+export async function correoActivo() {
+  const { correo } = await chrome.storage.local.get("correo");
+  return correo === true && (await chrome.permissions.contains(ORIGENES_CORREO));
+}
+// Debe llamarse directamente desde el clic (Chrome exige un gesto del usuario).
+export const pedirCorreo = () => chrome.permissions.request(ORIGENES_CORREO);
+export async function guardarCorreo(activo) {
+  await chrome.storage.local.set({ correo: activo });
+  if (!activo) {
+    try { await chrome.permissions.remove(ORIGENES_CORREO); } catch { /* cubierto por <all_urls> */ }
+  }
+}
+
 // Registra o retira los scripts de contenido según el estado actual.
 // Los sitios en pausa quedan excluidos de todo.
 export async function sincronizar() {
@@ -100,6 +121,17 @@ export async function sincronizar() {
       world: "MAIN",
       allFrames: true,
       runAt: "document_start",
+      persistAcrossSessions: true
+    });
+  }
+
+  if (await correoActivo()) {
+    scripts.push({
+      id: "correo",
+      matches: ORIGENES_CORREO.origins,
+      js: ["correo/datos.js", "correo/motor.js", "correo/correo.js"],
+      css: ["correo/correo.css"],
+      runAt: "document_idle",
       persistAcrossSessions: true
     });
   }

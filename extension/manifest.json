@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Centinela",
-  "version": "1.1.0",
-  "description": "Bloquea anuncios y rastreadores con listas locales. Sin telemetría ni conexiones propias.",
+  "version": "1.2.0",
+  "description": "Bloquea anuncios y rastreadores, y avisa de correos peligrosos en Gmail y Outlook. Sin telemetría ni conexiones propias.",
   "minimum_chrome_version": "120",
   "permissions": [
     "declarativeNetRequest",
@@ -14,7 +14,12 @@
     "<all_urls>",
     "*://*.youtube.com/*",
     "*://*.youtube-nocookie.com/*",
-    "*://*.youtubekids.com/*"
+    "*://*.youtubekids.com/*",
+    "*://mail.google.com/*",
+    "*://outlook.live.com/*",
+    "*://outlook.office.com/*",
+    "*://outlook.office365.com/*",
+    "*://outlook.cloud.microsoft/*"
   ],
   "background": {
     "service_worker": "fondo.js",

@@ -1,7 +1,8 @@
 import {
   bloqueoActivo, activarBloqueo, sitiosEnPausa, pausarSitio, sincronizar,
   permisoCosmetico, pedirCosmetico, quitarCosmetico,
-  youtubeActivo, pedirYoutube, guardarYoutube
+  youtubeActivo, pedirYoutube, guardarYoutube,
+  correoActivo, pedirCorreo, guardarCorreo
 } from "./comun.js";
 
 const $ = (id) => document.getElementById(id);
@@ -31,6 +32,7 @@ async function pintar() {
   $("youtube").checked = await youtubeActivo();
   $("youtube").disabled = !activo;
   $("cosmetico").checked = await permisoCosmetico();
+  $("correo").checked = await correoActivo();
 }
 
 $("global").addEventListener("change", async (e) => {
@@ -48,6 +50,14 @@ $("youtube").addEventListener("change", async (e) => {
   const quiere = e.target.checked;
   const concedido = quiere ? await pedirYoutube() : false;
   await guardarYoutube(quiere && concedido);
+  await sincronizar();
+  await pintar();
+});
+
+$("correo").addEventListener("change", async (e) => {
+  const quiere = e.target.checked;
+  const concedido = quiere ? await pedirCorreo() : false;
+  await guardarCorreo(quiere && concedido);
   await sincronizar();
   await pintar();
 });

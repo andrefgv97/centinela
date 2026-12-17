@@ -61,6 +61,33 @@ Conversión resultante: 3.824 reglas de anuncios + 9.322 de rastreadores (las re
 - Se añadió el permiso `storage`, que no muestra aviso, para guardar una única preferencia local: si el módulo de YouTube está activado.
 - Reglas de red de YouTube (`reglas/youtube.json`, 6 reglas, solo `block`): `api/stats/ads`, `pagead/`, `ptracking` y `get_midroll_`.
 
+### Módulo Correo seguro (v1.2.0)
+
+- Es opcional y está apagado por defecto. Al activarlo, Chrome pide permiso solo para Gmail (`mail.google.com`) y Outlook web (`outlook.live.com`, `outlook.office.com`, `outlook.office365.com`, `outlook.cloud.microsoft`). Funciona aunque el bloqueo de anuncios esté apagado.
+- Se ejecuta en el entorno aislado de la extensión (no en el de la página), así que la web de correo no puede ver ni cambiar su código.
+- Lee solo lo que ya está en pantalla del correo abierto: remitente, asunto, texto, enlaces y **nombres** de adjuntos. No abre ni descarga adjuntos, no lee cabeceras y no envía nada. No guarda el contenido de los correos: el resultado vive en memoria mientras el mensaje está abierto. La única preferencia guardada es `correo: sí/no`.
+- Sin `eval`, sin `innerHTML` (todo el texto del correo se pinta con `textContent`) y sin peticiones de red. El aviso va en un Shadow DOM cerrado con una hoja de estilos construida, que funciona aunque la web tenga una política de seguridad estricta.
+- Origen del código: el motor de la demo **Safe E-mail** (25-sep-2026, propia). Se extrajeron sus datos (90 marcas con sus dominios, tabla de caracteres confundibles, acortadores, envolturas como Safe Links y Proofpoint, servicios de envío masivo, correo gratuito y desechable, 36 reglas de texto en español e inglés) con `herramientas/datos-correo.json` como copia revisable, y se reescribió la lógica en `extension/correo/motor.js`. No se ejecutó el código de la demo para extraer los datos: se evaluaron solo los literales.
+- Lo que la demo hacía y aquí no se puede hacer: antivirus y análisis del contenido de adjuntos (macros, PDF, comprimidos), comprobación SPF/DKIM/DMARC y reputación por historial. Todo eso necesita los bytes del archivo o las cabeceras, que la web de correo no muestra. Gmail y Outlook ya hacen su propia comprobación de autenticación y avisan arriba del mensaje.
+
+Errores de la demo corregidos (cada uno tiene su prueba en `pruebas/correo.test.js`):
+
+| # | Problema en la demo | Corrección |
+|---|---|---|
+| 1 | Un boletín legítimo cuyo enlace pasa por un rastreador (SendGrid, Mailchimp…) salía como "texto engañoso" grave | El caso del rastreador se mira antes |
+| 2 | Dominios cirílicos o griegos legítimos (`орех.рф`) salían como imitación grave | Solo cuenta si imita una marca concreta |
+| 3 | Cualquier dominio que contuviera `outlook`, `google`… se marcaba como suplantación | Solo cuenta si el correo habla de esa marca, y como señal media |
+| 4 | Las sustituciones `rn→m`, `cl→d` fabricaban coincidencias (`clhl` → `dhl`) | Solo se usan con marcas de 5 letras o más |
+| 5 | Un `.js` en la consulta (`?file=jquery.min.js`) se tomaba como descarga de programa | Solo se mira el nombre del archivo de la ruta |
+| 6 | Un parámetro señuelo antes del destino real escondía la redirección | Se analizan todos los destinos candidatos |
+| 7 | Un remitente "Google" desde `@gmail.com` podía verse como oficial | Los correos gratuitos nunca son oficiales para el remitente |
+| 8, 9 | `factura.pdf.exe` seguido de un carácter invisible o un punto, `x.pdf_.exe` y `x.docm.exe` se escapaban; había tres listas de extensiones distintas | Limpieza única del nombre y una sola lista |
+| 11 | Muchas señales débiles repetidas (300 enlaces de seguimiento) sumaban hasta "sospechoso" | Repetir una señal leve no la agrava; el spam y el texto solos tienen tope |
+| 12 | Un enlace a `192.168.x.x` pesaba menos que una IP pública | Ahora pesa más: apunta a tu router o tu red |
+| 13 | Escribir "no compartas tu clave" desactivaba la detección de robo de contraseñas en los 160 caracteres siguientes | La negación solo vale en la misma oración |
+| 14 | `baypal.com` o `nicrosoft-login.com` no se detectaban (se exigía la misma primera letra) | Distancia de edición sin esa condición, con lista de palabras reales para no molestar |
+| 15 | "Inicia sesión en PayPal" con un enlace a otro sitio no se detectaba | Se compara la marca del texto con el destino |
+
 ## 4. Pruebas realizadas
 
 En Chrome 158 (headless) con la extensión cargada:
@@ -76,6 +103,12 @@ Módulo de YouTube, sobre una página de prueba servida como `www.youtube.com` (
 - Con el módulo activo se borran los datos de anuncios de los datos incrustados, de `Response.json`, de `JSON.parse` y de las respuestas anidadas, y se quitan los Shorts publicitarios. Los datos del vídeo quedan intactos.
 - Los recuadros de anuncio se ocultan con CSS y el resto de la página no cambia.
 - Al pausar el sitio o apagar el bloqueo, el módulo deja de actuar. No hubo errores de JavaScript.
+
+Módulo Correo seguro:
+
+- `node --test pruebas/*.test.js`: 18 pruebas del motor (imitaciones de dominio, enlaces, remitente, adjuntos, texto, veredicto final y un correo legítimo de una tienda y uno personal que deben salir sin alerta). También se ejecutan antes de cada release.
+- En Chrome con la extensión cargada, sobre páginas de prueba servidas como `mail.google.com` y `outlook.live.com` con una política de seguridad estricta (la nube de pruebas no puede abrir Gmail ni Outlook reales): el script se registra al activar el módulo, el aviso aparece, el enlace falso queda marcado y su clic se frena hasta confirmar, la dirección real escondida tras Safe Links se detecta, y un correo normal sale "Sin alertas". No hubo errores de JavaScript.
+- Rendimiento: un boletín de 64 000 caracteres con 300 enlaces se analiza en unos 150 ms.
 
 ## 5. Cómo repetir la auditoría
 

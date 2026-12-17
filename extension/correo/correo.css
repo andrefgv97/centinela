@@ -1,0 +1,14 @@
+/* Centinela — Correo seguro: marca los enlaces con riesgo dentro del correo. */
+a[data-centinela-riesgo="critica"],
+a[data-centinela-riesgo="alta"] {
+  outline: 2px solid #c4202e !important;
+  outline-offset: 1px !important;
+  background-color: rgba(196, 32, 46, .10) !important;
+  border-radius: 2px !important;
+  cursor: help !important;
+}
+a[data-centinela-riesgo="media"] {
+  outline: 2px dashed #b25e00 !important;
+  outline-offset: 1px !important;
+}
+centinela-correo[hidden] { display: none !important; }

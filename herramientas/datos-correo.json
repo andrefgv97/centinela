@@ -1,0 +1,5660 @@
+{
+ "version": 1,
+ "origen": "Motor de la demo Safe E-mail (25-sep-2026), auditado y adaptado para Centinela",
+ "marcas": [
+  {
+   "id": "paypal",
+   "nombre": "PayPal",
+   "dominios": [
+    "paypal.com",
+    "paypal.me",
+    "paypal.com.mx",
+    "paypal-community.com",
+    "paypalobjects.com",
+    "paypal-corp.com",
+    "paypal.es",
+    "paypal.co.uk",
+    "paypal.de",
+    "paypal.fr",
+    "paypal.it",
+    "paypal-status.com",
+    "xoom.com",
+    "braintreegateway.com",
+    "venmo.com"
+   ],
+   "tokens": [
+    "paypal"
+   ],
+   "texto": [
+    "paypal"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "microsoft",
+   "nombre": "Microsoft",
+   "dominios": [
+    "microsoft.com",
+    "msecnd.net",
+    "microsoftonline.com",
+    "microsoftonline-p.com",
+    "live.com",
+    "outlook.com",
+    "hotmail.com",
+    "office.com",
+    "office365.com",
+    "office.net",
+    "onedrive.com",
+    "sharepointonline.com",
+    "msn.com",
+    "bing.com",
+    "skype.com",
+    "xbox.com",
+    "azure.com",
+    "windows.com",
+    "windowsupdate.com",
+    "msauth.net",
+    "msftauth.net",
+    "msidentity.com",
+    "aka.ms",
+    "microsoft365.com",
+    "cloud.microsoft",
+    "msft.net",
+    "microsoftstore.com"
+   ],
+   "tokens": [
+    "microsoft",
+    "outlook",
+    "office365",
+    "microsoftonline",
+    "onedrive",
+    "sharepoint",
+    "hotmail",
+    "microsoft365",
+    "~msoffice",
+    "=o365",
+    "=m365"
+   ],
+   "texto": [
+    "microsoft",
+    "outlook",
+    "office 365",
+    "microsoft 365",
+    "onedrive",
+    "one drive",
+    "sharepoint",
+    "share point",
+    "microsoft teams",
+    "hotmail",
+    "windows defender",
+    "xbox",
+    "skype",
+    "cuenta microsoft",
+    "microsoft account",
+    "o365",
+    "m365"
+   ],
+   "contenidoUsuario": [
+    "forms.office.com",
+    "forms.microsoft.com",
+    "sway.office.com",
+    "sway.cloud.microsoft",
+    "onedrive.live.com",
+    "1drv.ms"
+   ],
+   "infra": [
+    "azurewebsites.net",
+    "windows.net",
+    "azureedge.net",
+    "azurefd.net",
+    "cloudapp.net",
+    "trafficmanager.net",
+    "onmicrosoft.com",
+    "sharepoint.com"
+   ]
+  },
+  {
+   "id": "apple",
+   "nombre": "Apple",
+   "dominios": [
+    "apple.com",
+    "icloud.com",
+    "me.com",
+    "mac.com",
+    "apple.news",
+    "itunes.com",
+    "mzstatic.com",
+    "applecard.com",
+    "cdn-apple.com",
+    "apple-cloudkit.com"
+   ],
+   "tokens": [
+    "=apple",
+    "icloud",
+    "appleid",
+    "itunes"
+   ],
+   "texto": [
+    "apple id",
+    "appleid",
+    "icloud",
+    "apple pay",
+    "apple store",
+    "app store",
+    "itunes",
+    "apple support",
+    "soporte de apple",
+    "apple music",
+    "apple tv",
+    "applecare",
+    "apple care"
+   ],
+   "ccTld": true,
+   "textoMayus": [
+    "\\bApple\\b"
+   ]
+  },
+  {
+   "id": "google",
+   "nombre": "Google",
+   "dominios": [
+    "google.com",
+    "gmail.com",
+    "googlemail.com",
+    "youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "googlevideo.com",
+    "ytimg.com",
+    "gstatic.com",
+    "g.co",
+    "goo.gl",
+    "withgoogle.com",
+    "android.com",
+    "googleblog.com",
+    "googlegroups.com",
+    "google.dev",
+    "web.dev",
+    "chrome.com",
+    "doubleclick.net",
+    "googleadservices.com",
+    "googlesyndication.com",
+    "google-analytics.com",
+    "googletagmanager.com",
+    "gvt1.com",
+    "ggpht.com",
+    "googletagservices.com"
+   ],
+   "tokens": [
+    "google",
+    "gmail",
+    "youtube"
+   ],
+   "texto": [
+    "google",
+    "gmail",
+    "google drive",
+    "google docs",
+    "youtube",
+    "google workspace",
+    "cuenta de google",
+    "google account"
+   ],
+   "ccTld": true,
+   "contenidoUsuario": [
+    "sites.google.com",
+    "docs.google.com",
+    "drive.google.com",
+    "script.google.com",
+    "forms.gle",
+    "page.link",
+    "storage.cloud.google.com"
+   ],
+   "infra": [
+    "googleusercontent.com",
+    "googleapis.com",
+    "appspot.com",
+    "firebaseapp.com",
+    "web.app",
+    "blogspot.com"
+   ]
+  },
+  {
+   "id": "amazon",
+   "nombre": "Amazon",
+   "dominios": [
+    "amazon.com",
+    "amazon.com.mx",
+    "amazon.es",
+    "amazon.co.uk",
+    "amazon.de",
+    "amazon.fr",
+    "amazon.it",
+    "amazon.ca",
+    "amazon.com.br",
+    "amazon.co.jp",
+    "amazon.in",
+    "amazon.com.au",
+    "amazon.nl",
+    "amazon.se",
+    "amazon.pl",
+    "amazon.sa",
+    "amazon.ae",
+    "amazon.sg",
+    "amazon.com.tr",
+    "amazon.com.be",
+    "primevideo.com",
+    "audible.com",
+    "a2z.com",
+    "media-amazon.com",
+    "ssl-images-amazon.com",
+    "amazon.jobs",
+    "amazon.dev",
+    "aboutamazon.com",
+    "amazontrust.com",
+    "amzn.to",
+    "amzn.com",
+    "amazon-adsystem.com"
+   ],
+   "tokens": [
+    "amazon",
+    "~amzn",
+    "primevideo"
+   ],
+   "texto": [
+    "amazon",
+    "prime video",
+    "amazon prime",
+    "amazon pay"
+   ],
+   "ccTld": true,
+   "infra": [
+    "amazonses.com",
+    "amazonaws.com",
+    "awstrack.me",
+    "cloudfront.net"
+   ],
+   "excluir": [
+    "amazonas",
+    "amazonia",
+    "amazonica",
+    "amazonico",
+    "amazonian"
+   ]
+  },
+  {
+   "id": "netflix",
+   "nombre": "Netflix",
+   "dominios": [
+    "netflix.com",
+    "netflix.net",
+    "nflxext.com",
+    "nflximg.net",
+    "nflxvideo.net",
+    "nflxso.net"
+   ],
+   "tokens": [
+    "netflix"
+   ],
+   "texto": [
+    "netflix"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "spotify",
+   "nombre": "Spotify",
+   "dominios": [
+    "spotify.com",
+    "spotifycdn.com",
+    "scdn.co",
+    "spoti.fi",
+    "spotify.link"
+   ],
+   "tokens": [
+    "spotify"
+   ],
+   "texto": [
+    "spotify"
+   ]
+  },
+  {
+   "id": "disney",
+   "nombre": "Disney+",
+   "dominios": [
+    "disneyplus.com",
+    "disney.com",
+    "disney.com.mx",
+    "go.com",
+    "disneystreaming.com",
+    "bamgrid.com",
+    "disneyland.com",
+    "disneyworld.com"
+   ],
+   "tokens": [
+    "disneyplus",
+    "disney"
+   ],
+   "texto": [
+    "disney+",
+    "disney plus",
+    "disneyplus"
+   ]
+  },
+  {
+   "id": "facebook",
+   "nombre": "Facebook",
+   "dominios": [
+    "facebook.com",
+    "facebook.net",
+    "fb.com",
+    "fb.me",
+    "facebookmail.com",
+    "fbcdn.net",
+    "fb.gg",
+    "meta.com",
+    "messenger.com"
+   ],
+   "tokens": [
+    "facebook",
+    "=meta"
+   ],
+   "texto": [
+    "facebook",
+    "meta business",
+    "meta verified",
+    "meta platforms",
+    "soporte de meta",
+    "meta for business",
+    "metabusiness",
+    "meta ads"
+   ],
+   "grupo": "meta"
+  },
+  {
+   "id": "instagram",
+   "nombre": "Instagram",
+   "dominios": [
+    "instagram.com",
+    "cdninstagram.com",
+    "ig.me"
+   ],
+   "tokens": [
+    "instagram"
+   ],
+   "texto": [
+    "instagram"
+   ],
+   "grupo": "meta"
+  },
+  {
+   "id": "whatsapp",
+   "nombre": "WhatsApp",
+   "dominios": [
+    "whatsapp.com",
+    "whatsapp.net",
+    "wa.me"
+   ],
+   "tokens": [
+    "whatsapp"
+   ],
+   "texto": [
+    "whatsapp"
+   ],
+   "grupo": "meta"
+  },
+  {
+   "id": "linkedin",
+   "nombre": "LinkedIn",
+   "dominios": [
+    "linkedin.com",
+    "licdn.com",
+    "lnkd.in"
+   ],
+   "tokens": [
+    "linkedin"
+   ],
+   "texto": [
+    "linkedin"
+   ]
+  },
+  {
+   "id": "x",
+   "nombre": "X (Twitter)",
+   "dominios": [
+    "x.com",
+    "twitter.com",
+    "t.co",
+    "twimg.com"
+   ],
+   "tokens": [
+    "twitter"
+   ],
+   "texto": [
+    "twitter",
+    "x corp"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "nombre": "TikTok",
+   "dominios": [
+    "tiktok.com",
+    "tiktokv.com",
+    "tiktokcdn.com",
+    "tiktokcdn-us.com",
+    "byteoversea.com"
+   ],
+   "tokens": [
+    "tiktok"
+   ],
+   "texto": [
+    "tiktok"
+   ]
+  },
+  {
+   "id": "dhl",
+   "nombre": "DHL",
+   "dominios": [
+    "dhl.com",
+    "dhl.com.mx",
+    "dhl.de",
+    "dhl.es",
+    "dhl.co.uk",
+    "dhl.fr",
+    "dhl.it",
+    "dhl.us",
+    "dhl.nl",
+    "dhlparcel.nl"
+   ],
+   "tokens": [
+    "=dhl"
+   ],
+   "texto": [
+    "dhl"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "fedex",
+   "nombre": "FedEx",
+   "dominios": [
+    "fedex.com"
+   ],
+   "tokens": [
+    "fedex"
+   ],
+   "texto": [
+    "fedex",
+    "fed ex"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "ups",
+   "nombre": "UPS",
+   "dominios": [
+    "ups.com"
+   ],
+   "tokens": [
+    "=ups"
+   ],
+   "texto": [],
+   "ccTld": true,
+   "textoMayus": [
+    "\\bUPS\\b"
+   ]
+  },
+  {
+   "id": "usps",
+   "nombre": "USPS",
+   "dominios": [
+    "usps.com",
+    "usps.gov",
+    "informeddelivery.com"
+   ],
+   "tokens": [
+    "~usps"
+   ],
+   "texto": [
+    "usps",
+    "united states postal service"
+   ]
+  },
+  {
+   "id": "docusign",
+   "nombre": "DocuSign",
+   "dominios": [
+    "docusign.com",
+    "docusign.net"
+   ],
+   "tokens": [
+    "docusign"
+   ],
+   "texto": [
+    "docusign",
+    "docu sign"
+   ]
+  },
+  {
+   "id": "adobe",
+   "nombre": "Adobe",
+   "dominios": [
+    "adobe.com",
+    "adobesign.com",
+    "adobe.io",
+    "echosign.com",
+    "acrobat.com",
+    "adobelogin.com",
+    "typekit.net"
+   ],
+   "tokens": [
+    "=adobe",
+    "adobesign",
+    "echosign"
+   ],
+   "texto": [
+    "adobe",
+    "acrobat",
+    "adobe sign",
+    "adobe document cloud"
+   ]
+  },
+  {
+   "id": "dropbox",
+   "nombre": "Dropbox",
+   "dominios": [
+    "dropbox.com",
+    "dropboxmail.com",
+    "db.tt",
+    "dropboxstatic.com"
+   ],
+   "tokens": [
+    "dropbox"
+   ],
+   "texto": [
+    "dropbox"
+   ],
+   "infra": [
+    "dropboxusercontent.com"
+   ]
+  },
+  {
+   "id": "wetransfer",
+   "nombre": "WeTransfer",
+   "dominios": [
+    "wetransfer.com",
+    "we.tl"
+   ],
+   "tokens": [
+    "wetransfer"
+   ],
+   "texto": [
+    "wetransfer",
+    "we transfer"
+   ]
+  },
+  {
+   "id": "zoom",
+   "nombre": "Zoom",
+   "dominios": [
+    "zoom.us",
+    "zoom.com",
+    "zoomgov.com"
+   ],
+   "tokens": [
+    "=zoom"
+   ],
+   "texto": [
+    "zoom meeting",
+    "reunion de zoom",
+    "reunion zoom",
+    "zoom video",
+    "zoom.us",
+    "zoom workplace"
+   ],
+   "textoMayus": [
+    "\\bZoom\\b"
+   ]
+  },
+  {
+   "id": "binance",
+   "nombre": "Binance",
+   "dominios": [
+    "binance.com",
+    "binance.us",
+    "bnbstatic.com",
+    "binance.info",
+    "binance.me"
+   ],
+   "tokens": [
+    "binance"
+   ],
+   "texto": [
+    "binance"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "nombre": "Coinbase",
+   "dominios": [
+    "coinbase.com"
+   ],
+   "tokens": [
+    "coinbase"
+   ],
+   "texto": [
+    "coinbase"
+   ]
+  },
+  {
+   "id": "metamask",
+   "nombre": "MetaMask",
+   "dominios": [
+    "metamask.io",
+    "consensys.io",
+    "consensys.net"
+   ],
+   "tokens": [
+    "metamask"
+   ],
+   "texto": [
+    "metamask",
+    "meta mask"
+   ]
+  },
+  {
+   "id": "steam",
+   "nombre": "Steam",
+   "dominios": [
+    "steampowered.com",
+    "steamcommunity.com",
+    "steamstatic.com",
+    "steam-chat.com",
+    "valvesoftware.com"
+   ],
+   "tokens": [
+    "steampowered",
+    "steamcommunity",
+    "=steam"
+   ],
+   "texto": [
+    "steam community",
+    "steam guard",
+    "steampowered",
+    "cuenta de steam",
+    "steam account",
+    "steam wallet"
+   ],
+   "textoMayus": [
+    "\\bSteam\\b"
+   ]
+  },
+  {
+   "id": "epic",
+   "nombre": "Epic Games",
+   "dominios": [
+    "epicgames.com",
+    "unrealengine.com",
+    "fortnite.com",
+    "epicgames.dev"
+   ],
+   "tokens": [
+    "epicgames",
+    "fortnite"
+   ],
+   "texto": [
+    "epic games",
+    "fortnite"
+   ]
+  },
+  {
+   "id": "roblox",
+   "nombre": "Roblox",
+   "dominios": [
+    "roblox.com",
+    "rbxcdn.com",
+    "rbx.com"
+   ],
+   "tokens": [
+    "roblox"
+   ],
+   "texto": [
+    "roblox",
+    "robux"
+   ]
+  },
+  {
+   "id": "norton",
+   "nombre": "Norton",
+   "dominios": [
+    "norton.com",
+    "nortonlifelock.com",
+    "lifelock.com",
+    "gen.digital",
+    "symantec.com"
+   ],
+   "tokens": [
+    "=norton",
+    "nortonlifelock",
+    "lifelock"
+   ],
+   "texto": [
+    "norton",
+    "norton 360",
+    "lifelock",
+    "nortonlifelock"
+   ]
+  },
+  {
+   "id": "mcafee",
+   "nombre": "McAfee",
+   "dominios": [
+    "mcafee.com"
+   ],
+   "tokens": [
+    "mcafee"
+   ],
+   "texto": [
+    "mcafee",
+    "mc afee"
+   ]
+  },
+  {
+   "id": "geeksquad",
+   "nombre": "Geek Squad / Best Buy",
+   "dominios": [
+    "geeksquad.com",
+    "bestbuy.com",
+    "bestbuy.com.mx",
+    "bestbuy.ca"
+   ],
+   "tokens": [
+    "geeksquad",
+    "bestbuy"
+   ],
+   "texto": [
+    "geek squad",
+    "geeksquad",
+    "best buy"
+   ]
+  },
+  {
+   "id": "visa",
+   "nombre": "Visa",
+   "dominios": [
+    "visa.com",
+    "visa.com.mx",
+    "visaeurope.com"
+   ],
+   "tokens": [
+    "=visa"
+   ],
+   "texto": [
+    "verified by visa",
+    "visa secure",
+    "tarjeta visa",
+    "visa card"
+   ],
+   "textoMayus": [
+    "\\bVISA\\b"
+   ]
+  },
+  {
+   "id": "mastercard",
+   "nombre": "Mastercard",
+   "dominios": [
+    "mastercard.com",
+    "mastercard.com.mx",
+    "mastercard.us"
+   ],
+   "tokens": [
+    "mastercard"
+   ],
+   "texto": [
+    "mastercard",
+    "master card"
+   ]
+  },
+  {
+   "id": "amex",
+   "nombre": "American Express",
+   "dominios": [
+    "americanexpress.com",
+    "americanexpress.com.mx",
+    "aexp.com"
+   ],
+   "tokens": [
+    "americanexpress",
+    "=amex"
+   ],
+   "texto": [
+    "american express",
+    "amex"
+   ]
+  },
+  {
+   "id": "sat",
+   "nombre": "SAT",
+   "dominios": [
+    "sat.gob.mx"
+   ],
+   "tokens": [
+    "=sat"
+   ],
+   "texto": [
+    "servicio de administracion tributaria",
+    "buzon tributario",
+    "sat.gob.mx"
+   ],
+   "textoMayus": [
+    "\\bSAT\\b"
+   ]
+  },
+  {
+   "id": "imss",
+   "nombre": "IMSS",
+   "dominios": [
+    "imss.gob.mx"
+   ],
+   "tokens": [
+    "=imss"
+   ],
+   "texto": [
+    "imss",
+    "instituto mexicano del seguro social"
+   ]
+  },
+  {
+   "id": "infonavit",
+   "nombre": "INFONAVIT",
+   "dominios": [
+    "infonavit.org.mx"
+   ],
+   "tokens": [
+    "infonavit"
+   ],
+   "texto": [
+    "infonavit"
+   ]
+  },
+  {
+   "id": "cfe",
+   "nombre": "CFE",
+   "dominios": [
+    "cfe.mx",
+    "cfe.gob.mx"
+   ],
+   "tokens": [
+    "=cfe"
+   ],
+   "texto": [
+    "comision federal de electricidad",
+    "cfe.mx"
+   ],
+   "textoMayus": [
+    "\\bCFE\\b"
+   ]
+  },
+  {
+   "id": "telmex",
+   "nombre": "Telmex",
+   "dominios": [
+    "telmex.com"
+   ],
+   "tokens": [
+    "telmex"
+   ],
+   "texto": [
+    "telmex",
+    "infinitum"
+   ]
+  },
+  {
+   "id": "telcel",
+   "nombre": "Telcel",
+   "dominios": [
+    "telcel.com",
+    "mitelcel.com"
+   ],
+   "tokens": [
+    "telcel"
+   ],
+   "texto": [
+    "telcel"
+   ]
+  },
+  {
+   "id": "attmx",
+   "nombre": "AT&T México",
+   "dominios": [
+    "att.com.mx",
+    "att.com"
+   ],
+   "tokens": [
+    "=att"
+   ],
+   "texto": [
+    "at&t",
+    "at & t",
+    "att mexico"
+   ]
+  },
+  {
+   "id": "totalplay",
+   "nombre": "Totalplay",
+   "dominios": [
+    "totalplay.com.mx",
+    "totalplay.com"
+   ],
+   "tokens": [
+    "totalplay"
+   ],
+   "texto": [
+    "totalplay",
+    "total play"
+   ]
+  },
+  {
+   "id": "izzi",
+   "nombre": "Izzi",
+   "dominios": [
+    "izzi.mx",
+    "izzi.com.mx"
+   ],
+   "tokens": [
+    "=izzi"
+   ],
+   "texto": [
+    "izzi"
+   ]
+  },
+  {
+   "id": "megacable",
+   "nombre": "Megacable",
+   "dominios": [
+    "megacable.com.mx"
+   ],
+   "tokens": [
+    "megacable"
+   ],
+   "texto": [
+    "megacable"
+   ]
+  },
+  {
+   "id": "bbva",
+   "nombre": "BBVA",
+   "dominios": [
+    "bbva.mx",
+    "bbva.com",
+    "bbva.es",
+    "bbva.com.co",
+    "bbva.pe",
+    "bbva.com.ar",
+    "bbva.com.uy",
+    "bbva.com.py",
+    "bbvanet.com.mx",
+    "bancomer.com",
+    "bancomer.com.mx"
+   ],
+   "tokens": [
+    "~bbva",
+    "bancomer"
+   ],
+   "texto": [
+    "bbva",
+    "bancomer",
+    "bbva mexico",
+    "linea bbva"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "banorte",
+   "nombre": "Banorte",
+   "dominios": [
+    "banorte.com"
+   ],
+   "tokens": [
+    "banorte"
+   ],
+   "texto": [
+    "banorte"
+   ]
+  },
+  {
+   "id": "santander",
+   "nombre": "Santander",
+   "dominios": [
+    "santander.com.mx",
+    "santander.com",
+    "santander.es",
+    "santander.com.br",
+    "santander.cl",
+    "santander.com.ar",
+    "santander.co.uk",
+    "santanderbank.com",
+    "santander.pt",
+    "santander.pl",
+    "santander.com.uy",
+    "santanderconsumer.com"
+   ],
+   "tokens": [
+    "santander"
+   ],
+   "texto": [
+    "santander"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "citibanamex",
+   "nombre": "Citibanamex",
+   "dominios": [
+    "citibanamex.com",
+    "banamex.com",
+    "citi.com",
+    "citibank.com"
+   ],
+   "tokens": [
+    "citibanamex",
+    "banamex",
+    "citibank",
+    "=citi"
+   ],
+   "texto": [
+    "citibanamex",
+    "banamex",
+    "citibank",
+    "citi"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "hsbc",
+   "nombre": "HSBC",
+   "dominios": [
+    "hsbc.com.mx",
+    "hsbc.com",
+    "hsbc.co.uk",
+    "hsbc.es",
+    "hsbc.com.ar"
+   ],
+   "tokens": [
+    "~hsbc"
+   ],
+   "texto": [
+    "hsbc"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "scotiabank",
+   "nombre": "Scotiabank",
+   "dominios": [
+    "scotiabank.com.mx",
+    "scotiabank.com",
+    "scotiabank.cl",
+    "scotiabank.com.pe"
+   ],
+   "tokens": [
+    "scotiabank",
+    "=scotia"
+   ],
+   "texto": [
+    "scotiabank"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "bancoazteca",
+   "nombre": "Banco Azteca",
+   "dominios": [
+    "bancoazteca.com.mx",
+    "bancoazteca.com"
+   ],
+   "tokens": [
+    "bancoazteca",
+    "=azteca"
+   ],
+   "texto": [
+    "banco azteca",
+    "bancoazteca"
+   ]
+  },
+  {
+   "id": "inbursa",
+   "nombre": "Inbursa",
+   "dominios": [
+    "inbursa.com"
+   ],
+   "tokens": [
+    "inbursa"
+   ],
+   "texto": [
+    "inbursa"
+   ]
+  },
+  {
+   "id": "bancoppel",
+   "nombre": "BanCoppel",
+   "dominios": [
+    "bancoppel.com"
+   ],
+   "tokens": [
+    "bancoppel"
+   ],
+   "texto": [
+    "bancoppel"
+   ]
+  },
+  {
+   "id": "banregio",
+   "nombre": "Banregio",
+   "dominios": [
+    "banregio.com",
+    "heybanco.com"
+   ],
+   "tokens": [
+    "banregio",
+    "heybanco"
+   ],
+   "texto": [
+    "banregio",
+    "hey banco"
+   ]
+  },
+  {
+   "id": "nu",
+   "nombre": "Nu México",
+   "dominios": [
+    "nu.com.mx",
+    "nubank.com.br",
+    "nu.com.co"
+   ],
+   "tokens": [
+    "nubank",
+    "=nu"
+   ],
+   "texto": [
+    "nu mexico",
+    "nubank",
+    "tarjeta nu",
+    "cuenta nu",
+    "app de nu"
+   ]
+  },
+  {
+   "id": "mercadolibre",
+   "nombre": "Mercado Libre",
+   "dominios": [
+    "mercadolibre.com.mx",
+    "mercadolibre.com",
+    "mercadolibre.com.ar",
+    "mercadolivre.com.br",
+    "mercadolibre.cl",
+    "mercadolibre.com.co",
+    "mercadolibre.com.pe",
+    "mercadolibre.com.uy",
+    "mercadolibre.com.ve",
+    "mercadolibre.com.ec",
+    "mlstatic.com",
+    "mercadoshops.com"
+   ],
+   "tokens": [
+    "mercadolibre",
+    "mercadolivre",
+    "=meli"
+   ],
+   "texto": [
+    "mercado libre",
+    "mercadolibre",
+    "mercado livre"
+   ],
+   "grupo": "meli"
+  },
+  {
+   "id": "mercadopago",
+   "nombre": "Mercado Pago",
+   "dominios": [
+    "mercadopago.com.mx",
+    "mercadopago.com",
+    "mercadopago.com.ar",
+    "mercadopago.com.br",
+    "mercadopago.cl",
+    "mercadopago.com.co",
+    "mercadopago.com.pe",
+    "mercadopago.com.uy"
+   ],
+   "tokens": [
+    "mercadopago"
+   ],
+   "texto": [
+    "mercado pago",
+    "mercadopago"
+   ],
+   "grupo": "meli"
+  },
+  {
+   "id": "liverpool",
+   "nombre": "Liverpool",
+   "dominios": [
+    "liverpool.com.mx"
+   ],
+   "tokens": [
+    "=liverpool"
+   ],
+   "texto": [
+    "tarjeta liverpool",
+    "liverpool pocket",
+    "el puerto de liverpool"
+   ]
+  },
+  {
+   "id": "coppel",
+   "nombre": "Coppel",
+   "dominios": [
+    "coppel.com"
+   ],
+   "tokens": [
+    "=coppel"
+   ],
+   "texto": [
+    "coppel"
+   ]
+  },
+  {
+   "id": "elektra",
+   "nombre": "Elektra",
+   "dominios": [
+    "elektra.com.mx"
+   ],
+   "tokens": [
+    "=elektra"
+   ],
+   "texto": [
+    "elektra",
+    "grupo elektra"
+   ]
+  },
+  {
+   "id": "walmart",
+   "nombre": "Walmart",
+   "dominios": [
+    "walmart.com.mx",
+    "walmart.com",
+    "walmart.ca"
+   ],
+   "tokens": [
+    "walmart"
+   ],
+   "texto": [
+    "walmart"
+   ],
+   "grupo": "walmart"
+  },
+  {
+   "id": "bodegaaurrera",
+   "nombre": "Bodega Aurrera",
+   "dominios": [
+    "bodegaaurrera.com.mx"
+   ],
+   "tokens": [
+    "bodegaaurrera",
+    "=aurrera"
+   ],
+   "texto": [
+    "bodega aurrera",
+    "aurrera"
+   ],
+   "grupo": "walmart"
+  },
+  {
+   "id": "costco",
+   "nombre": "Costco",
+   "dominios": [
+    "costco.com.mx",
+    "costco.com",
+    "costco.ca",
+    "costco.co.uk"
+   ],
+   "tokens": [
+    "=costco"
+   ],
+   "texto": [
+    "costco"
+   ]
+  },
+  {
+   "id": "estafeta",
+   "nombre": "Estafeta",
+   "dominios": [
+    "estafeta.com"
+   ],
+   "tokens": [
+    "estafeta"
+   ],
+   "texto": [
+    "estafeta"
+   ]
+  },
+  {
+   "id": "correosmx",
+   "nombre": "Correos de México",
+   "dominios": [
+    "correosdemexico.gob.mx",
+    "sepomex.gob.mx"
+   ],
+   "tokens": [
+    "correosdemexico",
+    "sepomex",
+    "mexpost"
+   ],
+   "texto": [
+    "correos de mexico",
+    "sepomex",
+    "mexpost"
+   ]
+  },
+  {
+   "id": "redpack",
+   "nombre": "Redpack",
+   "dominios": [
+    "redpack.com.mx"
+   ],
+   "tokens": [
+    "redpack"
+   ],
+   "texto": [
+    "redpack"
+   ]
+  },
+  {
+   "id": "paquetexpress",
+   "nombre": "Paquetexpress",
+   "dominios": [
+    "paquetexpress.com.mx"
+   ],
+   "tokens": [
+    "paquetexpress"
+   ],
+   "texto": [
+    "paquetexpress"
+   ]
+  },
+  {
+   "id": "99minutos",
+   "nombre": "99minutos",
+   "dominios": [
+    "99minutos.com"
+   ],
+   "tokens": [
+    "99minutos"
+   ],
+   "texto": [
+    "99minutos",
+    "99 minutos"
+   ]
+  },
+  {
+   "id": "uber",
+   "nombre": "Uber",
+   "dominios": [
+    "uber.com",
+    "ubereats.com"
+   ],
+   "tokens": [
+    "=uber",
+    "ubereats"
+   ],
+   "texto": [
+    "uber",
+    "uber eats"
+   ]
+  },
+  {
+   "id": "didi",
+   "nombre": "DiDi",
+   "dominios": [
+    "didiglobal.com"
+   ],
+   "tokens": [
+    "didiglobal",
+    "=didi"
+   ],
+   "texto": [
+    "didi food",
+    "didi"
+   ]
+  },
+  {
+   "id": "rappi",
+   "nombre": "Rappi",
+   "dominios": [
+    "rappi.com",
+    "rappi.com.mx"
+   ],
+   "tokens": [
+    "rappi"
+   ],
+   "texto": [
+    "rappi",
+    "rappipay",
+    "rappicard"
+   ]
+  },
+  {
+   "id": "consar",
+   "nombre": "CONSAR / Afore",
+   "dominios": [
+    "consar.gob.mx"
+   ],
+   "tokens": [
+    "=consar"
+   ],
+   "texto": [
+    "consar"
+   ]
+  },
+  {
+   "id": "correoses",
+   "nombre": "Correos (España)",
+   "dominios": [
+    "correos.es",
+    "correos.com",
+    "correosexpress.com"
+   ],
+   "tokens": [
+    "correosexpress",
+    "=correos"
+   ],
+   "texto": [
+    "correos de espana",
+    "correos express",
+    "correos.es"
+   ]
+  },
+  {
+   "id": "aeat",
+   "nombre": "Agencia Tributaria",
+   "dominios": [
+    "agenciatributaria.es",
+    "agenciatributaria.gob.es",
+    "aeat.es"
+   ],
+   "tokens": [
+    "agenciatributaria",
+    "=aeat"
+   ],
+   "texto": [
+    "agencia tributaria",
+    "aeat"
+   ]
+  },
+  {
+   "id": "movistar",
+   "nombre": "Movistar",
+   "dominios": [
+    "movistar.com",
+    "movistar.es",
+    "movistar.com.mx",
+    "movistar.cl",
+    "movistar.com.ar",
+    "telefonica.com",
+    "telefonica.es"
+   ],
+   "tokens": [
+    "movistar"
+   ],
+   "texto": [
+    "movistar"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "bitso",
+   "nombre": "Bitso",
+   "dominios": [
+    "bitso.com"
+   ],
+   "tokens": [
+    "bitso"
+   ],
+   "texto": [
+    "bitso"
+   ]
+  },
+  {
+   "id": "oxxo",
+   "nombre": "OXXO",
+   "dominios": [
+    "oxxo.com"
+   ],
+   "tokens": [
+    "=oxxo"
+   ],
+   "texto": [
+    "oxxo",
+    "spin by oxxo"
+   ]
+  },
+  {
+   "id": "yahoo",
+   "nombre": "Yahoo",
+   "dominios": [
+    "yahoo.com",
+    "yahoo.com.mx",
+    "yahoo.es",
+    "yahoo.co.uk",
+    "yahoo.co.jp",
+    "yahoo.net"
+   ],
+   "tokens": [
+    "yahoo"
+   ],
+   "texto": [
+    "yahoo"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "chase",
+   "nombre": "Chase",
+   "dominios": [
+    "chase.com",
+    "jpmorgan.com",
+    "jpmorganchase.com"
+   ],
+   "tokens": [
+    "=chase"
+   ],
+   "texto": [
+    "chase bank",
+    "jpmorgan chase"
+   ]
+  },
+  {
+   "id": "bankofamerica",
+   "nombre": "Bank of America",
+   "dominios": [
+    "bankofamerica.com",
+    "bofa.com"
+   ],
+   "tokens": [
+    "bankofamerica"
+   ],
+   "texto": [
+    "bank of america"
+   ]
+  },
+  {
+   "id": "wellsfargo",
+   "nombre": "Wells Fargo",
+   "dominios": [
+    "wellsfargo.com",
+    "wf.com"
+   ],
+   "tokens": [
+    "wellsfargo"
+   ],
+   "texto": [
+    "wells fargo"
+   ]
+  },
+  {
+   "id": "irs",
+   "nombre": "IRS",
+   "dominios": [
+    "irs.gov"
+   ],
+   "tokens": [
+    "=irs"
+   ],
+   "texto": [
+    "internal revenue service"
+   ],
+   "textoMayus": [
+    "\\bIRS\\b"
+   ]
+  },
+  {
+   "id": "booking",
+   "nombre": "Booking.com",
+   "dominios": [
+    "booking.com",
+    "bstatic.com"
+   ],
+   "tokens": [
+    "=booking"
+   ],
+   "texto": [
+    "booking.com"
+   ]
+  },
+  {
+   "id": "airbnb",
+   "nombre": "Airbnb",
+   "dominios": [
+    "airbnb.com",
+    "airbnb.com.mx",
+    "airbnb.mx"
+   ],
+   "tokens": [
+    "airbnb"
+   ],
+   "texto": [
+    "airbnb"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "ebay",
+   "nombre": "eBay",
+   "dominios": [
+    "ebay.com",
+    "ebay.es",
+    "ebay.co.uk",
+    "ebay.de",
+    "ebay.com.au"
+   ],
+   "tokens": [
+    "~ebay"
+   ],
+   "texto": [
+    "ebay"
+   ],
+   "ccTld": true
+  },
+  {
+   "id": "discord",
+   "nombre": "Discord",
+   "dominios": [
+    "discord.com",
+    "discord.gg",
+    "discordapp.com",
+    "discord.media"
+   ],
+   "tokens": [
+    "discord"
+   ],
+   "texto": [
+    "discord",
+    "discord nitro"
+   ],
+   "contenidoUsuario": [
+    "cdn.discordapp.com",
+    "media.discordapp.net"
+   ]
+  },
+  {
+   "id": "openai",
+   "nombre": "OpenAI / ChatGPT",
+   "dominios": [
+    "openai.com",
+    "chatgpt.com"
+   ],
+   "tokens": [
+    "openai",
+    "chatgpt"
+   ],
+   "texto": [
+    "openai",
+    "chatgpt"
+   ]
+  },
+  {
+   "id": "aeromexico",
+   "nombre": "Aeroméxico",
+   "dominios": [
+    "aeromexico.com"
+   ],
+   "tokens": [
+    "aeromexico"
+   ],
+   "texto": [
+    "aeromexico"
+   ]
+  },
+  {
+   "id": "github",
+   "nombre": "GitHub",
+   "dominios": [
+    "github.com",
+    "githubapp.com",
+    "github.blog",
+    "githubassets.com"
+   ],
+   "tokens": [
+    "github"
+   ],
+   "texto": [
+    "github"
+   ],
+   "infra": [
+    "github.io",
+    "githubusercontent.com"
+   ]
+  }
+ ],
+ "sufijos2": [
+  "com.mx",
+  "gob.mx",
+  "org.mx",
+  "edu.mx",
+  "net.mx",
+  "com.ar",
+  "gob.ar",
+  "gov.ar",
+  "org.ar",
+  "net.ar",
+  "edu.ar",
+  "int.ar",
+  "mil.ar",
+  "tur.ar",
+  "com.br",
+  "gov.br",
+  "org.br",
+  "net.br",
+  "edu.br",
+  "art.br",
+  "blog.br",
+  "eco.br",
+  "ind.br",
+  "inf.br",
+  "mil.br",
+  "app.br",
+  "dev.br",
+  "leg.br",
+  "jus.br",
+  "adv.br",
+  "emp.br",
+  "log.br",
+  "com.co",
+  "gov.co",
+  "org.co",
+  "net.co",
+  "edu.co",
+  "mil.co",
+  "nom.co",
+  "com.pe",
+  "gob.pe",
+  "org.pe",
+  "net.pe",
+  "edu.pe",
+  "nom.pe",
+  "mil.pe",
+  "co.cl",
+  "gob.cl",
+  "gov.cl",
+  "mil.cl",
+  "com.ve",
+  "gob.ve",
+  "org.ve",
+  "net.ve",
+  "co.ve",
+  "info.ve",
+  "web.ve",
+  "com.ec",
+  "gob.ec",
+  "org.ec",
+  "net.ec",
+  "edu.ec",
+  "fin.ec",
+  "com.uy",
+  "gub.uy",
+  "org.uy",
+  "net.uy",
+  "edu.uy",
+  "com.py",
+  "gov.py",
+  "org.py",
+  "net.py",
+  "edu.py",
+  "coop.py",
+  "com.bo",
+  "gob.bo",
+  "org.bo",
+  "net.bo",
+  "edu.bo",
+  "com.gt",
+  "gob.gt",
+  "org.gt",
+  "net.gt",
+  "edu.gt",
+  "com.sv",
+  "gob.sv",
+  "org.sv",
+  "edu.sv",
+  "com.hn",
+  "gob.hn",
+  "org.hn",
+  "net.hn",
+  "edu.hn",
+  "com.ni",
+  "gob.ni",
+  "org.ni",
+  "net.ni",
+  "edu.ni",
+  "co.cr",
+  "go.cr",
+  "or.cr",
+  "fi.cr",
+  "ac.cr",
+  "ed.cr",
+  "com.pa",
+  "gob.pa",
+  "org.pa",
+  "net.pa",
+  "edu.pa",
+  "com.do",
+  "gob.do",
+  "org.do",
+  "net.do",
+  "edu.do",
+  "com.cu",
+  "gob.cu",
+  "org.cu",
+  "net.cu",
+  "edu.cu",
+  "com.pr",
+  "gov.pr",
+  "org.pr",
+  "net.pr",
+  "edu.pr",
+  "com.es",
+  "gob.es",
+  "org.es",
+  "nom.es",
+  "edu.es",
+  "co.uk",
+  "org.uk",
+  "ac.uk",
+  "gov.uk",
+  "ltd.uk",
+  "plc.uk",
+  "me.uk",
+  "net.uk",
+  "nhs.uk",
+  "police.uk",
+  "sch.uk",
+  "com.au",
+  "net.au",
+  "org.au",
+  "gov.au",
+  "edu.au",
+  "asn.au",
+  "id.au",
+  "co.nz",
+  "org.nz",
+  "govt.nz",
+  "ac.nz",
+  "net.nz",
+  "school.nz",
+  "co.jp",
+  "ne.jp",
+  "or.jp",
+  "go.jp",
+  "ac.jp",
+  "ad.jp",
+  "ed.jp",
+  "gr.jp",
+  "lg.jp",
+  "co.in",
+  "gov.in",
+  "net.in",
+  "org.in",
+  "firm.in",
+  "gen.in",
+  "ind.in",
+  "ac.in",
+  "edu.in",
+  "res.in",
+  "nic.in",
+  "com.cn",
+  "net.cn",
+  "org.cn",
+  "gov.cn",
+  "edu.cn",
+  "ac.cn",
+  "com.tw",
+  "net.tw",
+  "org.tw",
+  "gov.tw",
+  "edu.tw",
+  "idv.tw",
+  "com.hk",
+  "net.hk",
+  "org.hk",
+  "gov.hk",
+  "edu.hk",
+  "idv.hk",
+  "com.sg",
+  "net.sg",
+  "org.sg",
+  "gov.sg",
+  "edu.sg",
+  "com.my",
+  "net.my",
+  "org.my",
+  "gov.my",
+  "edu.my",
+  "co.id",
+  "or.id",
+  "go.id",
+  "ac.id",
+  "web.id",
+  "my.id",
+  "co.th",
+  "or.th",
+  "go.th",
+  "ac.th",
+  "in.th",
+  "com.vn",
+  "net.vn",
+  "org.vn",
+  "gov.vn",
+  "edu.vn",
+  "com.ph",
+  "net.ph",
+  "org.ph",
+  "gov.ph",
+  "edu.ph",
+  "co.kr",
+  "or.kr",
+  "go.kr",
+  "ac.kr",
+  "ne.kr",
+  "re.kr",
+  "co.za",
+  "org.za",
+  "gov.za",
+  "ac.za",
+  "net.za",
+  "web.za",
+  "com.tr",
+  "net.tr",
+  "org.tr",
+  "gov.tr",
+  "edu.tr",
+  "gen.tr",
+  "com.ua",
+  "net.ua",
+  "org.ua",
+  "gov.ua",
+  "in.ua",
+  "com.ru",
+  "net.ru",
+  "org.ru",
+  "msk.ru",
+  "spb.ru",
+  "com.pl",
+  "net.pl",
+  "org.pl",
+  "gov.pl",
+  "com.pt",
+  "gov.pt",
+  "org.pt",
+  "edu.pt",
+  "co.it",
+  "gov.it",
+  "edu.it",
+  "com.gr",
+  "gov.gr",
+  "org.gr",
+  "edu.gr",
+  "co.il",
+  "org.il",
+  "gov.il",
+  "ac.il",
+  "net.il",
+  "com.eg",
+  "gov.eg",
+  "org.eg",
+  "edu.eg",
+  "com.sa",
+  "gov.sa",
+  "org.sa",
+  "edu.sa",
+  "net.sa",
+  "co.ae",
+  "gov.ae",
+  "org.ae",
+  "ac.ae",
+  "net.ae",
+  "com.pk",
+  "gov.pk",
+  "org.pk",
+  "edu.pk",
+  "net.pk",
+  "com.ng",
+  "gov.ng",
+  "org.ng",
+  "edu.ng",
+  "net.ng",
+  "co.ke",
+  "go.ke",
+  "or.ke",
+  "ac.ke",
+  "com.gh",
+  "gov.gh",
+  "org.gh",
+  "edu.gh",
+  "co.ma",
+  "gov.ma",
+  "org.ma",
+  "ac.ma",
+  "net.ma",
+  "com.tn",
+  "gov.tn",
+  "org.tn",
+  "com.bd",
+  "gov.bd",
+  "org.bd",
+  "edu.bd",
+  "net.bd",
+  "com.np",
+  "gov.np",
+  "org.np",
+  "edu.np",
+  "com.lk",
+  "gov.lk",
+  "org.lk",
+  "edu.lk",
+  "com.kw",
+  "gov.kw",
+  "org.kw",
+  "edu.kw",
+  "com.qa",
+  "gov.qa",
+  "org.qa",
+  "edu.qa",
+  "com.lb",
+  "gov.lb",
+  "org.lb",
+  "edu.lb",
+  "co.at",
+  "or.at",
+  "gv.at",
+  "ac.at",
+  "com.be",
+  "ac.be",
+  "co.hu",
+  "gov.hu",
+  "org.hu",
+  "com.ro",
+  "org.ro",
+  "co.rs",
+  "org.rs",
+  "gov.rs",
+  "com.cy",
+  "gov.cy",
+  "org.cy",
+  "com.mt",
+  "gov.mt",
+  "org.mt",
+  "com.bz",
+  "org.bz",
+  "net.bz",
+  "com.gi",
+  "co.ve"
+ ],
+ "cctldTodos": [
+  "ck",
+  "bd",
+  "np",
+  "er",
+  "fk",
+  "jm",
+  "kh",
+  "mm",
+  "pg"
+ ],
+ "sufijosPrivados": {
+  "hosting": [
+   "github.io",
+   "gitlab.io",
+   "herokuapp.com",
+   "herokussl.com",
+   "firebaseapp.com",
+   "web.app",
+   "netlify.app",
+   "netlify.com",
+   "vercel.app",
+   "now.sh",
+   "pages.dev",
+   "workers.dev",
+   "azurewebsites.net",
+   "cloudapp.net",
+   "cloudapp.azure.com",
+   "azurestaticapps.net",
+   "azurefd.net",
+   "azureedge.net",
+   "trafficmanager.net",
+   "cloudfront.net",
+   "appspot.com",
+   "glitch.me",
+   "000webhostapp.com",
+   "repl.co",
+   "replit.dev",
+   "replit.app",
+   "onrender.com",
+   "fly.dev",
+   "r2.dev",
+   "surge.sh",
+   "neocities.org",
+   "railway.app",
+   "up.railway.app",
+   "ondigitalocean.app",
+   "deno.dev",
+   "codesandbox.io",
+   "csb.app",
+   "stackblitz.io",
+   "bitbucket.io",
+   "pythonanywhere.com",
+   "herokudns.com",
+   "translate.goog",
+   "web.core.windows.net",
+   "blob.core.windows.net",
+   "elasticbeanstalk.com",
+   "lambda-url.us-east-1.on.aws",
+   "amplifyapp.com",
+   "awsapps.com",
+   "cprapid.com",
+   "byethost.com",
+   "epizy.com",
+   "rf.gd",
+   "infinityfreeapp.com",
+   "42web.io",
+   "wuaze.com",
+   "lovestoblog.com",
+   "great-site.net",
+   "free.nf",
+   "freehostia.com",
+   "x10host.com",
+   "unaux.com",
+   "rf.gd",
+   "atwebpages.com",
+   "altervista.org",
+   "xp3.biz"
+  ],
+  "tunnel": [
+   "ngrok.io",
+   "ngrok-free.app",
+   "ngrok.app",
+   "ngrok-free.dev",
+   "ngrok.dev",
+   "trycloudflare.com",
+   "loca.lt",
+   "localtunnel.me",
+   "serveo.net",
+   "telebit.io",
+   "pagekite.me",
+   "localhost.run",
+   "lhr.life"
+  ],
+  "ipfs": [
+   "ipfs.dweb.link",
+   "ipns.dweb.link",
+   "ipfs.w3s.link",
+   "ipfs.nftstorage.link",
+   "ipfs.cf-ipfs.com",
+   "ipfs.4everland.io",
+   "ipfs.fleek.co",
+   "on.fleek.co",
+   "ipfs.infura-ipfs.io",
+   "ipfs.storry.tv"
+  ],
+  "storage": [
+   "s3.amazonaws.com",
+   "digitaloceanspaces.com",
+   "backblazeb2.com",
+   "wasabisys.com",
+   "storage.googleapis.com",
+   "firebasestorage.googleapis.com",
+   "dropboxusercontent.com",
+   "googleusercontent.com",
+   "githubusercontent.com"
+  ],
+  "builder": [
+   "blogspot.com",
+   "wordpress.com",
+   "weebly.com",
+   "weeblysite.com",
+   "wixsite.com",
+   "wixstudio.io",
+   "editorx.io",
+   "square.site",
+   "godaddysites.com",
+   "webflow.io",
+   "framer.app",
+   "framer.website",
+   "carrd.co",
+   "notion.site",
+   "mystrikingly.com",
+   "strikingly.com",
+   "yolasite.com",
+   "jimdosite.com",
+   "jimdofree.com",
+   "site123.me",
+   "bubbleapps.io",
+   "webnode.page",
+   "webnode.es",
+   "ueniweb.com",
+   "mailchimpsites.com",
+   "hubspotpagebuilder.com",
+   "hs-sites.com",
+   "myshopify.com",
+   "tumblr.com",
+   "gitbook.io",
+   "readthedocs.io",
+   "typedream.app",
+   "super.site",
+   "softr.app",
+   "glide.page",
+   "tilda.ws",
+   "mozellosite.com",
+   "site.pro"
+  ],
+  "tenant": [
+   "onmicrosoft.com",
+   "sharepoint.com",
+   "zendesk.com",
+   "freshdesk.com",
+   "atlassian.net",
+   "myfreshworks.com",
+   "zohosites.com",
+   "salesforce-sites.com",
+   "force.com",
+   "my.salesforce.com"
+  ],
+  "dns": [
+   "duckdns.org",
+   "no-ip.org",
+   "no-ip.com",
+   "ddns.net",
+   "hopto.org",
+   "zapto.org",
+   "sytes.net",
+   "myftp.org",
+   "serveftp.com",
+   "dynu.net",
+   "dyndns.org",
+   "freedns.afraid.org",
+   "mooo.com",
+   "chickenkiller.com",
+   "servehttp.com",
+   "redirectme.net",
+   "3utilities.com",
+   "bounceme.net",
+   "ddnsking.com",
+   "gotdns.ch",
+   "linkpc.net"
+  ]
+ },
+ "contenidoPublico": [
+  "sites.google.com",
+  "script.google.com",
+  "script.googleusercontent.com",
+  "docs.google.com",
+  "forms.gle",
+  "forms.office.com",
+  "forms.microsoft.com",
+  "sway.office.com",
+  "sway.cloud.microsoft",
+  "form.jotform.com",
+  "jotform.com",
+  "typeform.com",
+  "formstack.com",
+  "wufoo.com",
+  "forms.zohopublic.com",
+  "zfrmz.com",
+  "form.123formbuilder.com",
+  "surveymonkey.com",
+  "cognitoforms.com",
+  "paperform.co",
+  "tally.so",
+  "formspree.io",
+  "getform.io",
+  "basin.io",
+  "storage.cloud.google.com",
+  "ipfs.io",
+  "cloudflare-ipfs.com",
+  "dweb.link",
+  "gateway.pinata.cloud",
+  "nftstorage.link",
+  "w3s.link",
+  "4everland.io",
+  "fleek.co",
+  "infura-ipfs.io",
+  "pastebin.com",
+  "paste.ee",
+  "telegra.ph",
+  "graph.org",
+  "anonfiles.com",
+  "transfer.sh",
+  "files.catbox.moe",
+  "cdn.discordapp.com",
+  "media.discordapp.net",
+  "onedrive.live.com",
+  "1drv.ms"
+ ],
+ "acortadores": [
+  "bit.ly",
+  "bitly.com",
+  "tinyurl.com",
+  "t.co",
+  "is.gd",
+  "v.gd",
+  "cutt.ly",
+  "rebrand.ly",
+  "ow.ly",
+  "rb.gy",
+  "shorturl.at",
+  "buff.ly",
+  "goo.gl",
+  "tiny.cc",
+  "t.ly",
+  "s.id",
+  "lnkd.in",
+  "amzn.to",
+  "youtu.be",
+  "fb.me",
+  "qrco.de",
+  "bl.ink",
+  "short.io",
+  "x.gd",
+  "u.to",
+  "clck.ru",
+  "tr.im",
+  "soo.gd",
+  "surl.li",
+  "gg.gg",
+  "urlz.fr",
+  "hyperurl.co",
+  "t2m.io",
+  "spoo.me",
+  "2no.co",
+  "ity.im",
+  "mcaf.ee",
+  "adf.ly",
+  "bc.vc",
+  "ouo.io",
+  "shorte.st",
+  "sh.st",
+  "zpr.io",
+  "snip.ly",
+  "tinyurl.is",
+  "shorturl.gg",
+  "shrtco.de",
+  "shrt.li",
+  "kutt.it",
+  "lstu.fr",
+  "n9.cl",
+  "chilp.it",
+  "qr.net",
+  "tiny.one",
+  "v.ht",
+  "rotf.lol",
+  "cutt.us",
+  "shorturl.asia",
+  "1url.com",
+  "0rz.tw",
+  "url.ie",
+  "urlshortener.io",
+  "tinu.be",
+  "dub.sh",
+  "dub.co",
+  "rebrandly.com",
+  "short.gy",
+  "aka.ms",
+  "spoti.fi",
+  "db.tt",
+  "we.tl",
+  "1drv.ms",
+  "forms.gle",
+  "page.link",
+  "app.link",
+  "onelink.me",
+  "adj.st",
+  "bnc.lt"
+ ],
+ "envioMasivo": [
+  "list-manage.com",
+  "mailchimp.com",
+  "mcusercontent.com",
+  "mandrillapp.com",
+  "sendgrid.net",
+  "sendgrid.com",
+  "mailgun.org",
+  "mailgun.net",
+  "sparkpostmail.com",
+  "exacttarget.com",
+  "rs6.net",
+  "hubspotlinks.com",
+  "hubspotemail.net",
+  "hs-analytics.net",
+  "klclick.com",
+  "klclick1.com",
+  "klclick2.com",
+  "klclick3.com",
+  "klaviyomail.com",
+  "mcsv.net",
+  "createsend.com",
+  "createsend1.com",
+  "cmail19.com",
+  "cmail20.com",
+  "awstrack.me",
+  "mjt.lu",
+  "sendibt2.com",
+  "sendibt3.com",
+  "sendibm1.com",
+  "sendibm2.com",
+  "sendinblue.com",
+  "brevo.com",
+  "acemlna.com",
+  "acemlnb.com",
+  "acemlnc.com",
+  "acemlnd.com",
+  "activehosted.com",
+  "convertkit-mail.com",
+  "convertkit-mail2.com",
+  "ck.page",
+  "substack.com",
+  "beehiiv.com",
+  "iterable.com",
+  "customeriomail.com",
+  "customer.io",
+  "pstmrk.it",
+  "aweber.com",
+  "gr8.com",
+  "getresponse.com",
+  "mlsend.com",
+  "mailerlite.com",
+  "maillist-manage.com",
+  "zcsend.net",
+  "fromdoppler.com",
+  "emarsys.net",
+  "en25.com",
+  "eloqua.com",
+  "rsys1.com",
+  "rsys5.net",
+  "responsys.net",
+  "pardot.com",
+  "mktoedge.com",
+  "sailthru.com",
+  "emlnk.com",
+  "msgfocus.com",
+  "cmcomms.com",
+  "ctctcdn.com",
+  "constantcontact.com",
+  "salesforce.com",
+  "mkt.com",
+  "emailsp.com",
+  "sendpul.se",
+  "sendpulse.com",
+  "omnisend.com",
+  "moosend.com",
+  "benchmarkemail.com",
+  "icptrack.com",
+  "campaign-archive.com",
+  "mailjet.com",
+  "smore.com",
+  "e2ma.net",
+  "myemma.com"
+ ],
+ "envolturas": [
+  {
+   "re": {
+    "source": "(^|\\.)safelinks\\.protection\\.outlook\\.com$|(^|\\.)safelinks\\.protection\\.office365\\.us$",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ],
+   "name": "Microsoft Safe Links"
+  },
+  {
+   "re": {
+    "source": "^statics\\.teams\\.cdn\\.office\\.net$",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ],
+   "name": "Microsoft Safe Links (Teams)"
+  },
+  {
+   "re": {
+    "source": "^urldefense\\.proofpoint\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "name": "Proofpoint",
+   "proofpointV2": true
+  },
+  {
+   "re": {
+    "source": "^urldefense\\.com$",
+    "flags": ""
+   },
+   "name": "Proofpoint",
+   "proofpointV3": true
+  },
+  {
+   "re": {
+    "source": "^linkprotect\\.cudasvc\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "a"
+   ],
+   "name": "Barracuda"
+  },
+  {
+   "re": {
+    "source": "^protect2\\.fireeye\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "name": "Trellix/FireEye"
+  },
+  {
+   "re": {
+    "source": "^clicktime\\.symantec\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "name": "Symantec"
+  },
+  {
+   "re": {
+    "source": "^scanner\\.topsec\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "name": "TopSec"
+  },
+  {
+   "re": {
+    "source": "(^|\\.)trendmicro\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "clicktime",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ],
+   "name": "Trend Micro"
+  },
+  {
+   "re": {
+    "source": "^secure-web\\.cisco\\.com$",
+    "flags": ""
+   },
+   "name": "Cisco",
+   "cisco": true
+  },
+  {
+   "re": {
+    "source": "(^|\\.)protection\\.sophos\\.com$",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "name": "Sophos",
+   "base64": true
+  },
+  {
+   "re": {
+    "source": "(^|\\.)mimecast(protect)?\\.com$",
+    "flags": ""
+   },
+   "name": "Mimecast",
+   "opaque": true
+  }
+ ],
+ "redirectores": [
+  {
+   "re": {
+    "source": "^(?:www\\.)?google\\.[a-z.]+$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/url",
+    "flags": ""
+   },
+   "params": [
+    "q",
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^maps\\.google\\.[a-z.]+$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/url",
+    "flags": ""
+   },
+   "params": [
+    "q",
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.)?google\\.[a-z.]+$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/amp\\/s\\/",
+    "flags": ""
+   },
+   "amp": true
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.|m\\.)?youtube\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/(?:redirect|attribution_link)",
+    "flags": ""
+   },
+   "params": [
+    "q",
+    "u"
+   ]
+  },
+  {
+   "re": {
+    "source": "^(?:l|lm)\\.facebook\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/l\\.php",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ]
+  },
+  {
+   "re": {
+    "source": "^l\\.instagram\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": ".",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ]
+  },
+  {
+   "re": {
+    "source": "^l\\.messenger\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/l\\.php",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ]
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.)?bing\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/ck\\/a",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ],
+   "bing": true
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.)?linkedin\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/redir\\/redirect",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^away\\.vk\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/away\\.php",
+    "flags": ""
+   },
+   "params": [
+    "to"
+   ]
+  },
+  {
+   "re": {
+    "source": "^slack-redir\\.net$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/link",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^href\\.li$",
+    "flags": ""
+   },
+   "path": {
+    "source": ".",
+    "flags": ""
+   },
+   "query": true
+  },
+  {
+   "re": {
+    "source": "^(?:html\\.)?duckduckgo\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/l\\/",
+    "flags": ""
+   },
+   "params": [
+    "uddg"
+   ]
+  },
+  {
+   "re": {
+    "source": "^r\\.search\\.yahoo\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "\\/RU=",
+    "flags": ""
+   },
+   "yahoo": true
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.)?googleadservices\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/pagead\\/aclk",
+    "flags": ""
+   },
+   "params": [
+    "adurl"
+   ]
+  },
+  {
+   "re": {
+    "source": "^t\\.umblr\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/redirect",
+    "flags": ""
+   },
+   "params": [
+    "z"
+   ]
+  },
+  {
+   "re": {
+    "source": "^exit\\.sc$",
+    "flags": ""
+   },
+   "path": {
+    "source": ".",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^out\\.reddit\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": ".",
+    "flags": ""
+   },
+   "params": [
+    "url"
+   ]
+  },
+  {
+   "re": {
+    "source": "^steamcommunity\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/linkfilter",
+    "flags": ""
+   },
+   "params": [
+    "url",
+    "u"
+   ]
+  },
+  {
+   "re": {
+    "source": "^click\\.linksynergy\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": ".",
+    "flags": ""
+   },
+   "params": [
+    "murl"
+   ]
+  },
+  {
+   "re": {
+    "source": "^(?:www\\.)?youtube\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/attribution_link",
+    "flags": ""
+   },
+   "params": [
+    "u"
+   ]
+  }
+ ],
+ "parametrosRedir": [
+  "url",
+  "u",
+  "q",
+  "target",
+  "dest",
+  "destination",
+  "redirect",
+  "redirect_uri",
+  "redirect_url",
+  "redirecturl",
+  "redir",
+  "return",
+  "returnurl",
+  "return_url",
+  "returnto",
+  "return_to",
+  "next",
+  "continue",
+  "goto",
+  "go",
+  "link",
+  "to",
+  "out",
+  "r",
+  "rurl",
+  "adurl",
+  "uddg",
+  "ds_dest_url",
+  "murl",
+  "z",
+  "service",
+  "forward",
+  "location",
+  "site",
+  "jump",
+  "ref_url",
+  "landing"
+ ],
+ "alojamiento": [
+  {
+   "source": "^drive\\.google\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^docs\\.google\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^drive\\.usercontent\\.google\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)dropbox\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)dropboxusercontent\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)wetransfer\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^we\\.tl$",
+   "flags": ""
+  },
+  {
+   "source": "^onedrive\\.live\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^1drv\\.ms$",
+   "flags": ""
+  },
+  {
+   "source": "\\.sharepoint\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^mega\\.(nz|io)$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)mediafire\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)4shared\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)sendspace\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^file\\.io$",
+   "flags": ""
+  },
+  {
+   "source": "^transfer\\.sh$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)gofile\\.io$",
+   "flags": ""
+  },
+  {
+   "source": "^pixeldrain\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)anonfiles\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)catbox\\.moe$",
+   "flags": ""
+  },
+  {
+   "source": "^cdn\\.discordapp\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^media\\.discordapp\\.net$",
+   "flags": ""
+  },
+  {
+   "source": "^github\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^raw\\.githubusercontent\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^objects\\.githubusercontent\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^gitlab\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^bitbucket\\.org$",
+   "flags": ""
+  },
+  {
+   "source": "^pastebin\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)box\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^(?:www\\.)?icloud\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)terabox\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^filetransfer\\.io$",
+   "flags": ""
+  },
+  {
+   "source": "^send\\.cm$",
+   "flags": ""
+  },
+  {
+   "source": "(^|\\.)zippyshare\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^storage\\.googleapis\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^firebasestorage\\.googleapis\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "\\.s3\\.amazonaws\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "^s3\\.amazonaws\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "\\.blob\\.core\\.windows\\.net$",
+   "flags": ""
+  },
+  {
+   "source": "\\.r2\\.dev$",
+   "flags": ""
+  },
+  {
+   "source": "\\.backblazeb2\\.com$",
+   "flags": ""
+  },
+  {
+   "source": "\\.digitaloceanspaces\\.com$",
+   "flags": ""
+  }
+ ],
+ "formularios": [
+  {
+   "re": {
+    "source": "^docs\\.google\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/forms\\/",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^forms\\.gle$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^forms\\.office\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^forms\\.microsoft\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)typeform\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)jotform\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^form\\.jotform\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)formstack\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)wufoo\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^forms\\.zohopublic\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^zfrmz\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)123formbuilder\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)cognitoforms\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^tally\\.so$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^formspree\\.io$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^paperform\\.co$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^script\\.google\\.com$",
+    "flags": ""
+   },
+   "path": {
+    "source": "^\\/macros\\/",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^sites\\.google\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^sway\\.office\\.com$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "^sway\\.cloud\\.microsoft$",
+    "flags": ""
+   }
+  },
+  {
+   "re": {
+    "source": "(^|\\.)surveymonkey\\.com$",
+    "flags": ""
+   }
+  }
+ ],
+ "esquemas": {
+  "javascript": [
+   "phishing",
+   "critical",
+   0.9,
+   "ejecuta código en tu navegador al hacer clic"
+  ],
+  "vbscript": [
+   "malware",
+   "critical",
+   0.9,
+   "ejecuta código de Windows al hacer clic"
+  ],
+  "file": [
+   "malware",
+   "high",
+   0.7,
+   "abre archivos de tu equipo o de la red; puede filtrar tu contraseña de Windows"
+  ],
+  "smb": [
+   "malware",
+   "high",
+   0.75,
+   "se conecta a una carpeta compartida remota; puede filtrar tu contraseña de Windows"
+  ],
+  "ms-msdt": [
+   "malware",
+   "critical",
+   0.95,
+   "abre la herramienta de diagnóstico de Windows (explotada por la vulnerabilidad \"Follina\")"
+  ],
+  "search-ms": [
+   "malware",
+   "high",
+   0.8,
+   "abre una búsqueda de Windows en una carpeta remota para hacerte ejecutar archivos"
+  ],
+  "search": [
+   "malware",
+   "high",
+   0.7,
+   "abre una búsqueda de Windows en una ubicación remota"
+  ],
+  "ms-officecmd": [
+   "malware",
+   "critical",
+   0.9,
+   "envía órdenes a Office (usado en ataques de ejecución remota)"
+  ],
+  "ms-word": [
+   "malware",
+   "high",
+   0.6,
+   "abre en Word un documento remoto sin pasar por el navegador"
+  ],
+  "ms-excel": [
+   "malware",
+   "high",
+   0.6,
+   "abre en Excel un documento remoto sin pasar por el navegador"
+  ],
+  "ms-powerpoint": [
+   "malware",
+   "high",
+   0.6,
+   "abre en PowerPoint un documento remoto"
+  ],
+  "ms-visio": [
+   "malware",
+   "high",
+   0.55,
+   "abre en Visio un documento remoto"
+  ],
+  "ms-access": [
+   "malware",
+   "high",
+   0.55,
+   "abre en Access un archivo remoto"
+  ],
+  "ms-project": [
+   "malware",
+   "high",
+   0.55,
+   "abre en Project un archivo remoto"
+  ],
+  "ms-publisher": [
+   "malware",
+   "high",
+   0.55,
+   "abre en Publisher un archivo remoto"
+  ],
+  "ms-appinstaller": [
+   "malware",
+   "critical",
+   0.9,
+   "instala una aplicación directamente desde internet"
+  ],
+  "ms-cxh": [
+   "malware",
+   "high",
+   0.6,
+   "abre una pantalla de configuración de cuentas de Windows"
+  ],
+  "ms-cxh-full": [
+   "malware",
+   "high",
+   0.6,
+   "abre una pantalla de configuración de cuentas de Windows"
+  ],
+  "ms-settings": [
+   "malware",
+   "medium",
+   0.35,
+   "abre la configuración de Windows"
+  ],
+  "ms-its": [
+   "malware",
+   "high",
+   0.7,
+   "abre un archivo de ayuda compilado (CHM), usado para ejecutar código"
+  ],
+  "mk": [
+   "malware",
+   "high",
+   0.7,
+   "abre un archivo de ayuda compilado (CHM)"
+  ],
+  "its": [
+   "malware",
+   "high",
+   0.7,
+   "abre un archivo de ayuda compilado (CHM)"
+  ],
+  "hcp": [
+   "malware",
+   "high",
+   0.7,
+   "abre el centro de ayuda de Windows (históricamente explotado)"
+  ],
+  "ms-help": [
+   "malware",
+   "high",
+   0.6,
+   "abre la ayuda de Windows"
+  ],
+  "mhtml": [
+   "malware",
+   "high",
+   0.7,
+   "abre un archivo web MHTML (explotado para ejecutar código)"
+  ],
+  "jar": [
+   "malware",
+   "high",
+   0.6,
+   "abre un archivo Java comprimido"
+  ],
+  "shell": [
+   "malware",
+   "critical",
+   0.9,
+   "abre carpetas especiales o programas de Windows"
+  ],
+  "ldap": [
+   "malware",
+   "high",
+   0.6,
+   "se conecta a un directorio remoto (usado para filtrar credenciales)"
+  ],
+  "ldaps": [
+   "malware",
+   "high",
+   0.6,
+   "se conecta a un directorio remoto"
+  ],
+  "rdp": [
+   "malware",
+   "high",
+   0.7,
+   "abre una conexión de escritorio remoto: alguien podría controlar tu equipo"
+  ],
+  "vnc": [
+   "malware",
+   "high",
+   0.6,
+   "abre una conexión de control remoto"
+  ],
+  "telnet": [
+   "malware",
+   "medium",
+   0.35,
+   "abre una conexión remota sin cifrar"
+  ],
+  "ssh": [
+   "malware",
+   "medium",
+   0.3,
+   "abre una conexión remota"
+  ],
+  "gopher": [
+   "malware",
+   "medium",
+   0.3,
+   "usa un protocolo obsoleto"
+  ],
+  "view-source": [
+   "phishing",
+   "medium",
+   0.3,
+   "muestra código fuente (truco para confundir)"
+  ],
+  "blob": [
+   "phishing",
+   "medium",
+   0.4,
+   "apunta a datos generados por una página (usado por kits de phishing)"
+  ],
+  "filesystem": [
+   "phishing",
+   "medium",
+   0.4,
+   "apunta a archivos locales del navegador"
+  ],
+  "intent": [
+   "malware",
+   "medium",
+   0.35,
+   "abre una aplicación de Android"
+  ],
+  "steam": [
+   "malware",
+   "medium",
+   0.3,
+   "envía órdenes al cliente de Steam"
+  ],
+  "res": [
+   "malware",
+   "medium",
+   0.35,
+   "abre recursos internos de Windows"
+  ],
+  "ftp": [
+   "phishing",
+   "low",
+   0.15,
+   "usa FTP, un protocolo sin cifrar"
+  ],
+  "webcal": [
+   "spam",
+   "low",
+   0.15,
+   "suscribe tu calendario a eventos externos (usado para spam de calendario)"
+  ]
+ },
+ "esquemasInocuos": [
+  "mailto",
+  "tel",
+  "sms",
+  "cid",
+  "callto",
+  "sip",
+  "sips",
+  "facetime",
+  "geo",
+  "maps",
+  "zoommtg",
+  "zoomus",
+  "msteams",
+  "whatsapp",
+  "tg",
+  "spotify",
+  "itms-apps",
+  "market"
+ ],
+ "confusables": [
+  "аa",
+  "Аa",
+  "вb",
+  "Вb",
+  "ьb",
+  "Ьb",
+  "сc",
+  "Сc",
+  "ҫc",
+  "ԁd",
+  "Ԁd",
+  "еe",
+  "Еe",
+  "ѐe",
+  "Ѐe",
+  "ёe",
+  "Ёe",
+  "ҽe",
+  "ҿe",
+  "єe",
+  "ԑe",
+  "гr",
+  "ґr",
+  "ѓr",
+  "һh",
+  "Һh",
+  "нh",
+  "Нh",
+  "ћh",
+  "ђh",
+  "ԧh",
+  "ңh",
+  "іi",
+  "Іi",
+  "їi",
+  "Їi",
+  "јj",
+  "Јj",
+  "кk",
+  "Кk",
+  "қk",
+  "ҝk",
+  "ҟk",
+  "ӄk",
+  "ќk",
+  "ӏl",
+  "Ӏl",
+  "мm",
+  "Мm",
+  "ӎm",
+  "пn",
+  "оo",
+  "Оo",
+  "ӧo",
+  "өo",
+  "ӫo",
+  "рp",
+  "Рp",
+  "ԛq",
+  "Ԛq",
+  "ѕs",
+  "Ѕs",
+  "тt",
+  "Тt",
+  "ҭt",
+  "уy",
+  "Уy",
+  "үy",
+  "Үy",
+  "ұy",
+  "ўy",
+  "ӯy",
+  "ӱy",
+  "ӳy",
+  "ѵv",
+  "Ѵv",
+  "ԝw",
+  "Ԝw",
+  "ѡw",
+  "хx",
+  "Хx",
+  "ҳx",
+  "з3",
+  "З3",
+  "ӡ3",
+  "б6",
+  "Б6",
+  "αa",
+  "Αa",
+  "άa",
+  "Άa",
+  "βb",
+  "Βb",
+  "ϲc",
+  "Ϲc",
+  "ςc",
+  "εe",
+  "Εe",
+  "έe",
+  "Έe",
+  "Ζz",
+  "ηn",
+  "ήn",
+  "Ηh",
+  "Ήh",
+  "ιi",
+  "Ιi",
+  "ίi",
+  "Ίi",
+  "ϊi",
+  "ΐi",
+  "ϳj",
+  "Ϳj",
+  "κk",
+  "Κk",
+  "Μm",
+  "νv",
+  "Νn",
+  "οo",
+  "Οo",
+  "όo",
+  "Όo",
+  "σo",
+  "ρp",
+  "Ρp",
+  "ϱp",
+  "τt",
+  "Τt",
+  "υu",
+  "ύu",
+  "ϋu",
+  "Υy",
+  "Ύy",
+  "γy",
+  "χx",
+  "Χx",
+  "ωw",
+  "ώw",
+  "μu",
+  "օo",
+  "Օo",
+  "սu",
+  "Սu",
+  "հh",
+  "ոn",
+  "զq",
+  "ցg",
+  "աw",
+  "ևl",
+  "Ꭺa",
+  "Ᏼb",
+  "Ꮯc",
+  "Ꭰd",
+  "Ꭼe",
+  "Ꮐg",
+  "Ꮋh",
+  "Ꭵi",
+  "Ꭻj",
+  "Ꮶk",
+  "Ꮮl",
+  "Ꮇm",
+  "Ꮲp",
+  "Ꭱr",
+  "Ꮪs",
+  "Ꭲt",
+  "Ꮩv",
+  "Ꮃw",
+  "Ꮓz",
+  "ꭺa",
+  "ꮯc",
+  "ꭼe",
+  "ꮋh",
+  "ꭵi",
+  "ꭻj",
+  "ꮶk",
+  "ꮮl",
+  "ꮇm",
+  "ꮲp",
+  "ꭱr",
+  "ꮪs",
+  "ꭲt",
+  "ꮩv",
+  "ꮃw",
+  "ꮓz",
+  "ıi",
+  "ɩi",
+  "ɪi",
+  "ȷj",
+  "ʝj",
+  "ᴊj",
+  "łl",
+  "ƚl",
+  "ɫl",
+  "ɭl",
+  "ǀl",
+  "ʟl",
+  "ɑa",
+  "ɐa",
+  "ᴀa",
+  "ʙb",
+  "ƀb",
+  "ƅb",
+  "ɓb",
+  "ᴄc",
+  "ƈc",
+  "ɕc",
+  "ᴅd",
+  "ɗd",
+  "ɖd",
+  "đd",
+  "ᴇe",
+  "ɛe",
+  "əe",
+  "ɘe",
+  "ƒf",
+  "ɡg",
+  "ɢg",
+  "ɠg",
+  "ʜh",
+  "ɦh",
+  "ħh",
+  "ᴋk",
+  "ƙk",
+  "ᴍm",
+  "ɱm",
+  "ɴn",
+  "ɲn",
+  "ŋn",
+  "ɳn",
+  "ᴏo",
+  "øo",
+  "Øo",
+  "ɵo",
+  "ơo",
+  "ᴘp",
+  "ƥp",
+  "ʀr",
+  "ɍr",
+  "ɾr",
+  "ꜱs",
+  "ʂs",
+  "ᴛt",
+  "ƭt",
+  "ʈt",
+  "ŧt",
+  "ᴜu",
+  "ʋu",
+  "ưu",
+  "ᴠv",
+  "ʌv",
+  "ᴡw",
+  "ʍw",
+  "ʏy",
+  "ƴy",
+  "ᴢz",
+  "ʐz",
+  "ʑz",
+  "ƶz",
+  "ȥz",
+  "Il",
+  "|l",
+  "0o",
+  "1l",
+  "¡i",
+  "ǃi",
+  "٠o",
+  "۰o",
+  "߀o",
+  "०o",
+  "০o",
+  "੦o",
+  "૦o"
+ ],
+ "correoGratis": [
+  "gmail.com",
+  "googlemail.com",
+  "outlook.com",
+  "outlook.es",
+  "outlook.com.mx",
+  "outlook.fr",
+  "outlook.de",
+  "outlook.it",
+  "outlook.jp",
+  "hotmail.com",
+  "hotmail.es",
+  "hotmail.com.mx",
+  "hotmail.co.uk",
+  "hotmail.fr",
+  "hotmail.de",
+  "hotmail.it",
+  "hotmail.com.ar",
+  "hotmail.com.br",
+  "live.com",
+  "live.com.mx",
+  "live.com.ar",
+  "live.co.uk",
+  "live.fr",
+  "live.de",
+  "live.it",
+  "msn.com",
+  "passport.com",
+  "windowslive.com",
+  "yahoo.com",
+  "yahoo.com.mx",
+  "yahoo.es",
+  "yahoo.com.ar",
+  "yahoo.com.br",
+  "yahoo.co.uk",
+  "yahoo.fr",
+  "yahoo.de",
+  "yahoo.it",
+  "yahoo.co.jp",
+  "yahoo.ca",
+  "yahoo.co.in",
+  "yahoo.com.au",
+  "ymail.com",
+  "rocketmail.com",
+  "aol.com",
+  "aim.com",
+  "icloud.com",
+  "me.com",
+  "mac.com",
+  "proton.me",
+  "protonmail.com",
+  "protonmail.ch",
+  "pm.me",
+  "tutanota.com",
+  "tutanota.de",
+  "tuta.io",
+  "tutamail.com",
+  "tuta.com",
+  "gmx.com",
+  "gmx.net",
+  "gmx.de",
+  "gmx.es",
+  "gmx.us",
+  "gmx.fr",
+  "gmx.at",
+  "gmx.ch",
+  "mail.com",
+  "email.com",
+  "usa.com",
+  "consultant.com",
+  "engineer.com",
+  "myself.com",
+  "post.com",
+  "techie.com",
+  "writeme.com",
+  "europe.com",
+  "asia.com",
+  "dr.com",
+  "zoho.com",
+  "zohomail.com",
+  "zoho.eu",
+  "yandex.ru",
+  "yandex.com",
+  "yandex.ua",
+  "yandex.by",
+  "yandex.kz",
+  "ya.ru",
+  "mail.ru",
+  "bk.ru",
+  "inbox.ru",
+  "list.ru",
+  "internet.ru",
+  "rambler.ru",
+  "qq.com",
+  "foxmail.com",
+  "163.com",
+  "126.com",
+  "yeah.net",
+  "sina.com",
+  "sina.cn",
+  "sohu.com",
+  "aliyun.com",
+  "139.com",
+  "189.cn",
+  "naver.com",
+  "daum.net",
+  "hanmail.net",
+  "rediffmail.com",
+  "web.de",
+  "t-online.de",
+  "freenet.de",
+  "libero.it",
+  "virgilio.it",
+  "tiscali.it",
+  "orange.fr",
+  "wanadoo.fr",
+  "laposte.net",
+  "free.fr",
+  "sfr.fr",
+  "terra.com.br",
+  "bol.com.br",
+  "uol.com.br",
+  "ig.com.br",
+  "globo.com",
+  "prodigy.net.mx",
+  "infinitummail.com",
+  "terra.com.mx",
+  "terra.es",
+  "latinmail.com",
+  "starmedia.com",
+  "telefonica.net",
+  "btinternet.com",
+  "sky.com",
+  "virginmedia.com",
+  "ntlworld.com",
+  "comcast.net",
+  "verizon.net",
+  "att.net",
+  "sbcglobal.net",
+  "bellsouth.net",
+  "cox.net",
+  "charter.net",
+  "earthlink.net",
+  "juno.com",
+  "netzero.net",
+  "optonline.net",
+  "frontier.com",
+  "windstream.net",
+  "fastmail.com",
+  "fastmail.fm",
+  "hushmail.com",
+  "mailfence.com",
+  "posteo.de",
+  "posteo.net",
+  "runbox.com",
+  "disroot.org",
+  "riseup.net",
+  "lycos.com",
+  "inbox.com",
+  "seznam.cz",
+  "wp.pl",
+  "o2.pl",
+  "onet.pl",
+  "interia.pl",
+  "abv.bg",
+  "ukr.net",
+  "i.ua",
+  "mail.bg",
+  "rogers.com",
+  "shaw.ca",
+  "sympatico.ca",
+  "bigpond.com",
+  "optusnet.com.au",
+  "xtra.co.nz",
+  "duck.com",
+  "skiff.com",
+  "startmail.com"
+ ],
+ "correoDesechable": [
+  "mailinator.com",
+  "mailinator.net",
+  "mailinator.org",
+  "mailinator2.com",
+  "guerrillamail.com",
+  "guerrillamail.net",
+  "guerrillamail.org",
+  "guerrillamail.biz",
+  "guerrillamail.de",
+  "guerrillamail.info",
+  "guerrillamailblock.com",
+  "sharklasers.com",
+  "grr.la",
+  "pokemail.net",
+  "spam4.me",
+  "10minutemail.com",
+  "10minutemail.net",
+  "10minutemail.co.uk",
+  "10minemail.com",
+  "10mail.org",
+  "temp-mail.org",
+  "temp-mail.io",
+  "tempmail.com",
+  "tempmail.net",
+  "tempmail.dev",
+  "tempmailo.com",
+  "tempr.email",
+  "tempinbox.com",
+  "tempail.com",
+  "tmpmail.org",
+  "tmpmail.net",
+  "tmail.ws",
+  "tmailor.com",
+  "discard.email",
+  "discardmail.com",
+  "yopmail.com",
+  "yopmail.fr",
+  "yopmail.net",
+  "cool.fr.nf",
+  "jetable.fr.nf",
+  "jetable.org",
+  "courriel.fr.nf",
+  "moncourrier.fr.nf",
+  "monemail.fr.nf",
+  "monmail.fr.nf",
+  "nospam.ze.tc",
+  "nomail.xl.cx",
+  "speed.1s.fr",
+  "trashmail.com",
+  "trashmail.de",
+  "trashmail.net",
+  "trashmail.me",
+  "trashmail.io",
+  "trash-mail.com",
+  "getnada.com",
+  "nada.email",
+  "maildrop.cc",
+  "dispostable.com",
+  "throwawaymail.com",
+  "mintemail.com",
+  "mohmal.com",
+  "emailondeck.com",
+  "fakeinbox.com",
+  "mailnesia.com",
+  "mailcatch.com",
+  "spamgourmet.com",
+  "mytemp.email",
+  "moakt.com",
+  "moakt.cc",
+  "burnermail.io",
+  "fakemail.net",
+  "emailfake.com",
+  "generator.email",
+  "harakirimail.com",
+  "mailpoof.com",
+  "spambox.us",
+  "1secmail.com",
+  "1secmail.org",
+  "1secmail.net",
+  "esiix.com",
+  "wwjmp.com",
+  "xojxe.com",
+  "yoggm.com",
+  "dropmail.me",
+  "emltmp.com",
+  "zetmail.com",
+  "vomoto.com",
+  "inboxkitten.com",
+  "mail.tm",
+  "mailto.plus",
+  "fexpost.com",
+  "fexbox.org",
+  "rover.info",
+  "chitthi.in",
+  "byom.de",
+  "spamex.com",
+  "mailexpire.com",
+  "incognitomail.org",
+  "anonbox.net",
+  "mailforspam.com",
+  "meltmail.com",
+  "mt2015.com",
+  "mytrashmail.com",
+  "safetymail.info",
+  "spamfree24.org",
+  "spamherelots.com",
+  "tempemail.net",
+  "thankyou2010.com",
+  "trbvm.com",
+  "wegwerfmail.de",
+  "wegwerfmail.net",
+  "einrot.com",
+  "emailtemporanea.net",
+  "correotemporal.org",
+  "mailtemporal.com",
+  "crazymailing.com",
+  "minuteinbox.com",
+  "disposablemail.com",
+  "throwam.com",
+  "tempmailaddress.com",
+  "getairmail.com",
+  "airmail.cc",
+  "33mailbox.com",
+  "mail7.io",
+  "guerrillamail.email",
+  "mvrht.net",
+  "spamdecoy.net",
+  "mailsac.com",
+  "inboxbear.com",
+  "email-fake.com",
+  "fakemailgenerator.com",
+  "tempmail.plus",
+  "mailbox.in.ua",
+  "linshiyouxiang.net",
+  "24hinbox.com",
+  "tempmail.us.com"
+ ],
+ "tldAbusoAlto": [
+  "zip",
+  "mov",
+  "tk",
+  "ml",
+  "ga",
+  "cf",
+  "gq",
+  "top",
+  "click",
+  "country",
+  "work",
+  "support",
+  "rest",
+  "cam",
+  "icu",
+  "cyou",
+  "sbs",
+  "lol",
+  "bond",
+  "quest",
+  "buzz",
+  "monster",
+  "cfd",
+  "loan",
+  "win",
+  "bid",
+  "date",
+  "faith",
+  "racing",
+  "review",
+  "party",
+  "science",
+  "stream",
+  "download",
+  "men",
+  "kim",
+  "gdn",
+  "pw",
+  "su",
+  "xin",
+  "ooo",
+  "lat",
+  "beauty",
+  "hair",
+  "skin",
+  "makeup",
+  "boats",
+  "autos",
+  "yachts",
+  "homes",
+  "motorcycles",
+  "mom",
+  "uno",
+  "surf",
+  "casa",
+  "help",
+  "cyou",
+  "best",
+  "bar",
+  "christmas",
+  "webcam",
+  "accountant"
+ ],
+ "palabrasHost": [
+  "secure",
+  "security",
+  "seguridad",
+  "seguro",
+  "segura",
+  "login",
+  "logon",
+  "signin",
+  "sign",
+  "verify",
+  "verification",
+  "verificacion",
+  "verificar",
+  "validar",
+  "validacion",
+  "valida",
+  "account",
+  "accounts",
+  "cuenta",
+  "cuentas",
+  "update",
+  "updates",
+  "actualizar",
+  "actualizacion",
+  "actualiza",
+  "support",
+  "soporte",
+  "help",
+  "ayuda",
+  "service",
+  "services",
+  "servicio",
+  "servicios",
+  "alert",
+  "alerts",
+  "alerta",
+  "alertas",
+  "aviso",
+  "avisos",
+  "notice",
+  "notification",
+  "notificacion",
+  "notificaciones",
+  "online",
+  "enlinea",
+  "banca",
+  "bancaenlinea",
+  "acceso",
+  "access",
+  "auth",
+  "sso",
+  "id",
+  "cliente",
+  "clientes",
+  "customer",
+  "customers",
+  "app",
+  "apps",
+  "web",
+  "portal",
+  "center",
+  "centre",
+  "centro",
+  "desbloqueo",
+  "unlock",
+  "activacion",
+  "activate",
+  "reactivar",
+  "recover",
+  "recovery",
+  "recuperar",
+  "reset",
+  "password",
+  "contrasena",
+  "wallet",
+  "pay",
+  "payment",
+  "payments",
+  "pago",
+  "pagos",
+  "billing",
+  "factura",
+  "facturas",
+  "facturacion",
+  "invoice",
+  "refund",
+  "reembolso",
+  "devolucion",
+  "reward",
+  "rewards",
+  "premio",
+  "premios",
+  "puntos",
+  "promo",
+  "bonus",
+  "gift",
+  "regalo",
+  "prize",
+  "delivery",
+  "entrega",
+  "entregas",
+  "envio",
+  "envios",
+  "shipping",
+  "tracking",
+  "rastreo",
+  "paquete",
+  "paquetes",
+  "parcel",
+  "express",
+  "post",
+  "mail",
+  "correo",
+  "info",
+  "informacion",
+  "official",
+  "oficial",
+  "team",
+  "equipo",
+  "mx",
+  "mex",
+  "mexico",
+  "us",
+  "usa",
+  "es",
+  "co",
+  "ar",
+  "cl",
+  "pe",
+  "br",
+  "uk",
+  "net",
+  "site",
+  "confirm",
+  "confirmar",
+  "confirmation",
+  "confirmacion",
+  "sec",
+  "safe",
+  "protect",
+  "protection",
+  "proteccion",
+  "check",
+  "review",
+  "revision",
+  "movil",
+  "mobile",
+  "token",
+  "digital",
+  "cash",
+  "card",
+  "cards",
+  "tarjeta",
+  "tarjetas",
+  "credito",
+  "credit",
+  "prestamo",
+  "loan",
+  "bank",
+  "banco",
+  "invest",
+  "inversion",
+  "trade",
+  "crypto",
+  "meeting",
+  "reunion",
+  "share",
+  "shared",
+  "docs",
+  "doc",
+  "document",
+  "documents",
+  "documento",
+  "drive",
+  "file",
+  "files",
+  "archivo",
+  "cloud",
+  "store",
+  "shop",
+  "tienda",
+  "receipt",
+  "recibo",
+  "order",
+  "orden",
+  "pedido",
+  "customs",
+  "aduana",
+  "fee",
+  "tax",
+  "impuestos",
+  "multa",
+  "gob",
+  "gov",
+  "gobierno",
+  "my",
+  "mi",
+  "mis",
+  "tu",
+  "en",
+  "de",
+  "del",
+  "la",
+  "el",
+  "club",
+  "plus",
+  "pro",
+  "group",
+  "grupo",
+  "corp",
+  "corporativo",
+  "empresas",
+  "negocios",
+  "business",
+  "personas",
+  "personal",
+  "particulares",
+  "global",
+  "intl",
+  "international",
+  "internacional",
+  "s3",
+  "login2",
+  "mail2",
+  "auth2",
+  "sms"
+ ],
+ "reglas": [
+  {
+   "id": "urgency",
+   "cat": "phishing",
+   "sev": "low",
+   "w": 0.1,
+   "per": 0.05,
+   "max": 0.25,
+   "titulo": "Lenguaje de urgencia o amenaza",
+   "detalle": "El correo presiona para que actúes rápido, sin pensar. Es la táctica número uno del phishing.",
+   "patrones": [
+    "urgente",
+    "urgencia",
+    "inmediatamente",
+    "de inmediato",
+    "a la brevedad",
+    "lo antes posible",
+    "(?:en|dentro de) (?:las )?(?:proximas |siguientes )?(?:12|24|36|48|72|24h|48h) horas",
+    "ultimo aviso",
+    "aviso final",
+    "ultima oportunidad",
+    "accion (?:inmediata|requerida|necesaria)",
+    "se requiere (?:su |tu )?accion",
+    "respuesta inmediata",
+    "evite (?:la |el )?(?:suspension|cancelacion|bloqueo|cierre|cargo)",
+    "evita (?:la |el )?(?:suspension|cancelacion|bloqueo|cierre)",
+    "(?:sera|seran) (?:suspendid|bloquead|cancelad|eliminad|desactivad|cerrad|inhabilitad)[ao]s?",
+    "urgent",
+    "immediately",
+    "as soon as possible",
+    "within (?:12|24|36|48|72|24h|48h) hours",
+    "final (?:notice|warning|reminder)",
+    "last (?:warning|notice|chance)",
+    "action (?:required|needed)",
+    "immediate action",
+    "respond immediately",
+    "(?:will be|to be) (?:suspended|locked|closed|disabled|terminated|deactivated|deleted|blocked)",
+    "avoid (?:suspension|termination|closure|deactivation)",
+    "expires? today"
+   ]
+  },
+  {
+   "id": "account-threat",
+   "cat": "phishing",
+   "sev": "low",
+   "w": 0.15,
+   "per": 0.07,
+   "max": 0.35,
+   "titulo": "Aviso alarmante sobre tu cuenta",
+   "detalle": "Dice que tu cuenta fue bloqueada, suspendida o que hubo actividad sospechosa: así logran que entres a un sitio falso.",
+   "patrones": [
+    "(?:su|tu) cuenta (?:ha sido|fue|esta|sera|podria ser) (?:suspendid|bloquead|restringid|limitad|desactivad|inhabilitad|congelad|cancelad)[ao]",
+    "actividad (?:inusual|sospechosa|irregular|no autorizada)",
+    "movimientos? (?:inusual|sospechos|no reconocid|irregular)[a-z]*",
+    "acceso no autorizado",
+    "intento de (?:acceso|inicio de sesion) (?:no autorizado|sospechoso|fallido)",
+    "cargo no reconocido",
+    "compra no reconocida",
+    "transaccion (?:sospechosa|no reconocida|no autorizada)",
+    "por (?:motivos|razones) de seguridad",
+    "bloqueo preventivo",
+    "your account (?:has been|was|is|will be) (?:suspended|locked|limited|restricted|disabled|closed|on hold|compromised)",
+    "unusual (?:activity|sign-?in|login)",
+    "suspicious (?:activity|login|sign-?in|transaction)",
+    "unauthori[sz]ed (?:access|login|transaction|charge|payment)",
+    "we (?:have )?(?:detected|noticed) (?:some )?(?:unusual|suspicious)",
+    "for (?:your )?security reasons",
+    "temporarily (?:locked|suspended|limited)"
+   ]
+  },
+  {
+   "id": "credential-request",
+   "cat": "phishing",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.5,
+   "neg": true,
+   "titulo": "Pide contraseñas, códigos o datos bancarios",
+   "detalle": "Ningún banco, tienda ni gobierno te pide por correo tu contraseña, NIP, CVV o códigos de verificación.",
+   "patrones": [
+    "(?:ingres[ae]|introduzc[ao]|introduce|proporcion[ae]|confirm[ae]|verifi(?:que|ca|car)|valid[ae]|actualic[ae]|actualiza|envi[ae]|escrib[ae]|captur[ae]|compart[ae]|digit[ae]|indiqu?e|reenvi[ae]|responda con|responde con|proporcionar|enviar|actualizar|confirmar|validar) .{0,40}(?:contrasena|clave de acceso|nip|pin|cvv|cvc|codigo de seguridad|token|codigo de verificacion|codigo sms|clave dinamica|otp|numero de (?:su |tu )?tarjeta|datos (?:bancarios|de (?:su |tu )?tarjeta|de acceso|personales)|credenciales|usuario y contrasena|curp|rfc|credencial de elector|fecha de (?:vencimiento|expiracion))",
+    "confirm[ae] (?:su|tu) identidad",
+    "verifi(?:que|ca) (?:su|tu) (?:cuenta|identidad|informacion|datos)",
+    "valid[ae] (?:su|tu) (?:cuenta|identidad|informacion|datos)",
+    "actualic[ae] (?:sus|tus) datos",
+    "actualiza (?:sus|tus) datos",
+    "reactiv[ae] (?:su|tu) (?:cuenta|servicio|tarjeta)",
+    "desbloque[ae] (?:su|tu) (?:cuenta|tarjeta)",
+    "(?:enter|provide|confirm|verify|validate|update|send|submit|share|type|reply with|re-?enter) .{0,40}(?:password|passcode|pin|cvv|cvc|security code|verification code|one[- ]time (?:code|password|passcode)|otp|card number|bank (?:details|account)|login (?:details|credentials)|credentials|social security|ssn|date of birth|expiration date)",
+    "confirm your identity",
+    "verify your (?:account|identity|information|details|email)",
+    "validate your (?:account|identity|information|email)",
+    "update your (?:account|billing|payment|personal) (?:information|details)",
+    "restore (?:full )?access to your account",
+    "unlock your account"
+   ]
+  },
+  {
+   "id": "sensitive-words",
+   "cat": "phishing",
+   "sev": "low",
+   "w": 0.06,
+   "per": 0.04,
+   "max": 0.18,
+   "neg": true,
+   "titulo": "Menciona datos sensibles",
+   "detalle": "El correo habla de contraseñas, NIP, tokens o datos de tarjeta.",
+   "patrones": [
+    "contrasena",
+    "nip",
+    "cvv",
+    "cvc",
+    "token",
+    "clave dinamica",
+    "datos bancarios",
+    "numero de tarjeta",
+    "curp",
+    "codigo de seguridad",
+    "password",
+    "passcode",
+    "card number",
+    "security code",
+    "social security number"
+   ]
+  },
+  {
+   "id": "payment-pending",
+   "cat": "phishing",
+   "sev": "low",
+   "w": 0.1,
+   "per": 0.05,
+   "max": 0.25,
+   "titulo": "Pago o factura pendiente",
+   "detalle": "Menciona un pago rechazado, una factura vencida o un saldo pendiente: gancho común para robar tarjetas.",
+   "patrones": [
+    "factura (?:pendiente|vencida|impaga|sin pagar|por pagar|atrasada)",
+    "pago (?:pendiente|rechazado|fallido|atrasado|vencido|no procesado|declinado|no realizado)",
+    "saldo (?:pendiente|vencido|deudor)",
+    "adeudo",
+    "(?:tu|su) (?:suscripcion|membresia|servicio|plan) (?:sera|ha sido|fue) (?:cancelad|suspendid)[ao]",
+    "actualiza (?:tu|su) (?:metodo|forma) de pago",
+    "actualice (?:su|tu) (?:metodo|forma) de pago",
+    "no pudimos (?:procesar|cobrar|realizar) (?:tu|su|el) (?:pago|cargo)",
+    "(?:payment|invoice) (?:is )?(?:pending|overdue|failed|declined|past due|outstanding|unpaid)",
+    "outstanding (?:balance|invoice|payment)",
+    "update your (?:payment|billing) (?:method|details|information)",
+    "(?:remittance|payment) advice",
+    "wire (?:confirmation|details)",
+    "proof of payment",
+    "comprobante de (?:pago|transferencia)",
+    "we (?:could not|couldn'?t|were unable to) (?:process|charge) your"
+   ]
+  },
+  {
+   "id": "mailbox-quota",
+   "cat": "phishing",
+   "sev": "high",
+   "w": 0.5,
+   "per": 0.08,
+   "max": 0.7,
+   "titulo": "Aviso falso de buzón lleno o contraseña por vencer",
+   "detalle": "Los avisos de \"buzón lleno\", \"contraseña por expirar\" o \"mensajes retenidos\" son el phishing más común contra cuentas de trabajo (Microsoft 365, Outlook).",
+   "patrones": [
+    "buzon (?:de correo )?(?:esta )?(?:lleno|excedido|casi lleno|al limite|ha excedido|ha alcanzado|supero)",
+    "cuota (?:de almacenamiento|de buzon|del buzon) (?:excedida|alcanzada|superada)",
+    "almacenamiento (?:esta )?(?:lleno|agotado|excedido)",
+    "(?:su|tu) contrasena (?:caduca|caducara|expira|expirara|ha caducado|ha expirado|vence|vencera)",
+    "mantener (?:la misma|su|tu) contrasena",
+    "conservar (?:la misma|su|tu) contrasena",
+    "(?:correos|mensajes) (?:pendientes|retenidos|en espera|bloqueados|no entregados|en cuarentena)",
+    "valid[ae] (?:su|tu) buzon",
+    "actualizacion (?:de|del) buzon",
+    "(?:desactivacion|cierre|suspension) de (?:su|tu) (?:cuenta de correo|buzon|correo)",
+    "mailbox (?:is )?(?:full|almost full|over (?:its )?quota|storage is full)",
+    "storage (?:quota|limit) (?:exceeded|reached)",
+    "exceeded (?:your|the) (?:storage|quota|mailbox)",
+    "password (?:expires|will expire|has expired|is (?:about to )?expir(?:e|ing))",
+    "keep (?:your )?(?:current|same|existing) password",
+    "(?:pending|incoming) (?:messages|emails)",
+    "messages? (?:on hold|held|in quarantine|pending delivery|failed to deliver)",
+    "email quarantine",
+    "(?:validate|verify|upgrade|update) your (?:mailbox|email account|webmail)",
+    "(?:mailbox|email account) (?:deactivation|termination|suspension|upgrade)"
+   ]
+  },
+  {
+   "id": "fake-share",
+   "cat": "phishing",
+   "sev": "medium",
+   "w": 0.25,
+   "per": 0.06,
+   "max": 0.4,
+   "titulo": "Documento o archivo \"compartido contigo\"",
+   "detalle": "Avisos de documentos compartidos, faxes o mensajes de voz son un disfraz frecuente para robar contraseñas de Microsoft, Google o DocuSign.",
+   "patrones": [
+    "(?:te|le) (?:ha )?(?:compartido|enviado) (?:un |el |los |una )?(?:documento|archivo|carpeta|fax|expediente|contrato)",
+    "ha compartido (?:contigo|con usted)",
+    "compartio (?:contigo|con usted)",
+    "documento (?:compartido|seguro|protegido|pendiente de firma|confidencial|importante)",
+    "revisar y firmar",
+    "firmar (?:el )?(?:documento|contrato)",
+    "(?:ver|abrir|revisar|descargar) (?:el )?(?:documento|archivo|fax|contrato) (?:compartido|seguro|adjunto|completo)",
+    "nuevo (?:fax|mensaje de voz)",
+    "mensaje de voz",
+    "shared (?:a |the )?(?:document|file|folder|fax|spreadsheet) with you",
+    "has shared",
+    "sent you (?:a |the )?(?:document|file|files|fax|secure message)",
+    "(?:review|view|open|access) (?:and sign )?(?:the )?(?:document|shared file|shared document|secure document|fax)",
+    "please (?:review|sign) (?:the )?(?:document|attached|contract)",
+    "secure (?:document|file|message) (?:portal|delivery)?",
+    "voice ?mail (?:message|received)",
+    "new (?:fax|voicemail)",
+    "review document",
+    "completed: please"
+   ]
+  },
+  {
+   "id": "qr-code",
+   "cat": "phishing",
+   "sev": "medium",
+   "w": 0.35,
+   "per": 0.05,
+   "max": 0.45,
+   "titulo": "Pide escanear un código QR",
+   "detalle": "Los códigos QR esconden el enlace real y te hacen abrirlo en el celular, donde es más difícil revisarlo (\"quishing\").",
+   "patrones": [
+    "escane(?:a|e|ar) (?:el |este |dicho )?(?:codigo )?qr",
+    "codigo qr",
+    "escanea con tu (?:celular|telefono|camara)",
+    "qr code",
+    "scan (?:the |this )?(?:qr|code) (?:code )?(?:with|using|below)",
+    "scan (?:the |this )?qr"
+   ]
+  },
+  {
+   "id": "login-prompt",
+   "cat": "phishing",
+   "sev": "low",
+   "w": 0.06,
+   "per": 0.03,
+   "max": 0.12,
+   "titulo": "Invita a iniciar sesión desde el correo",
+   "detalle": "Te invita a hacer clic para entrar a tu cuenta. Mejor escribe tú mismo la dirección del sitio.",
+   "patrones": [
+    "inici[ae] sesion",
+    "ingres[ae] a (?:su|tu) cuenta",
+    "acced[ae] a (?:su|tu) cuenta",
+    "haga clic (?:aqui|en el (?:siguiente )?enlace|en el boton)",
+    "da clic aqui",
+    "dar clic aqui",
+    "haz clic aqui",
+    "click (?:here|below|the (?:link|button))",
+    "log ?in (?:here|now|below)",
+    "sign ?in (?:here|now|below)",
+    "verify now",
+    "verifica ahora",
+    "verifique ahora",
+    "confirm now",
+    "confirmar ahora"
+   ]
+  },
+  {
+   "id": "sextortion",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.12,
+   "max": 0.8,
+   "titulo": "Extorsión con supuestos videos íntimos (sextorsión)",
+   "detalle": "Dicen haber hackeado tu equipo y grabado videos íntimos para exigir dinero. Es un engaño masivo: no tienen nada. No pagues ni respondas.",
+   "patrones": [
+    "(?:tengo|obtuve|consegui|tenemos) (?:acceso|control)(?: total| completo)? (?:a|de|sobre) (?:tu|su|todos tus|todos sus) (?:dispositivo|computadora|ordenador|equipo|celular|telefono|camara|cuenta|sistema|dispositivos|contactos)",
+    "(?:hackee|hackie|jaquee|hackeamos|infecte|infectamos|intervine) (?:tu|su) (?:cuenta|dispositivo|computadora|sistema|correo|telefono|ordenador)",
+    "(?:te|le) (?:grabe|grabamos|filme|he grabado|hemos grabado)",
+    "(?:video|videos|grabacion|fotos) (?:intim|comprometedor|explicit|sexual|tuyos? mientras)[a-z]*",
+    "(?:sitios?|paginas?|webs?) (?:para adultos|porno|xxx|pornograficos?)",
+    "(?:troyano|malware|virus|rat|spyware|keylogger) (?:en|instalado en) (?:tu|su)",
+    "(?:paga|pague|pagar|transfiere|transfiera|envia|envie|deposita|deposite) .{0,40}(?:bitcoin|btc|criptomoneda|usdt|ethereum|litecoin)",
+    "(?:tienes|tiene|cuentas con|dispones de) (?:solo )?(?:12|24|48|50|72) horas",
+    "(?:enviare|enviaremos|compartire|publicare|mandare|difundire) (?:el |este |ese |los |estos )?(?:video|videos|grabacion|material|fotos) (?:a )?(?:todos )?(?:tus|sus) contactos",
+    "i (?:have|gained|got) (?:full )?(?:access|control) (?:to|of|over) (?:your|all your) (?:device|devices|computer|system|camera|account|phone|webcam|contacts)",
+    "(?:hacked|infected|compromised) your (?:account|device|computer|system|email|phone)",
+    "i (?:recorded|filmed) you",
+    "(?:video|recording|footage) of you",
+    "(?:adult|porn|xxx) (?:sites?|websites?|content|videos?)",
+    "(?:trojan|malware|spyware|rat|keylogger) (?:on|installed on|into) your",
+    "(?:pay|send|transfer) .{0,40}(?:bitcoin|btc|crypto|usdt|ethereum|litecoin)",
+    "you have (?:only )?(?:12|24|48|50|72) hours",
+    "send (?:the |this |that )?(?:video|recording|footage) to (?:all )?your contacts",
+    "i know your password",
+    "your password is"
+   ]
+  },
+  {
+   "id": "bec-availability",
+   "cat": "scam",
+   "sev": "low",
+   "w": 0.12,
+   "per": 0.06,
+   "max": 0.25,
+   "titulo": "Mensaje breve pidiendo un favor urgente",
+   "detalle": "\"¿Estás disponible? Necesito un favor\" es la apertura típica del fraude del CEO: alguien se hace pasar por tu jefe.",
+   "patrones": [
+    "(?:estas|esta usted|esta) disponible",
+    "(?:tienes|tiene) un (?:momento|minuto)",
+    "(?:necesito|ocupo) (?:que me hagas |que me haga |un )(?:un )?favor",
+    "(?:me puedes|puedes|podrias|me podrias|me puede|podria) (?:hacer|ayudar con) (?:un )?(?:favor|algo urgente)",
+    "estoy en (?:una )?(?:junta|reunion)",
+    "(?:no puedo|no podre) (?:hablar|contestar|atender llamadas)",
+    "(?:enviame|mandame|pasame) tu (?:numero|celular|whatsapp)",
+    "are you (?:available|free|at your desk|around)",
+    "do you have a (?:moment|minute|sec)",
+    "i need (?:a|your) (?:quick )?favou?r",
+    "i'?m (?:in a|stuck in a|in) meeting",
+    "can'?t (?:talk|take calls)",
+    "(?:text|message) me (?:on|at) your (?:cell|phone|number)",
+    "send me your (?:cell|phone|mobile) number"
+   ]
+  },
+  {
+   "id": "bec-secrecy",
+   "cat": "scam",
+   "sev": "low",
+   "w": 0.15,
+   "per": 0.06,
+   "max": 0.3,
+   "titulo": "Pide discreción o confidencialidad",
+   "detalle": "Pedir que no se lo digas a nadie impide que alguien más detecte el fraude.",
+   "patrones": [
+    "(?:es )?(?:estrictamente )?confidencial",
+    "con (?:total )?discrecion",
+    "se discret[oa]",
+    "(?:no|sin) (?:le )?(?:comentes|digas|menciones|comente|diga) (?:a nadie|nada)",
+    "entre (?:tu y yo|nosotros)",
+    "keep (?:this|it) (?:confidential|between us|quiet|private)",
+    "don'?t (?:tell|mention|discuss) (?:this )?(?:to )?(?:anyone|this)",
+    "confidential (?:matter|transaction|acquisition|project)",
+    "strictly confidential"
+   ]
+  },
+  {
+   "id": "gift-cards",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.4,
+   "per": 0.1,
+   "max": 0.65,
+   "titulo": "Pide comprar tarjetas de regalo",
+   "detalle": "Nadie legítimo paga ni cobra con tarjetas de regalo (Google Play, Amazon, iTunes, Steam). Es la marca del fraude del CEO y del soporte técnico falso.",
+   "patrones": [
+    "tarjetas? de regalo",
+    "(?:google play|itunes|apple|amazon|steam|ebay|walmart|target|razer gold|xbox|playstation|psn|liverpool) (?:gift )?cards?",
+    "tarjetas? (?:google play|itunes|amazon|steam|de amazon|de google play|de itunes)",
+    "(?:raspa|rasca|scratch) (?:la |las |the )?(?:parte trasera|tarjetas?|cards?|back)",
+    "(?:envia|enviame|manda|mandame|send me|send) (?:las |los |the )?(?:fotos?|codigos?|pictures?|codes?|pics?) (?:de las tarjetas|of the cards)?",
+    "codigos? de (?:las tarjetas|canje)",
+    "redeem codes?",
+    "gift card codes?",
+    "gift ?cards?"
+   ]
+  },
+  {
+   "id": "wire-urgent",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.25,
+   "per": 0.08,
+   "max": 0.45,
+   "titulo": "Pide una transferencia urgente",
+   "detalle": "Una transferencia \"urgente\" pedida por correo debe confirmarse por teléfono con la persona, usando un número que ya conozcas.",
+   "patrones": [
+    "transferencia (?:urgente|inmediata|hoy mismo|de fondos urgente|bancaria urgente)",
+    "(?:realiza|realice|haz|haga|hacer|necesito que (?:realices|hagas|realice|haga)) (?:una|la) transferencia",
+    "pago (?:urgente|inmediato) (?:a|al|del) proveedor",
+    "pago urgente",
+    "wire (?:transfer|payment) (?:today|urgently|asap|now)",
+    "urgent (?:payment|wire|transfer)",
+    "(?:make|process|send|initiate) (?:a |the )?(?:wire|payment|transfer) (?:today|urgently|asap|now)",
+    "process a (?:wire|payment)"
+   ]
+  },
+  {
+   "id": "bank-change",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Cambio de cuenta bancaria para pagos",
+   "detalle": "Avisar de una \"nueva cuenta\" para depositar es el fraude a empresas más costoso. Confirma SIEMPRE por teléfono antes de pagar a una cuenta nueva.",
+   "patrones": [
+    "(?:cambio|actualizacion|modificacion) de (?:nuestra |la |su )?(?:cuenta bancaria|datos bancarios|cuenta clabe|clabe|cuenta de deposito|beneficiario|informacion bancaria)",
+    "(?:nueva|otra) (?:cuenta|clabe|cuenta bancaria) (?:para|de) (?:deposito|pago|transferencia)s?",
+    "(?:hemos|han) (?:cambiado|actualizado) (?:de banco|nuestra cuenta|nuestros datos bancarios|la cuenta|los datos bancarios)",
+    "(?:depositar|pagar|transferir|deposite|pague|transfiera|realice el pago|realizar el pago) (?:a|en) (?:esta|la siguiente|la nueva|nuestra nueva) (?:cuenta|clabe)",
+    "(?:change|update|updated|new) (?:of )?(?:bank|banking|account|payment|remittance) (?:details|information|account|instructions)",
+    "(?:our|the) bank (?:details|account) (?:has|have) (?:changed|been updated)",
+    "(?:pay|remit|send payment|wire) (?:to|into) (?:the|our|this) new account",
+    "new (?:beneficiary|remittance) (?:account|details)",
+    "updated (?:wire|banking) instructions"
+   ]
+  },
+  {
+   "id": "lottery",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Premio o lotería que nunca jugaste",
+   "detalle": "Nadie gana sorteos en los que no participó. Piden datos o un \"pago para liberar el premio\".",
+   "patrones": [
+    "(?:ha|has|usted ha) (?:sido seleccionad[oa]|resultado ganador|ganado un premio)",
+    "has ganado",
+    "ha ganado",
+    "(?:eres|es usted) (?:el |uno de los )?ganador(?:es)?",
+    "ganador (?:del|de la|de nuestro) (?:sorteo|loteria|premio|promocion)",
+    "loteria (?:internacional|mundial|online|en linea|de la euro)",
+    "sorteo (?:internacional|anual|mundial)",
+    "premio (?:en efectivo|mayor)",
+    "(?:reclamar|reclame|reclama|cobrar|cobre|cobra) (?:su|tu) (?:premio|dinero|ganancia|fondos|regalo)",
+    "numero de (?:boleto|ticket) ganador",
+    "you (?:have )?(?:won|been selected)",
+    "(?:winner|winning) (?:of|notification|ticket|number)",
+    "lottery",
+    "sweepstakes?",
+    "(?:claim|collect) your (?:prize|winnings|reward|funds|gift)",
+    "cash prize",
+    "(?:prize|award) (?:amount|money|notification)"
+   ]
+  },
+  {
+   "id": "inheritance",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Herencia o fondos millonarios",
+   "detalle": "Historias de herencias, fondos abandonados o millones por transferir son el \"fraude nigeriano\" clásico: al final piden pagos por adelantado.",
+   "patrones": [
+    "herencia",
+    "heredero",
+    "(?:familiar|pariente) mas cercano",
+    "(?:difunto|fallecido|finado) (?:cliente|senor|sr|esposo|padre)",
+    "(?:fondos|deposito|dinero) (?:no reclamados?|abandonados?|inactivos?)",
+    "(?:abogado|notario) (?:personal )?(?:de|del|representante)",
+    "beneficiario (?:legal|legitimo)",
+    "(?:usd|us\\$|\\$|eur) ?\\d{1,3}(?:[.,]\\d{3}){2,5}",
+    "(?:millones|million) (?:de )?(?:dolares|dollars|usd|euros?|libras|pounds)",
+    "(?:transferir|trasladar) (?:los|estos|dichos) fondos",
+    "inheritance",
+    "next of kin",
+    "(?:late|deceased) (?:client|husband|father|mr|mrs|wife)",
+    "unclaimed (?:funds|inheritance|deposit)",
+    "(?:barrister|solicitor)",
+    "beneficiary",
+    "(?:compensation|reimbursement) (?:fund|payment)",
+    "(?:atm|visa) card (?:worth|valued|loaded)",
+    "diplomatic (?:courier|agent|delivery)",
+    "(?:consignment|trunk|box) (?:containing|of) (?:cash|funds|money)",
+    "(?:transfer|move) (?:the|these) funds",
+    "\\d{1,3}(?:[.,]\\d{1,3})? million (?:usd|dollars|us dollars|euros|pounds)"
+   ]
+  },
+  {
+   "id": "advance-fee",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.25,
+   "per": 0.08,
+   "max": 0.45,
+   "titulo": "Pide un pago por adelantado o datos personales",
+   "detalle": "Piden pagar \"gastos de envío, trámite o impuestos\" para liberar un dinero que no existe, o tus datos personales completos.",
+   "patrones": [
+    "(?:pague|pagar|cubrir|cubra|deposite|depositar) (?:los|las|el|la|un|una) (?:gastos|costos?|cargos?|impuestos|tarifas?|comision|cuota) (?:de|del|por) (?:envio|tramite|transferencia|liberacion|aduana|seguro|notario|abogado|gestion|procesamiento|apertura|activacion)",
+    "(?:processing|clearance|release|transfer|shipping|delivery|legal|stamp duty|insurance|activation|administrative) (?:fee|fees|charge|charges|cost)",
+    "pay (?:the |a )?(?:small )?(?:fee|charge)",
+    "(?:send|provide) (?:us )?(?:your|the following) (?:full name|address|phone|occupation|age|details)",
+    "(?:envie|enviar|proporcione|mande|envienos) (?:sus|los siguientes|tus) datos(?: personales| completos)?",
+    "nombre completo.{0,60}(?:direccion|telefono|ocupacion|edad)",
+    "full name.{0,60}(?:address|phone|occupation|age)"
+   ]
+  },
+  {
+   "id": "investment",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Inversión con ganancias \"garantizadas\"",
+   "detalle": "Ninguna inversión real garantiza ganancias altas y rápidas. Es la estafa de inversión o criptomonedas más común.",
+   "patrones": [
+    "(?:rendimientos?|ganancias?|retornos?|utilidades|intereses) (?:garantizad|asegurad)[oa]s?",
+    "(?:rendimientos?|ganancias?) (?:diari|semanal|mensual)[a-z]* (?:de|del) (?:hasta )?\\d{1,3} ?%",
+    "\\d{1,3} ?% (?:diario|semanal|mensual|al mes|a la semana|cada semana|cada mes)",
+    "(?:duplica|triplica|multiplica) (?:tu|su) (?:dinero|inversion|capital|bitcoin)",
+    "(?:inversion|invierte|invierta) (?:minima|desde|con solo) (?:de )?\\$?\\d",
+    "(?:sin|cero) riesgos?",
+    "robot de (?:trading|inversion)",
+    "(?:plataforma|oportunidad) de (?:inversion|trading)",
+    "(?:trading|mineria|arbitraje) (?:automatico|de cripto|con ia|de bitcoin)",
+    "ingresos? pasivos?",
+    "(?:guaranteed|fixed|assured) (?:returns?|profits?|income|roi|interest)",
+    "(?:double|triple) your (?:money|investment|bitcoin|crypto)",
+    "(?:risk[- ]free|no risk|zero risk)",
+    "(?:trading|investment|arbitrage|mining) (?:bot|robot|platform|opportunity|program)",
+    "passive income",
+    "\\d{1,3} ?% (?:daily|weekly|monthly|per day|per week|per month) (?:return|profit|roi|interest)",
+    "(?:bitcoin|crypto|forex) (?:investment|trading) (?:opportunity|platform)",
+    "minimum (?:investment|deposit) (?:of )?\\$?\\d"
+   ]
+  },
+  {
+   "id": "job-scam",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.35,
+   "per": 0.1,
+   "max": 0.6,
+   "titulo": "Oferta de empleo sospechosa",
+   "detalle": "Empleos \"desde casa\" con pagos altos por tareas simples (dar \"me gusta\", calificar productos) terminan pidiéndote dinero o tus datos.",
+   "patrones": [
+    "(?:gana|ganar|ganaras|recibiras|ingresos? de|pagamos) (?:hasta |desde )?(?:\\$|usd|us\\$|mxn|eur|€)?\\s?\\d{1,3}(?:[.,]\\d{3}){0,4}(?:[.,]\\d{1,2})? ?(?:mxn|pesos|usd|dolares)? ?(?:diarios?|al dia|por dia|semanales|a la semana|por hora|por tarea)",
+    "sin experiencia(?: previa| necesaria)?",
+    "(?:solo|unicamente) (?:necesitas|requieres|necesita) (?:un )?(?:celular|telefono|computadora|internet)",
+    "(?:dar|dando|da|den) (?:like|likes|me gusta) a (?:videos|publicaciones|productos)",
+    "(?:calificar|evaluar|valorar|resenar) (?:productos|hoteles|apps|aplicaciones|videos|restaurantes)",
+    "tareas (?:sencillas|simples|en linea|desde (?:tu|su) celular)",
+    "(?:contacta|escribe|agrega|comunicate|escribenos) (?:al|a nuestro|con el|por|al siguiente) (?:reclutador|whatsapp|telegram)",
+    "(?:earn|make) (?:up to )?(?:\\$|usd|us\\$|mxn|eur|€)?\\s?\\d{1,3}(?:[.,]\\d{3}){0,4}(?:[.,]\\d{1,2})? (?:daily|per day|a day|per hour|an hour|weekly|per week|per task)",
+    "no experience (?:needed|required|necessary)",
+    "(?:like|rate|review) (?:videos|products|hotels|apps)",
+    "simple (?:online )?tasks",
+    "(?:contact|message|add) (?:us |me |the recruiter )?(?:on|via) (?:whatsapp|telegram)",
+    "(?:hiring|recruiting) (?:now|immediately|urgently)",
+    "you (?:have been|were) (?:selected|shortlisted) for (?:the |a )?(?:position|job|role)"
+   ]
+  },
+  {
+   "id": "job-offer",
+   "cat": "scam",
+   "sev": "low",
+   "w": 0.06,
+   "per": 0.03,
+   "max": 0.12,
+   "titulo": "Oferta de empleo",
+   "detalle": "El correo ofrece un empleo. Desconfía si piden pagos o datos personales.",
+   "patrones": [
+    "(?:trabajo|empleo|vacante|oportunidad laboral|puesto) (?:desde casa|remoto|home office|en linea|de medio tiempo|medio tiempo|de tiempo parcial)",
+    "(?:work|job) from home",
+    "(?:part[- ]time|remote) (?:job|position|opportunity)",
+    "job offer"
+   ]
+  },
+  {
+   "id": "package-problem",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.25,
+   "per": 0.07,
+   "max": 0.4,
+   "titulo": "Problema con la entrega de un paquete",
+   "detalle": "Los avisos de paquetes retenidos o entregas fallidas son un gancho muy común para cobrarte \"aranceles\" o robar tu tarjeta.",
+   "patrones": [
+    "(?:paquete|envio|pedido|entrega|mercancia) (?:esta )?(?:retenid|detenid|en espera|suspendid|no entregad|devuelt|en aduana|bloquead)[oa]?",
+    "(?:no pudimos|no pudo|no se pudo|imposible) (?:entregar|realizar la entrega|completar la entrega)",
+    "entrega (?:fallida|no exitosa|no realizada|pendiente de pago)",
+    "intento de entrega",
+    "(?:direccion|domicilio) (?:de entrega )?(?:incompleta|incorrecta|invalida|no encontrada)",
+    "(?:reprogramar|reprograme|reprograma) (?:la |su |tu )?entrega",
+    "(?:package|parcel|shipment|delivery|order) (?:is |has been )?(?:on hold|held|suspended|returned|undelivered|awaiting payment)",
+    "(?:unable|failed) to deliver",
+    "delivery (?:attempt|failed|failure|unsuccessful|exception)",
+    "(?:incomplete|incorrect|invalid|missing) (?:address|shipping address|delivery address)",
+    "(?:reschedule|schedule) (?:your )?delivery"
+   ]
+  },
+  {
+   "id": "package-fee",
+   "cat": "scam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.08,
+   "max": 0.6,
+   "titulo": "Pide pagar un arancel o cargo de envío",
+   "detalle": "Las paqueterías no piden por correo pagar \"aranceles\" o \"reenvíos\" con tu tarjeta. Es una estafa.",
+   "patrones": [
+    "(?:pague|pagar|pagues|cubrir|cubra|realice el pago de|realiza el pago de|liquide|liquidar) (?:el |la |los |las |un |una )?(?:arancel|impuestos? (?:aduanales|de importacion)|tarifa|cargo|costo|gastos?|cuota) (?:de |del |por )?(?:envio|entrega|reenvio|reprogramacion|aduana|almacenaje|importacion|manejo|redireccion|liberacion)",
+    "arancel (?:de|por) (?:importacion|envio|entrega)",
+    "(?:tarifa|cargo|cuota) (?:de|por) (?:reenvio|reprogramacion|almacenaje|redireccion)",
+    "impuestos aduanales",
+    "(?:pay|settle) (?:the |a )?(?:small )?(?:customs|delivery|shipping|redelivery|import|handling|storage) (?:fee|charge|duty|duties|cost)",
+    "customs (?:fee|duty|duties|charge)",
+    "(?:redelivery|shipping|handling) fee"
+   ]
+  },
+  {
+   "id": "tech-support",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.5,
+   "titulo": "Factura o renovación de antivirus/soporte",
+   "detalle": "Facturas falsas de Norton, McAfee, Geek Squad o PayPal buscan que llames a un \"soporte\" que intentará controlar tu equipo o cobrarte.",
+   "patrones": [
+    "(?:renovacion|renovado|renovada|suscripcion|factura|cargo|pedido|orden|compra) .{0,60}(?:norton|mcafee|geek ?squad|best buy|antivirus|avast|avg|kaspersky|windows defender|microsoft defender|lifelock)",
+    "(?:norton|mcafee|geek ?squad|avast|kaspersky|lifelock) .{0,60}(?:renovacion|renovado|suscripcion|factura|cargo|auto-?renewal|renewed|subscription|invoice|charged)",
+    "(?:auto[- ]?renewal|renewed|subscription|invoice|order|purchase|charge) .{0,60}(?:norton|mcafee|geek ?squad|best buy|antivirus|avast|kaspersky|windows defender|lifelock)",
+    "renovacion automatica",
+    "auto[- ]?renewal",
+    "has been (?:successfully )?renewed"
+   ]
+  },
+  {
+   "id": "call-to-cancel",
+   "cat": "scam",
+   "sev": "low",
+   "w": 0.15,
+   "per": 0.07,
+   "max": 0.3,
+   "titulo": "Pide llamar por teléfono para cancelar un cargo",
+   "detalle": "Las estafas de \"soporte\" te piden llamar a un número para cancelar un cargo que nunca hiciste.",
+   "patrones": [
+    "si (?:usted )?no (?:autorizo|autorizaste|reconoce|reconoces|solicito|solicitaste|realizo|realizaste) (?:esta|este) (?:compra|cargo|transaccion|renovacion|pedido|pago)",
+    "(?:llama|llame|comunicate|comuniquese|contacta|contacte) (?:de inmediato |inmediatamente )?(?:al|a nuestro|con nuestro) (?:numero|telefono|centro de (?:atencion|soporte|ayuda|facturacion)|equipo de (?:soporte|facturacion))",
+    "para cancelar (?:la |su |tu |esta )?(?:suscripcion|renovacion|pedido|cargo|compra) (?:llame|llama|comuniquese|comunicate)",
+    "if you (?:did not|didn'?t) (?:authori[sz]e|make|request|recogni[sz]e|place) (?:this|the) (?:purchase|charge|transaction|order|renewal|payment)",
+    "(?:call|contact|reach) (?:us|our (?:support|billing|help|customer) (?:team|desk|center|line|department)|customer (?:support|service)) (?:at|on|immediately|toll[- ]free)",
+    "toll[- ]free",
+    "helpline",
+    "to cancel (?:your )?(?:subscription|order|renewal|charge) (?:please )?call"
+   ]
+  },
+  {
+   "id": "fast-loan",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.35,
+   "per": 0.08,
+   "max": 0.55,
+   "titulo": "Préstamo \"exprés\" sin requisitos",
+   "detalle": "Los préstamos \"aprobados\" sin buró que piden pagar una comisión por adelantado son fraudes.",
+   "patrones": [
+    "prestamos? (?:inmediatos?|express|rapidos?|al instante|en minutos|sin buro|sin aval|garantizados?|pre-?aprobados?|aprobados?|personal aprobado)",
+    "credito (?:pre-?aprobado|aprobado|garantizado|inmediato|sin buro)",
+    "(?:deposito|dinero) en (?:tu cuenta )?(?:en )?(?:24|48|72) horas",
+    "sin (?:revision|consulta|revisar) (?:de |en |el )?buro",
+    "(?:solo|unicamente) (?:paga|pague|cubre|cubra|deposita|deposite) (?:la |una |el )?(?:comision|cuota|seguro|apertura)",
+    "tasa (?:preferencial|especial) garantizada",
+    "(?:instant|fast|quick|guaranteed|pre-?approved) (?:loan|cash|credit|funding)",
+    "no credit check",
+    "bad credit (?:ok|welcome|accepted)",
+    "(?:loan|credit) (?:approval|approved) (?:in|within) (?:minutes|24 hours)",
+    "loan (?:has been )?approved"
+   ]
+  },
+  {
+   "id": "romance",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.5,
+   "titulo": "Posible estafa romántica",
+   "detalle": "Mensajes afectuosos de desconocidos (militares en el extranjero, viudas, etc.) que terminan pidiendo dinero.",
+   "patrones": [
+    "(?:soy|estoy) (?:viuda|viudo|soltera|soltero|sola|solo) (?:y )?(?:busco|buscando)",
+    "(?:vi|encontre) tu (?:perfil|foto|correo)",
+    "(?:me gustaria|quisiera) (?:conocerte|conocer(?:te)? mejor|tener una relacion)",
+    "(?:relacion seria|alma gemela|pareja para toda la vida)",
+    "(?:militar|soldado|medico) (?:en|de) (?:siria|afganistan|misiones? de paz|la onu|una plataforma petrolera|yemen)",
+    "(?:dear|my) (?:beloved|dearest|darling|sweetheart)",
+    "(?:i am|i'?m) (?:a )?(?:widow|widower|lonely) ",
+    "(?:saw|found) your (?:profile|picture|photo|email)",
+    "(?:i would like|i want) to (?:know you|get to know you)",
+    "(?:soul ?mate|true love|serious relationship|life partner)",
+    "(?:peacekeeping|un mission|oil rig)",
+    "send (?:me )?(?:money|funds) for (?:the |my )?(?:ticket|flight|visa|customs|hospital)"
+   ]
+  },
+  {
+   "id": "charity",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.5,
+   "titulo": "Petición de donativo sospechosa",
+   "detalle": "Las \"donaciones urgentes\" para víctimas de desastres son un gancho común de estafa; dona sólo en sitios oficiales.",
+   "patrones": [
+    "(?:donacion|donativo|donar|dona|done|contribucion|ayuda humanitaria|colecta) .{0,50}(?:victimas|damnificados|huerfanos|refugiados|terremoto|sismo|huracan|inundacion|guerra|hambruna|pandemia|incendio|ninos enfermos)",
+    "(?:donate|donation|relief fund|contribute|charity) .{0,50}(?:victims|orphans|refugees|earthquake|hurricane|flood|war|famine|pandemic|wildfire|sick children)"
+   ]
+  },
+  {
+   "id": "tax-scam",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.55,
+   "titulo": "Aviso fiscal, multa o devolución de impuestos",
+   "detalle": "Avisos del SAT, \"buzón tributario\", multas o devoluciones de impuestos son disfraces frecuentes para instalar malware o robar datos bancarios.",
+   "patrones": [
+    "(?:sat|servicio de administracion tributaria|buzon tributario|hacienda|agencia tributaria|aeat|irs|hmrc) .{0,80}(?:multa|adeudo|requerimiento|auditoria|devolucion|reembolso|irregularidad|embargo|credito fiscal|sancion|inconsistencia|discrepancia|bloqueo|sellos digitales|e\\.?firma|efirma|opinion de cumplimiento)",
+    "buzon tributario (?:tiene|con|le informa)",
+    "(?:descargue|descarga|consulte|consulta|revise|revisa|abra|abre) (?:su |tu |el |la )?(?:requerimiento|notificacion fiscal|comprobante fiscal|constancia|multa|adeudo)",
+    "(?:tiene|tienes) (?:una |un )?(?:multa|adeudo|devolucion|reembolso|saldo a favor|infraccion) (?:pendiente|disponible|por cobrar|a su favor)",
+    "(?:devolucion|reembolso) de impuestos",
+    "(?:fotomulta|foto multa|infraccion de transito|multa de transito|multa vehicular) .{0,40}(?:pag|descuento|vence|pendiente)",
+    "(?:tax refund|tax rebate|refund of tax) .{0,60}(?:claim|pending|eligible|approved|verify|update)",
+    "(?:unpaid|outstanding) (?:toll|traffic fine|parking fine|parking ticket|penalty|tax)",
+    "(?:traffic|speeding|parking) (?:violation|ticket|fine) .{0,40}(?:pay|due|overdue)"
+   ]
+  },
+  {
+   "id": "utility-cut",
+   "cat": "scam",
+   "sev": "medium",
+   "w": 0.35,
+   "per": 0.08,
+   "max": 0.55,
+   "titulo": "Amenaza de corte de luz o servicio",
+   "detalle": "Avisos de \"corte de luz\" por adeudo (CFE) que piden pagar en un enlace son estafas; paga sólo en canales oficiales.",
+   "patrones": [
+    "(?:cfe|comision federal de electricidad|luz|energia electrica|suministro electrico|servicio electrico) .{0,60}(?:corte|suspension|suspender|cortar|desconexion|aviso de corte)",
+    "(?:aviso|orden) de (?:corte|suspension|desconexion)",
+    "(?:evite|evita) (?:el )?corte",
+    "corte (?:de|del) (?:suministro|servicio electrico|luz)",
+    "(?:power|electricity|utility|electric) (?:shut ?off|disconnection|cut ?off|suspension)",
+    "(?:power|electricity|service) will be (?:disconnected|shut off|suspended)"
+   ]
+  },
+  {
+   "id": "gov-benefit",
+   "cat": "scam",
+   "sev": "low",
+   "w": 0.2,
+   "per": 0.07,
+   "max": 0.4,
+   "titulo": "Trámite de afore, pensión o apoyo de gobierno",
+   "detalle": "Ofertas para \"recuperar tu Afore\" o cobrar apoyos de gobierno por correo suelen ser gestores fraudulentos.",
+   "patrones": [
+    "(?:retiro|recuperar|recupera|recupere|cobrar|cobra|cobre|liberar) (?:de )?(?:tu|su) (?:afore|subcuenta de vivienda|ahorro para el retiro|pension|infonavit)",
+    "(?:programa|apoyo|beca) .{0,30}(?:bienestar|gobierno) .{0,40}(?:deposito|registro|registrate|cobrar|ingresa)",
+    "semanas cotizadas .{0,40}(?:gestor|tramite|recuperar)"
+   ]
+  },
+  {
+   "id": "marketing",
+   "cat": "spam",
+   "sev": "low",
+   "w": 0.06,
+   "per": 0.03,
+   "max": 0.25,
+   "titulo": "Lenguaje publicitario",
+   "detalle": "Contiene frases típicas de publicidad masiva.",
+   "patrones": [
+    "ofertas?",
+    "descuentos?",
+    "promocion(?:es)?",
+    "(?:compra|compre|ordena|ordene|reserva|reserve) (?:ahora|ya|hoy)",
+    "(?:solo|unicamente|valido) (?:por )?hoy",
+    "ultim[oa]s (?:piezas|unidades|horas|dias)",
+    "rebajas?",
+    "liquidacion",
+    "cupon(?:es)?",
+    "(?:envio|entrega) gratis",
+    "gratis",
+    "2x1",
+    "\\d{1,2} ?% (?:de )?(?:descuento|off|dto)",
+    "hasta \\d{1,2} ?%",
+    "precio (?:especial|increible|unico)",
+    "no te lo pierdas",
+    "aprovecha",
+    "exclusiv[oa] para ti",
+    "(?:buy|order|shop) now",
+    "limited (?:time|offer|stock)",
+    "(?:free|fast) shipping",
+    "\\d{1,2} ?% off",
+    "sale",
+    "discount",
+    "deals?",
+    "(?:best|lowest) price",
+    "act now",
+    "don'?t miss",
+    "exclusive offer",
+    "(?:special|limited) offer",
+    "clearance"
+   ]
+  },
+  {
+   "id": "easy-money",
+   "cat": "spam",
+   "sev": "medium",
+   "w": 0.3,
+   "per": 0.08,
+   "max": 0.5,
+   "titulo": "Promesas de dinero fácil",
+   "detalle": "Promete dinero fácil o rápido, típico de spam y estafas.",
+   "patrones": [
+    "(?:dinero|efectivo) (?:facil|rapido|gratis|extra)",
+    "(?:gana|ganar) dinero (?:desde casa|facil|rapido|sin esfuerzo|en linea)",
+    "(?:hazte|hacerte|volverte) (?:rico|millonario)",
+    "(?:ingresos|dinero) (?:extra|adicional) desde casa",
+    "(?:easy|fast|free|extra) (?:money|cash)",
+    "(?:get|become) rich",
+    "(?:make|earn) money (?:fast|online|from home)",
+    "financial freedom",
+    "100 ?% (?:free|guaranteed|gratis|garantizado)"
+   ]
+  },
+  {
+   "id": "pharma",
+   "cat": "spam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Medicamentos o productos milagro",
+   "detalle": "Venta de medicamentos sin receta o productos \"milagro\": spam y a menudo fraude.",
+   "patrones": [
+    "viagra",
+    "cialis",
+    "levitra",
+    "(?:farmacia|medicamentos?) (?:en linea|online|sin receta|baratos?)",
+    "sin receta(?: medica)?",
+    "(?:pastillas|capsulas) (?:para )?(?:adelgazar|bajar de peso|la disfuncion|la potencia)",
+    "(?:bajar|baja|pierde|perder) \\d{1,3} ?(?:kilos|kg|libras) (?:en|sin)",
+    "disfuncion erectil",
+    "(?:agrandar|alargar|aumentar) (?:el )?(?:pene|miembro)",
+    "(?:online |cheap |discount )pharmacy",
+    "no prescription(?: needed| required)?",
+    "(?:weight|fat) loss (?:pills|supplement|miracle)",
+    "lose \\d{1,3} ?(?:lbs|pounds|kg)",
+    "erectile dysfunction",
+    "(?:penis|male) enlargement",
+    "replica (?:watches|rolex)",
+    "(?:cheap|discount) (?:meds|pills|rolex)"
+   ]
+  },
+  {
+   "id": "adult",
+   "cat": "spam",
+   "sev": "high",
+   "w": 0.45,
+   "per": 0.1,
+   "max": 0.7,
+   "titulo": "Contenido para adultos",
+   "detalle": "Publicidad de contenido sexual o citas para adultos no solicitada.",
+   "patrones": [
+    "(?:mujeres|chicas|solteras|milfs?|maduras) (?:calientes|cerca de ti|en tu (?:zona|ciudad)|buscando sexo)",
+    "citas (?:calientes|para adultos|casuales)",
+    "sexo (?:gratis|casual|en vivo|ya)",
+    "webcam (?:en vivo|gratis)",
+    "contenido (?:para adultos|explicito)",
+    "(?:hot|horny|lonely) (?:singles|women|girls|milfs|moms) (?:in your area|near you|nearby)",
+    "(?:adult|casual) (?:dating|hookup)",
+    "(?:sex|xxx) (?:chat|cams?|videos?)",
+    "webcam girls",
+    "hookups? (?:tonight|near you)"
+   ]
+  },
+  {
+   "id": "gambling",
+   "cat": "spam",
+   "sev": "medium",
+   "w": 0.35,
+   "per": 0.08,
+   "max": 0.55,
+   "titulo": "Casino o apuestas",
+   "detalle": "Publicidad de casinos o apuestas en línea no solicitada.",
+   "patrones": [
+    "casino (?:en linea|online)",
+    "apuestas? (?:deportivas|en linea|online)",
+    "tragamonedas",
+    "(?:bono|bonificacion) (?:de|por) (?:bienvenida|deposito|registro)",
+    "giros gratis",
+    "(?:ruleta|blackjack|poker) (?:en linea|online)",
+    "online casino",
+    "sports betting",
+    "(?:welcome|deposit|signup|no deposit) bonus",
+    "free spins",
+    "jackpot"
+   ]
+  }
+ ],
+ "negaciones": [
+  "nunca (?:te |le |les )?(?:pediremos|solicitaremos|pedira|solicitara|pide|solicita|pedimos|solicitamos|enviaremos|preguntaremos)",
+  "no (?:te |le |les )?(?:pediremos|solicitaremos|pedira|solicitara|pedimos|solicitamos)",
+  "(?:no|nunca) (?:compartas|comparta|compartir|proporciones|proporcione|des|de a nadie)",
+  "nadie de .{0,30}(?:te|le) (?:pedira|solicitara)",
+  "will never (?:ask|request|email|call)",
+  "never (?:ask|request|share)",
+  "we (?:do not|don'?t) ask",
+  "do not share",
+  "don'?t share",
+  "no lo compartas",
+  "no la compartas",
+  "no los compartas"
+ ],
+ "extPeligrosas": [
+  "exe",
+  "scr",
+  "com",
+  "pif",
+  "cpl",
+  "msi",
+  "msix",
+  "appx",
+  "dll",
+  "ocx",
+  "sys",
+  "drv",
+  "xll",
+  "bat",
+  "cmd",
+  "ps1",
+  "psm1",
+  "psd1",
+  "vbs",
+  "vbe",
+  "vb",
+  "js",
+  "jse",
+  "mjs",
+  "wsf",
+  "wsh",
+  "hta",
+  "jar",
+  "class",
+  "apk",
+  "reg",
+  "inf",
+  "scf",
+  "lnk",
+  "url",
+  "iqy",
+  "slk",
+  "chm",
+  "msc",
+  "jnlp",
+  "gadget",
+  "application",
+  "appref-ms",
+  "library-ms",
+  "search-ms",
+  "settingcontent-ms",
+  "iso",
+  "img",
+  "vhd",
+  "vhdx",
+  "elf",
+  "macho",
+  "dmg",
+  "pkg",
+  "command",
+  "desktop",
+  "sh",
+  "py"
+ ],
+ "extSenuelo": [
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "txt",
+  "jpg",
+  "jpeg",
+  "png",
+  "gif",
+  "zip",
+  "rar",
+  "csv",
+  "rtf",
+  "htm",
+  "html",
+  "mp3",
+  "mp4"
+ ],
+ "extTipos": [
+  [
+   "exe",
+   "programa ejecutable de Windows"
+  ],
+  [
+   "scr",
+   "protector de pantalla (ejecutable)"
+  ],
+  [
+   "com",
+   "programa MS-DOS"
+  ],
+  [
+   "pif",
+   "acceso a programa MS-DOS"
+  ],
+  [
+   "cpl",
+   "panel de control (ejecutable)"
+  ],
+  [
+   "msi",
+   "instalador de Windows"
+  ],
+  [
+   "msix",
+   "instalador de Windows"
+  ],
+  [
+   "appx",
+   "aplicación de Windows"
+  ],
+  [
+   "dll",
+   "biblioteca de Windows"
+  ],
+  [
+   "ocx",
+   "control ActiveX"
+  ],
+  [
+   "sys",
+   "controlador"
+  ],
+  [
+   "drv",
+   "controlador"
+  ],
+  [
+   "xll",
+   "complemento de Excel (ejecutable)"
+  ],
+  [
+   "gadget",
+   "gadget de escritorio"
+  ],
+  [
+   "elf",
+   "programa de Linux"
+  ],
+  [
+   "macho",
+   "programa de macOS"
+  ],
+  [
+   "dmg",
+   "imagen de disco de macOS"
+  ],
+  [
+   "pkg",
+   "instalador de macOS"
+  ],
+  [
+   "apk",
+   "aplicación de Android"
+  ],
+  [
+   "jar",
+   "programa de Java"
+  ],
+  [
+   "class",
+   "clase de Java"
+  ],
+  [
+   "js",
+   "script de JavaScript"
+  ],
+  [
+   "jse",
+   "script de JavaScript"
+  ],
+  [
+   "vbs",
+   "script de Visual Basic"
+  ],
+  [
+   "vbe",
+   "script de Visual Basic"
+  ],
+  [
+   "wsf",
+   "script de Windows"
+  ],
+  [
+   "wsh",
+   "script de Windows"
+  ],
+  [
+   "hta",
+   "aplicación HTML"
+  ],
+  [
+   "ps1",
+   "script de PowerShell"
+  ],
+  [
+   "psm1",
+   "módulo de PowerShell"
+  ],
+  [
+   "bat",
+   "archivo por lotes"
+  ],
+  [
+   "cmd",
+   "archivo por lotes"
+  ],
+  [
+   "reg",
+   "archivo de registro de Windows"
+  ],
+  [
+   "lnk",
+   "acceso directo de Windows"
+  ],
+  [
+   "iso",
+   "imagen de disco"
+  ],
+  [
+   "img",
+   "imagen de disco"
+  ],
+  [
+   "vhd",
+   "disco duro virtual"
+  ],
+  [
+   "vhdx",
+   "disco duro virtual"
+  ],
+  [
+   "chm",
+   "ayuda compilada de Windows"
+  ],
+  [
+   "inf",
+   "archivo de instalación"
+  ],
+  [
+   "scf",
+   "comando de shell"
+  ],
+  [
+   "library-ms",
+   "biblioteca de Windows"
+  ],
+  [
+   "search-ms",
+   "búsqueda de Windows"
+  ],
+  [
+   "settingcontent-ms",
+   "acceso a configuración de Windows"
+  ],
+  [
+   "appref-ms",
+   "referencia de aplicación"
+  ],
+  [
+   "iqy",
+   "consulta web de Excel"
+  ],
+  [
+   "msc",
+   "consola de administración"
+  ],
+  [
+   "jnlp",
+   "aplicación Java Web Start"
+  ],
+  [
+   "application",
+   "aplicación ClickOnce"
+  ],
+  [
+   "desktop",
+   "lanzador de escritorio"
+  ],
+  [
+   "command",
+   "comando de macOS"
+  ],
+  [
+   "sh",
+   "script de shell"
+  ],
+  [
+   "rdp",
+   "conexión a Escritorio remoto (puede compartir tus discos con otro equipo)"
+  ],
+  [
+   "searchconnector-ms",
+   "conector de búsqueda de Windows"
+  ],
+  [
+   "theme",
+   "tema de Windows"
+  ],
+  [
+   "themepack",
+   "paquete de temas de Windows"
+  ],
+  [
+   "deskthemepack",
+   "paquete de temas de Windows"
+  ],
+  [
+   "diagcab",
+   "paquete de diagnóstico de Windows"
+  ],
+  [
+   "appinstaller",
+   "instalador remoto de aplicaciones de Windows"
+  ],
+  [
+   "sct",
+   "scriptlet de Windows"
+  ],
+  [
+   "wsc",
+   "componente de script de Windows"
+  ],
+  [
+   "ppkg",
+   "paquete de aprovisionamiento de Windows"
+  ],
+  [
+   "msp",
+   "revisión de instalador de Windows"
+  ],
+  [
+   "mst",
+   "transformación de instalador de Windows"
+  ],
+  [
+   "mde",
+   "base de datos de Access compilada"
+  ],
+  [
+   "accde",
+   "base de datos de Access compilada"
+  ],
+  [
+   "hlp",
+   "ayuda de Windows antigua"
+  ]
+ ]
+}

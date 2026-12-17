@@ -48,6 +48,10 @@ jobs:
             echo "Se encontró código no permitido"; exit 1
           fi
 
+      - name: Probar el motor de Correo seguro
+        working-directory: repo
+        run: node --test pruebas/*.test.js
+
       - name: Empaquetar
         working-directory: repo
         run: |
