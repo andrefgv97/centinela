@@ -1,6 +1,7 @@
 import {
-  bloqueoActivo, activarBloqueo, sitiosEnPausa, pausarSitio,
-  permisoCosmetico, sincronizarCosmetico
+  bloqueoActivo, activarBloqueo, sitiosEnPausa, pausarSitio, sincronizar,
+  permisoCosmetico, pedirCosmetico, quitarCosmetico,
+  youtubeActivo, pedirYoutube, guardarYoutube
 } from "./comun.js";
 
 const $ = (id) => document.getElementById(id);
@@ -27,6 +28,8 @@ async function pintar() {
   $("pausa").disabled = !dominio || !activo;
   $("pausa").checked = !!dominio && (await sitiosEnPausa()).some((s) => s.dominio === dominio);
 
+  $("youtube").checked = await youtubeActivo();
+  $("youtube").disabled = !activo;
   $("cosmetico").checked = await permisoCosmetico();
 }
 
@@ -41,11 +44,18 @@ $("pausa").addEventListener("change", async (e) => {
   await pintar();
 });
 
+$("youtube").addEventListener("change", async (e) => {
+  const quiere = e.target.checked;
+  const concedido = quiere ? await pedirYoutube() : false;
+  await guardarYoutube(quiere && concedido);
+  await sincronizar();
+  await pintar();
+});
+
 $("cosmetico").addEventListener("change", async (e) => {
-  const origen = { origins: ["<all_urls>"] };
-  if (e.target.checked) await chrome.permissions.request(origen);
-  else await chrome.permissions.remove(origen);
-  await sincronizarCosmetico();
+  if (e.target.checked) await pedirCosmetico();
+  else await quitarCosmetico();
+  await sincronizar();
   await pintar();
 });
 

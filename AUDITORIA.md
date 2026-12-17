@@ -52,6 +52,15 @@ Conversión resultante: 3.824 reglas de anuncios + 9.322 de rastreadores (las re
 - `activeTab` solo da acceso a la dirección de la pestaña actual cuando abres el panel, para el botón "Pausar en este sitio".
 - El permiso de sitios es opcional y solo se pide si activas "Ocultar huecos". Lo que inyecta es un archivo CSS, no JavaScript.
 
+### Módulo de YouTube (v1.1.0)
+
+- Es opcional y está apagado por defecto. Al activarlo, Chrome pide permiso solo para `youtube.com`, `youtube-nocookie.com` y `youtubekids.com`.
+- Es el único código de Centinela que se ejecuta dentro de una web. Lo hace en el contexto de la página de YouTube, porque necesita interceptar los datos del reproductor.
+- Lo que hace: envuelve `JSON.parse` y `Response.json` y vigila `ytInitialPlayerResponse` para borrar las claves `adPlacements`, `adSlots`, `playerAds` y `adBreakHeartbeatParams`, además de los Shorts marcados como anuncio. No lee, guarda ni envía nada. Tampoco usa `eval` ni hace peticiones de red.
+- Es código propio. Para saber qué claves borrar se consultaron como referencia las reglas públicas de YouTube de uBlock Origin (uAssets, `filters.txt` y `quick-fixes.txt`), que son texto. No se copió ningún código.
+- Se añadió el permiso `storage`, que no muestra aviso, para guardar una única preferencia local: si el módulo de YouTube está activado.
+- Reglas de red de YouTube (`reglas/youtube.json`, 6 reglas, solo `block`): `api/stats/ads`, `pagead/`, `ptracking` y `get_midroll_`.
+
 ## 4. Pruebas realizadas
 
 En Chrome 158 (headless) con la extensión cargada:
@@ -62,6 +71,12 @@ En Chrome 158 (headless) con la extensión cargada:
 - Las 13.634 reglas CSS son válidas y ocultan los elementos marcados; se desactivan al apagar el bloqueo.
 - Sin errores de JavaScript en el panel ni en el trabajador de fondo.
 
+Módulo de YouTube, sobre una página de prueba servida como `www.youtube.com` (la nube de pruebas no puede abrir YouTube real):
+
+- Con el módulo activo se borran los datos de anuncios de los datos incrustados, de `Response.json`, de `JSON.parse` y de las respuestas anidadas, y se quitan los Shorts publicitarios. Los datos del vídeo quedan intactos.
+- Los recuadros de anuncio se ocultan con CSS y el resto de la página no cambia.
+- Al pausar el sitio o apagar el bloqueo, el módulo deja de actuar. No hubo errores de JavaScript.
+
 ## 5. Cómo repetir la auditoría
 
 Con las listas nuevas en `listas/`:
@@ -70,7 +85,7 @@ Con las listas nuevas en `listas/`:
 grep -cE '#@?(\+js|\$#|%#)' listas/*.txt          # scriptlets (se descartan igual)
 grep -cE '\$.*(redirect|rewrite|csp|removeparam|replace|header)' listas/*.txt
 ./construir.sh && cat informe-conversion.json      # qué se descartó y por qué
-grep -rnE 'fetch|XMLHttpRequest|WebSocket|sendBeacon|eval|https?://' extension/*.js extension/*.html
+grep -rnE 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|eval\(|https?://[a-z0-9]' --include='*.js' --include='*.html' extension
 ```
 
 Lo esencial es que el conversor solo genera `block` y `allow`, así que una lista modificada podría como mucho bloquear o permitir peticiones de más, nunca enviar tus datos.

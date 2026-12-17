@@ -23,9 +23,16 @@ Haz clic en el icono:
 
 - **Bloqueo activo**: enciende o apaga todo.
 - **Pausar en este sitio**: desactiva el bloqueo solo en la web actual (por si algo se rompe).
+- **Anuncios de YouTube**: quita los anuncios de los vídeos (antes, durante y en Shorts) y los anuncios del inicio y las búsquedas. Chrome te pedirá permiso solo para YouTube. Más abajo se explica cómo funciona.
 - **Ocultar huecos de anuncios**: oculta los recuadros vacíos que dejan los anuncios. Chrome te pedirá permiso para "leer y cambiar datos de los sitios"; es necesario para aplicar el CSS, pero la extensión no lee nada: solo inyecta una hoja de estilos.
 
 Recarga la página tras cambiar una opción.
+
+## Anuncios de YouTube
+
+YouTube sirve sus anuncios desde los mismos servidores que los vídeos, así que bloquear direcciones no basta. Al activar la opción, Centinela añade un pequeño script ([`extension/youtube/youtube.js`](extension/youtube/youtube.js), unas 50 líneas) que solo se ejecuta en YouTube. Borra los datos de anuncios de la respuesta del reproductor antes de que YouTube los lea, de modo que el anuncio nunca se programa. También oculta los recuadros de anuncios con CSS y bloquea las direcciones de medición de anuncios.
+
+Ten en cuenta que YouTube cambia su sistema a menudo para esquivar a los bloqueadores. Es posible que algún día vuelvan a aparecer anuncios o el aviso de "bloqueadores de anuncios no permitidos". Si pasa, hay que ajustar el script.
 
 ## Actualizar las listas
 
@@ -45,6 +52,7 @@ extension/          ← esto es lo que se carga en el navegador
   panel.html/js/css ventana del icono
   reglas/*.json     reglas de bloqueo generadas
   cosmetico.css     selectores genéricos de ocultación
+  youtube/          módulo opcional de YouTube (script + CSS)
 listas/             listas originales auditadas + SHA256SUMS
 herramientas/convertir.py   conversor de listas a reglas
 construir.sh        regenera las reglas
