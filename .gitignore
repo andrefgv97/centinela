@@ -1,2 +1,4 @@
 __pycache__/
 *.zip
+# Índices de reglas que Chrome genera él solo al cargar la extensión.
+extension/_metadata/

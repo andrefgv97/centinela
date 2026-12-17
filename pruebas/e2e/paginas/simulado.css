@@ -1,0 +1,16 @@
+/* Aspecto mínimo de los correos simulados de las pruebas. */
+body { margin: 0; font: 14px/1.5 Arial, Helvetica, sans-serif; color: #202124; background: #f6f8fc; }
+body.oscuro { color: #e8eaed; background: #111; }
+.barra { padding: 10px 24px; background: #eaf1fb; color: #444; font-size: 12px; }
+body.oscuro .barra { background: #1f1f1f; color: #bbb; }
+[role="main"] { max-width: 980px; margin: 16px auto; padding: 8px 24px 40px; background: #fff; border-radius: 16px; }
+body.oscuro [role="main"] { background: #1b1b1b; }
+h2.hP, [role="heading"] { font-size: 22px; font-weight: 400; margin: 12px 0 16px; }
+.adn { padding: 12px 0; border-top: 1px solid #0001; }
+.gE, .cabecera { margin-bottom: 10px; }
+.gD { font-weight: 700; }
+.go { color: #5f6368; }
+.aQH { margin-top: 16px; }
+.aZo, [role="listitem"] { display: inline-block; padding: 8px 12px; border: 1px solid #dadce0; border-radius: 8px; }
+a { color: #1a73e8; }
+body.oscuro a { color: #8ab4f8; }

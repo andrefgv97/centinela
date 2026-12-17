@@ -1,0 +1,6 @@
+{
+  "descripcion": {
+    "message": "Blocks ads and trackers, and warns about dangerous emails in Gmail and Outlook. No telemetry and no connections of its own.",
+    "description": "Descripción de la extensión (máximo 132 caracteres)."
+  }
+}

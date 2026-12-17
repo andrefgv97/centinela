@@ -2,34 +2,69 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centinela</title>
+<meta name="theme-color" content="#e9e0cf">
+<link rel="preload" href="fuentes/AtkinsonHyperlegibleNext.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fuentes/BigShouldersStencil.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="tema.css">
 <link rel="stylesheet" href="panel.css">
+<script src="textos.js"></script>
+<script src="dibujos.js"></script>
+<script src="tema.js"></script>
 </head>
-<body>
-<header>
-  <img src="iconos/icono32.png" alt="" width="24" height="24">
-  <h1>Centinela</h1>
+<body class="panel">
+<header class="cabecera">
+  <div class="marca">
+    <span id="guardia"></span>
+    <div><h1 translate="no">Centinela</h1><p class="dicho" id="parte" role="status"></p></div>
+  </div>
+  <button type="button" class="boton" id="ajustes" data-t="ajustes.titulo"></button>
 </header>
 <main>
-  <label class="fila">
-    <span><strong>Bloqueo activo</strong><small id="estado"></small></span>
-    <input type="checkbox" id="global" role="switch">
-  </label>
-  <label class="fila">
-    <span><strong>Pausar en este sitio</strong><small id="sitio">—</small></span>
-    <input type="checkbox" id="pausa" role="switch">
-  </label>
-  <label class="fila">
-    <span><strong>Anuncios de YouTube</strong><small>Pide permiso solo para YouTube. Quita los anuncios de los vídeos y del inicio.</small></span>
-    <input type="checkbox" id="youtube" role="switch">
-  </label>
-  <label class="fila">
-    <span><strong>Ocultar huecos de anuncios</strong><small>Pide permiso de lectura de sitios. Solo aplica CSS, sin código.</small></span>
-    <input type="checkbox" id="cosmetico" role="switch">
-  </label>
-  <p class="nota">Listas locales: EasyList y EasyPrivacy. Esta extensión no hace ninguna conexión propia.</p>
-  <p class="nota">Si cambias algo, recarga la página para verlo.</p>
+  <section class="hoja" aria-labelledby="t-bloqueo">
+    <div class="franja" aria-hidden="true"></div>
+    <h2 id="t-bloqueo" data-t="panel.seccionBloqueo"></h2>
+    <label class="fila">
+      <span><strong id="n-global" data-t="panel.bloqueo"></strong><small id="estado"></small></span>
+      <input type="checkbox" id="global" name="global" role="switch" class="interruptor" aria-labelledby="n-global" aria-describedby="estado">
+    </label>
+    <label class="fila">
+      <span><strong id="n-pausa" data-t="panel.pausa"></strong><small id="sitio" class="maquina"></small></span>
+      <input type="checkbox" id="pausa" name="pausa" role="switch" class="interruptor" aria-labelledby="n-pausa" aria-describedby="sitio">
+    </label>
+    <label class="fila">
+      <span><strong id="n-youtube" data-t="panel.youtube"></strong><small id="d-youtube" data-t="panel.youtubeD"></small></span>
+      <input type="checkbox" id="youtube" name="youtube" role="switch" class="interruptor" aria-labelledby="n-youtube" aria-describedby="d-youtube">
+    </label>
+    <label class="fila">
+      <span><strong id="n-cosmetico" data-t="panel.huecos"></strong><small id="d-cosmetico" data-t="panel.huecosD"></small></span>
+      <input type="checkbox" id="cosmetico" name="cosmetico" role="switch" class="interruptor" aria-labelledby="n-cosmetico" aria-describedby="d-cosmetico">
+    </label>
+    <p class="menor suave al-pie" data-t="panel.nota1"></p>
+  </section>
+
+  <section class="hoja" aria-labelledby="t-correo">
+    <div class="franja" aria-hidden="true"></div>
+    <h2 id="t-correo" data-t="panel.seccionCorreo"></h2>
+    <label class="fila">
+      <span><strong id="n-correo" data-t="panel.correo"></strong><small id="d-correo" data-t="panel.correoD"></small></span>
+      <input type="checkbox" id="correo" name="correo" role="switch" class="interruptor" aria-labelledby="n-correo" aria-describedby="d-correo">
+    </label>
+    <label class="fila">
+      <span><strong id="n-limpios" data-t="panel.limpios"></strong><small id="d-limpios" data-t="panel.limpiosD"></small></span>
+      <input type="checkbox" id="limpios" name="limpios" role="switch" class="interruptor" aria-labelledby="n-limpios" aria-describedby="d-limpios">
+    </label>
+    <div class="fila" id="fila-confiables"></div>
+    <nav class="accesos">
+      <a class="boton lleno" href="correo/demo.html" target="_blank" rel="noopener" data-t="panel.practicar"></a>
+      <a class="boton" href="correo/analizar.html" target="_blank" rel="noopener" data-t="panel.revisar"></a>
+    </nav>
+  </section>
 </main>
+<footer>
+  <p class="menor suave" data-t="panel.nota2"></p>
+</footer>
 <script type="module" src="panel.js"></script>
 </body>
 </html>

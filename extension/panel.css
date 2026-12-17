@@ -1,11 +1,40 @@
-:root { color-scheme: light dark; --rojo: #c4202e; }
-body { margin: 0; width: 300px; font: 13px/1.4 system-ui, sans-serif; }
-header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #8884; }
-h1 { font-size: 15px; margin: 0; }
-main { padding: 4px 12px 10px; }
-.fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #8882; cursor: pointer; }
-.fila span { display: flex; flex-direction: column; }
-small { opacity: .7; }
-input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--rojo); flex: none; }
-input:disabled + * , input:disabled { cursor: not-allowed; }
-.nota { font-size: 11px; opacity: .7; margin: 8px 0 0; }
+/* Centinela — ventana del icono. Usa el tema común (tema.css).
+   Arriba, el centinela en su puesto dando el parte; debajo, dos hojas, una por
+   módulo, para que todo quepa sin desplazarse: la ventana de una extensión no
+   puede medir más de 800 × 600. */
+body.panel { width: 716px; min-height: 0; padding: 6px 12px 10px; font-size: .9375rem; line-height: 1.4;
+  background: radial-gradient(70% 62% at 9% 4%, var(--resplandor) 0, transparent 64%),
+    radial-gradient(120% 100% at 50% 30%, transparent 58%, rgba(22, 32, 43, .12) 100%),
+    url("imagenes/papel.svg") 0 0 / 240px 240px, var(--mesa); }
+:root[data-tema="noche"] body.panel { background: radial-gradient(64% 58% at 9% 6%, var(--resplandor) 0, transparent 66%),
+    radial-gradient(120% 100% at 50% 30%, transparent 50%, rgba(0, 0, 0, .4) 100%),
+    url("imagenes/papel-noche.svg") 0 0 / 240px 240px, var(--mesa); }
+
+/* El puesto: el centinela de pie a la izquierda, con los pies casi sobre las
+   hojas; a su lado el nombre y su parte. */
+.panel .cabecera { position: relative; z-index: 1; align-items: flex-end; flex-wrap: nowrap; padding: 0 4px 0 2px; margin-bottom: -3px; }
+.panel .marca { align-items: flex-end; gap: .55rem; min-width: 0; }
+.panel .marca .centinela { width: 62px; margin: 0 0 -1px; }
+.panel .marca > div { display: grid; gap: 4px; padding-bottom: 12px; justify-items: start; }
+.panel .marca h1 { font-size: 2.125rem; letter-spacing: .07em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+:root[data-tema="noche"] .panel .marca h1 { text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.panel .dicho { --pico: 46%; margin-left: 3px; max-width: 30rem; font-size: .9375rem; color: var(--tinta); }
+.panel #ajustes { align-self: flex-start; margin-top: 6px; }
+
+.panel main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.panel .hoja { display: flex; flex-direction: column; padding: 0 14px 6px; }
+.panel .franja { margin: 0 -14px; }
+.panel h2 { font: 700 1.25rem/1.1 var(--f-sello); letter-spacing: .06em; padding: 12px 0 6px; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 8px 0; border-top: 1px dashed var(--linea); cursor: pointer; }
+div.fila { cursor: default; }
+.fila > span { display: flex; flex-direction: column; min-width: 0; }
+.fila strong { font-weight: 650; }
+.fila small { font-size: .8125rem; line-height: 1.35; color: var(--suave); }
+.fila:has(input:disabled) { cursor: not-allowed; }
+.fila:has(input:disabled) > span { opacity: .6; }
+.fila .pregunta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.fila .pregunta .boton { padding: .3rem .9rem; font-size: .875rem; }
+.panel .al-pie { margin-top: auto; padding: 10px 0 6px; border-top: 1px dashed var(--linea); }
+.accesos { display: grid; gap: 8px; margin-top: auto; padding: 10px 0 8px; border-top: 1px dashed var(--linea); }
+.accesos .boton { font-size: .9375rem; }
+.panel footer { padding: 8px 4px 0; }
