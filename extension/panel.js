@@ -56,13 +56,14 @@ async function pintar() {
   $("limpios").disabled = !correo;
   pintarConfiables(pref.confiables.length);
 
-  const deGuardia = activo || correo, enPausa = $("pausa").checked;
+  // La pausa es del bloqueo en este sitio: con el bloqueo apagado no cuenta.
+  const deGuardia = activo || correo, enPausa = activo && $("pausa").checked;
   P.encender(guardia, !deGuardia ? "apagado" : enPausa ? "precaucion" : "sin-alertas");
   if (!festejo) P.posar(guardia, !deGuardia ? "dormido" : enPausa ? "atento" : "guardia");
-  // Su parte: qué vigila ahora mismo. Solo se reescribe si cambia, para que
-  // los lectores de pantalla no lo repitan.
-  const parte = L.t(activo && correo ? "panel.parteTodo" : activo ? "panel.parteBloqueo" : correo ? "panel.parteCorreo" : "panel.parteNada")
-    + (enPausa ? " " + L.t("panel.partePausa") : "");
+  // Su parte: qué vigila ahora mismo, en un solo renglón (la ventana del icono
+  // no puede crecer). Solo se reescribe si cambia, para que los lectores de
+  // pantalla no lo repitan.
+  const parte = L.t(enPausa ? "panel.partePausa" : activo && correo ? "panel.parteTodo" : activo ? "panel.parteBloqueo" : correo ? "panel.parteCorreo" : "panel.parteNada");
   if ($("parte").textContent !== parte) $("parte").textContent = parte;
 }
 

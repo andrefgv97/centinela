@@ -795,6 +795,75 @@ async function main() {
       await nueva.close();
       await page.close();
     }
+
+    // --- Panel con un sitio delante: la pausa y el descanso -------------------------
+    {
+      // El panel mira la pestaña que tienes delante. Aquí es el Gmail simulado,
+      // el único sitio cuya dirección puede ver esta copia de prueba. El panel
+      // queda detrás, así que se maneja sin traerlo al frente.
+      await guardar({ idioma: "es", ajustes: { tema: "dia", fondo: true, opacidad: 0.94 }, correoConfiables: ["a@uno.example", "b@dos.example"] });
+      const sitio = await ctx.newPage();
+      await sitio.goto("https://mail.google.com/mail/u/0/gmail.html");
+      const page = await ctx.newPage();
+      vigilar(page, "panel-sitio");
+      await page.setViewportSize({ width: 716, height: 600 });
+      await page.goto(base + "panel.html");
+      await sitio.bringToFront();
+      await page.reload();
+      const cuando = (fn, arg) => page.waitForFunction(fn, arg, { polling: 100 });
+      const dice = (texto) => cuando((t) => document.querySelector("#parte").textContent === t, texto);
+      const pulsar = (id) => page.evaluate((i) => document.getElementById(i).click(), id);
+      const medir = () => page.evaluate(async () => {
+        await document.fonts.ready;
+        const c = document.querySelector(".marca svg.centinela");
+        return { alto: Math.ceil(document.body.getBoundingClientRect().height), nota: Math.round(document.querySelector("#parte").getBoundingClientRect().height), puesto: `${c.dataset.pose}/${c.dataset.nivel}` };
+      });
+      const retratar = async (nombre, alto) => {
+        await page.setViewportSize({ width: 716, height: Math.max(200, Math.min(600, alto)) });
+        await captura(page, nombre);
+        await page.setViewportSize({ width: 716, height: 600 });
+      };
+      await cuando(() => document.querySelector("#sitio").textContent === "mail.google.com");
+      await dice("De guardia: anuncios, rastreadores y correo.");
+      comprobar(!(await page.isDisabled("#pausa")) && !(await page.isChecked("#pausa")), "Panel con un sitio delante: lo nombra y deja pausarlo");
+      await pulsar("pausa");
+      await dice("En pausa en este sitio: pasan anuncios y rastreadores.");
+      let m = await medir();
+      comprobar(m.puesto === "atento/precaucion", `Panel en pausa: el centinela lo dice y se queda atento, con la luz ámbar (${m.puesto})`);
+      // El caso más alto de todos: un sitio delante, la pausa y la pregunta de vaciar.
+      await pulsar("vaciar");
+      await cuando(() => !!document.querySelector("#vaciar-si"));
+      m = await medir();
+      comprobar(m.nota < 44 && m.alto <= 600, `Panel en pausa: el parte va en un renglón y, con la pregunta de vaciar a la vista, la ventana sigue cabiendo (${m.alto})`);
+      await retratar("panel-pausa", m.alto);
+      await guardar({ idioma: "en" });
+      await dice("Paused on this site: ads and trackers get through.");
+      m = await medir();
+      comprobar(m.nota < 44 && m.alto <= 600, `Panel en pausa: en inglés también cabe (${m.alto})`);
+      await guardar({ idioma: "es" });
+      await dice("En pausa en este sitio: pasan anuncios y rastreadores.");
+      await pulsar("vaciar-no");
+      await pulsar("pausa");
+      await dice("De guardia: anuncios, rastreadores y correo.");
+      comprobar(!(await page.isChecked("#pausa")) && (await medir()).puesto === "guardia/sin-alertas", "Panel: al quitar la pausa, el centinela vuelve a su guardia");
+      // Con todo apagado, el centinela se duerme.
+      await pulsar("global");
+      await dice("De guardia: solo el correo.");
+      await pulsar("correo");
+      await dice("Guardia en descanso. Enciende algo para volver al puesto.");
+      m = await medir();
+      comprobar(m.puesto === "dormido/apagado" && m.nota < 44 && m.alto <= 600, `Panel con todo apagado: el centinela se duerme y la ventana no crece (${m.puesto}, ${m.alto})`);
+      await retratar("panel-dormido", m.alto);
+      // Todo vuelve a quedar encendido, como estaba.
+      await page.evaluate(async () => {
+        const comun = await import("./comun.js");
+        await comun.activarBloqueo(true);
+        await chrome.storage.local.set({ correo: true });
+        await comun.sincronizar();
+      });
+      await page.close();
+      await sitio.close();
+    }
     comprobar(fuera.length === 0, `ninguna página de la extensión pidió nada a Internet (${fuera.slice(0, 3).join(", ")})`);
 
     const serios = avisos.filter((a) => !/\[debug\]/.test(a));
