@@ -1,21 +1,24 @@
-// Lógica compartida. Sin red, sin almacenamiento externo, sin eval.
-// El estado vive en el propio navegador: reglas activas, reglas dinámicas
-// (sitios en pausa) y el registro del CSS cosmético.
+// Lógica compartida. Sin red, sin eval.
+// Estado: reglas activas y reglas dinámicas (sitios en pausa) del propio
+// navegador, más una única preferencia local ("youtube": sí/no).
 
 export const CONJUNTOS = ["anuncios", "rastreadores"];
-const ID_COSMETICO = "cosmetico";
 const PRIORIDAD_PAUSA = 100;
+const ORIGENES_TODOS = { origins: ["<all_urls>"] };
+const ORIGENES_YT = {
+  origins: ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.youtubekids.com/*"]
+};
 
 export async function bloqueoActivo() {
   const activos = await chrome.declarativeNetRequest.getEnabledRulesets();
-  return activos.length > 0;
+  return activos.includes("anuncios");
 }
 
 export async function activarBloqueo(activar) {
   await chrome.declarativeNetRequest.updateEnabledRulesets(
     activar ? { enableRulesetIds: CONJUNTOS } : { disableRulesetIds: CONJUNTOS }
   );
-  await sincronizarCosmetico();
+  await sincronizar();
 }
 
 export async function sitiosEnPausa() {
@@ -41,35 +44,75 @@ export async function pausarSitio(dominio, pausar) {
   } else if (!pausar && existentes.length) {
     await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: existentes });
   }
-  await sincronizarCosmetico();
+  await sincronizar();
 }
 
-export async function permisoCosmetico() {
-  return chrome.permissions.contains({ origins: ["<all_urls>"] });
-}
+// --- Ocultar huecos (CSS genérico en todas las webs) ---
+export const permisoCosmetico = () => chrome.permissions.contains(ORIGENES_TODOS);
+export const pedirCosmetico = () => chrome.permissions.request(ORIGENES_TODOS);
+export const quitarCosmetico = () => chrome.permissions.remove(ORIGENES_TODOS);
 
-async function cosmeticoRegistrado() {
-  const r = await chrome.scripting.getRegisteredContentScripts({ ids: [ID_COSMETICO] });
-  return r.length > 0;
+// --- YouTube ---
+export async function youtubeActivo() {
+  const { youtube } = await chrome.storage.local.get("youtube");
+  return youtube === true && (await chrome.permissions.contains(ORIGENES_YT));
 }
-
-// El CSS cosmético solo se aplica si: hay permiso de sitios, el bloqueo está
-// activo, y se excluyen los sitios en pausa. Es CSS puro: no ejecuta código.
-export async function sincronizarCosmetico() {
-  if (await cosmeticoRegistrado()) {
-    await chrome.scripting.unregisterContentScripts({ ids: [ID_COSMETICO] });
+// Debe llamarse directamente desde el clic (Chrome exige un gesto del usuario).
+export const pedirYoutube = () => chrome.permissions.request(ORIGENES_YT);
+export async function guardarYoutube(activo) {
+  await chrome.storage.local.set({ youtube: activo });
+  if (!activo) {
+    try { await chrome.permissions.remove(ORIGENES_YT); } catch { /* cubierto por <all_urls> */ }
   }
-  if (!(await permisoCosmetico()) || !(await bloqueoActivo())) return;
+}
+
+// Registra o retira los scripts de contenido según el estado actual.
+// Los sitios en pausa quedan excluidos de todo.
+export async function sincronizar() {
+  const activo = await bloqueoActivo();
+  const yt = activo && (await youtubeActivo());
+  await chrome.declarativeNetRequest.updateEnabledRulesets(
+    yt ? { enableRulesetIds: ["youtube"] } : { disableRulesetIds: ["youtube"] }
+  );
+
   const excluir = (await sitiosEnPausa()).flatMap((s) => [
     `*://${s.dominio}/*`, `*://*.${s.dominio}/*`
   ]);
-  await chrome.scripting.registerContentScripts([{
-    id: ID_COSMETICO,
-    matches: ["http://*/*", "https://*/*"],
-    excludeMatches: excluir,
-    css: ["cosmetico.css"],
-    allFrames: true,
-    runAt: "document_start",
-    persistAcrossSessions: true
-  }]);
+  const scripts = [];
+  if (activo && (await permisoCosmetico())) {
+    scripts.push({
+      id: "cosmetico",
+      matches: ["http://*/*", "https://*/*"],
+      excludeMatches: excluir,
+      css: ["cosmetico.css"],
+      allFrames: true,
+      runAt: "document_start",
+      persistAcrossSessions: true
+    });
+  }
+  if (yt) {
+    scripts.push({
+      id: "youtube",
+      matches: ORIGENES_YT.origins,
+      excludeMatches: excluir,
+      js: ["youtube/youtube.js"],
+      css: ["youtube/youtube.css"],
+      world: "MAIN",
+      allFrames: true,
+      runAt: "document_start",
+      persistAcrossSessions: true
+    });
+  }
+
+  // Dos intentos por si el panel y el fondo sincronizan a la vez.
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const ids = (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id);
+      if (ids.length) await chrome.scripting.unregisterContentScripts({ ids });
+      if (scripts.length) await chrome.scripting.registerContentScripts(scripts);
+      return;
+    } catch (e) {
+      if (intento === 1) throw e;
+    }
+  }
 }
