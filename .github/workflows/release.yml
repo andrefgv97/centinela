@@ -1,23 +1,36 @@
-# Publicación única de la versión probada de main.
+# Publica una release al subir una etiqueta vX.Y.Z.
+# Sin acciones de terceros: solo git, zip y la CLI gh que trae el runner.
 name: Release
+
 on:
   push:
-    branches: ["release/v1.4.0"]
+    tags: ["v*.*.*"]
+  # También se puede lanzar a mano desde la pestaña Actions: toma la versión
+  # de manifest.json y crea la etiqueta vX.Y.Z sobre main.
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   release:
-    if: github.repository == 'andrefgv97/centinela' && github.event.before == '4a4bee4ed859132fcdd8f0376fd38a0fbaad4c34'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      TAG: v1.4.0
-      REF: 4a4bee4ed859132fcdd8f0376fd38a0fbaad4c34
     steps:
+      - name: Elegir versión
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            v=$(gh api "repos/$GITHUB_REPOSITORY/contents/extension/manifest.json?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])")
+            echo "TAG=v$v" >> "$GITHUB_ENV"; echo "REF=$GITHUB_SHA" >> "$GITHUB_ENV"
+          else
+            echo "TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"; echo "REF=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Descargar código
         run: |
           git init -q repo && cd repo
-          git fetch -q --depth 1 "https://github.com/${{ github.repository }}" "$REF"
+          git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$REF"
           git checkout -q FETCH_HEAD
 
       - name: Comprobar versión del manifiesto
@@ -38,9 +51,6 @@ jobs:
       - name: Probar el motor de Correo seguro
         working-directory: repo
         run: |
-          node24=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin' -type d | sort -V | tail -1)
-          if [ -n "$node24" ]; then export PATH="$node24:$PATH"; fi
-          node --version
           node --test pruebas/*.test.js
           python3 -m unittest discover -s pruebas -p 'test_*.py'
 
@@ -50,32 +60,14 @@ jobs:
           sh herramientas/empaquetar.sh ..
           cd .. && sha256sum "centinela-$TAG.zip" > "centinela-$TAG.zip.sha256"
 
-
-      - name: Verificar el contenido del ZIP contra la copia probada
-        run: |
-          resultado=$(python3 - "centinela-$TAG.zip" <<'PY'
-          import hashlib, sys, zipfile
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              digest = hashlib.sha256()
-              for f in sorted(i.filename for i in z.infolist() if not i.is_dir()):
-                  digest.update(f.encode() + b"\x00" + hashlib.sha256(z.read(f)).digest())
-              print(digest.hexdigest())
-          PY
-          )
-          test "$resultado" = "5210ee1872a360bedca2b693c5e386bfc31fccdf7c5e7b2c29fe6006e1265620"
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           f="centinela-$TAG.zip"
-          cat > notas.md <<'FIN'
-          **Correo seguro y análisis local de archivos**
-
-          - Pruebas de detección con 8 157 mensajes históricos. Consulta la [metodología, los resultados y los límites](https://github.com/andrefgv97/centinela/blob/v1.4.0/PRUEBAS-CORREO.md).
-          - El revisor compara los archivos que eliges con 6 162 huellas de amenazas conocidas y revisa el primer nivel de los ZIP compatibles. Los archivos permanecen en tu equipo.
-          - Puedes añadir [ClamAV en macOS y Linux](https://github.com/andrefgv97/centinela/blob/v1.4.0/antivirus/LEEME.md) por separado. Un resultado sin coincidencias no garantiza que un archivo sea seguro.
-
-          Para instalar, descarga **centinela-v1.4.0.zip**, descomprímelo y carga la carpeta **extension** que contiene `manifest.json` desde el modo de desarrollador de tu navegador Chromium.
-          FIN
-          gh release create "$TAG" "$f" "$f.sha256" --target "$REF" --title "Centinela $TAG" --notes-file notas.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$f" "$f.sha256" --clobber
+          else
+            gh release create "$TAG" "$f" "$f.sha256" --target "$GITHUB_SHA" --title "Centinela $TAG" --generate-notes
+          fi
