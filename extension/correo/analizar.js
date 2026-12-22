@@ -1,14 +1,16 @@
 // Centinela — revisor de archivos. Lee en esta pestaña el archivo que sueltes,
 // lo pasa por archivo.js y enseña qué es por dentro. El archivo no sale de tu
-// equipo: esta página no puede hacer conexiones (lo impide la política de
-// seguridad de la extensión) y no ejecuta nada de lo que lee.
+// equipo. La política impide conexiones web y solo un clic explícito puede
+// iniciar la comunicación con el conector local. Nunca se ejecuta lo leído.
 (() => {
   "use strict";
   const T = globalThis.CentinelaTema, P = globalThis.CentinelaDibujos, A = globalThis.CentinelaArchivo, C = globalThis.CentinelaCorreo;
   const h = T.h, $ = (id) => document.getElementById(id);
   const zona = $("zona"), entrada = $("archivo"), estado = $("estado"), resultado = $("resultado");
   let L = T.L;
-  let ultimo = null;   // { r, huella } del último archivo revisado
+  const AV = globalThis.CentinelaAntivirus, F = globalThis.CentinelaFirmas;
+  let ultimo = null;
+  let operacion;
   let turno = 0;
   let aviso = null;    // qué dice el centinela: null (espera), "leyendo", "listo" o "error"
   let encima = false;  // hay un archivo en el aire, a punto de soltarse
@@ -82,18 +84,31 @@
 
   function pintar(nuevo) {
     $("modulo").textContent = L.nombre;
+    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.idioma), fecha: F.fecha }) : L.t("av.error");
+    $("id-extension").textContent = globalThis.chrome?.runtime?.id || "";
     $("elegir").textContent = L.t(ultimo ? "archivo.otro" : "archivo.elegir");
     zona.classList.toggle("compacta", !!ultimo);
     pintarEjemplos();
     decir(aviso);
     if (!ultimo) { resultado.replaceChildren(); return; }
-    const { r, huella } = ultimo;
+    const { r, av, clam } = ultimo, huella = av.huella;
 
+    const esperando = clam.estado === "leyendo" && r.nivel === "sin-alertas";
     const cuerpo = h("div", { class: "cuerpo" },
       h("div", { class: "veredicto" },
-        h("h2", { class: "sello", text: L.nivel(r.nivel) }),
-        h("p", { class: "frase", text: L.fraseArchivo(r.nivel) })),
+        h("h2", { class: "sello", text: esperando ? "ClamAV" : L.nivel(r.nivel) }),
+        h("p", { class: "frase", text: esperando ? L.t("av.clam.leyendo") : L.fraseArchivo(r.nivel) })),
       trasluz(r.nombre || "?", mayuscula(L.real(r.real))),
+      h("section", { class: "av-informe" },
+        h("h3", { text: L.t("av.titulo") }),
+        h("p", { class: av.estado === "detectado" ? "alerta" : "", id: "firmas-estado", text: L.t("av." + av.estado) }),
+        av.miembro ? h("bdi", { class: "maquina", translate: "no", text: av.miembro }) : null,
+        av.revisados ? h("p", { class: "menor", text: L.t(av.revisados === 1 ? "av.uno" : "av.dentro", { n: av.revisados }) }) : null,
+        av.incompleto && av.estado !== "error" ? h("p", { text: L.t("av.incompleto") }) : null,
+        h("div", { class: "clam" },
+          h("p", { id: "clam-estado", class: clam.estado === "detectado" ? "alerta" : "", text: L.t("av.clam." + clam.estado) }),
+          !["omitido", "detectado", "prueba", "sinCoincidencia"].includes(clam.estado)
+            ? h("button", { id: "clam", type: "button", class: "boton", text: L.t(clam.estado === "leyendo" ? "av.cancelar" : "av.boton"), onclick: conClam }) : null)),
       h("dl", { class: "datos" },
         h("dt", { text: L.t("archivo.tam") }), h("dd", { text: tamano(r.tam) }),
         h("dt", { text: L.t("archivo.huella") }),
@@ -132,6 +147,10 @@
     }
     const hoja = h("article", { class: `hoja ficha-archivo n-${r.nivel}${nuevo ? " revela" : ""}`, tabindex: "-1", "aria-label": `${L.nivel(r.nivel)}. ${L.fraseArchivo(r.nivel)}` },
       h("div", { class: "franja", "aria-hidden": "true" }), cuerpo);
+    if (esperando) {
+      hoja.classList.replace("n-sin-alertas", "n-precaucion");
+      hoja.setAttribute("aria-label", L.t("av.clam.leyendo"));
+    }
     resultado.replaceChildren(hoja);
     if (nuevo) {
       // Si no hay nada que avisar, lo celebra un momento y vuelve a su guardia.
@@ -158,25 +177,66 @@
     }
   }
 
+  const permiso = { permissions: ["nativeMessaging"] };
+  async function verPermiso() {
+    try { $("revocar").hidden = !(await chrome.permissions.contains(permiso)); }
+    catch { $("revocar").hidden = true; }
+  }
+  $("revocar").addEventListener("click", async () => {
+    if (ultimo?.clam.estado === "leyendo") operacion.abort();
+    try {
+      const ok = await chrome.permissions.remove(permiso);
+      T.avisar(L.t(ok ? "av.retirado" : "av.falloPermiso"));
+    } catch { T.avisar(L.t("av.falloPermiso")); }
+    verPermiso();
+  });
+  globalThis.chrome?.permissions?.onRemoved?.addListener(verPermiso);
+  verPermiso();
+
+  async function conClam() {
+    const actual = ultimo;
+    if (!actual) return;
+    if (actual.clam.estado === "leyendo") { operacion.abort(); return; }
+    operacion = new AbortController();
+    const promesa = AV.escanear(actual.archivo, actual.av.huella, operacion.signal);
+    actual.clam = { estado: "leyendo" };
+    clearTimeout(festejo);
+    festejo = 0;
+    pintar(false);
+    $("clam").focus({ preventScroll: true });
+    decir("leyendo");
+    const respuesta = await promesa;
+    verPermiso();
+    if (ultimo !== actual) return;
+    actual.clam = respuesta;
+    actual.r = AV.combinar(actual.base, actual.av, respuesta);
+    pintar(true);
+    T.avisar(L.t("av.clam." + respuesta.estado));
+  }
+
   // ------------------------------------------------------------- lectura
   async function revisar(archivo) {
     const mio = ++turno;
+    operacion?.abort();
+    operacion = new AbortController();
+    const signal = operacion.signal;
+    ultimo = null;
+    resultado.replaceChildren();
     decir("leyendo");
     try {
       // Hasta 64 MB se lee entero; de los más grandes, solo el principio.
       const entero = archivo.size <= A.LIMITE;
       const bufer = await (entero ? archivo : archivo.slice(0, A.CABEZA)).arrayBuffer();
-      const r = await A.analizarArchivo(new Uint8Array(bufer), archivo.name, { tam: archivo.size });
-      let huella = null;
-      if (entero && globalThis.crypto?.subtle) {
-        const d = new Uint8Array(await crypto.subtle.digest("SHA-256", bufer));
-        huella = Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
-      }
       if (mio !== turno) return;
-      ultimo = { r, huella };
+      const b = new Uint8Array(bufer);
+      const base = await A.analizarArchivo(b, archivo.name, { tam: archivo.size });
+      if (mio !== turno) return;
+      const av = await AV.revisar(b, base, signal);
+      if (mio !== turno) return;
+      const clam = { estado: av.huella && archivo.size ? "pendiente" : "omitido" };
+      ultimo = { base, archivo, av, clam, r: AV.combinar(base, av, clam) };
       pintar(true);
     } catch (err) {
-      console.error(err);
       if (mio !== turno) return;
       ultimo = null;
       aviso = "error";

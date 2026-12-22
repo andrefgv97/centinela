@@ -9,6 +9,7 @@
 // resolución, para enseñarlas.
 //
 // Necesita Playwright con Chromium (`npm i playwright` fuera del repositorio).
+// Si Chromium ya está instalado, CENTINELA_CHROMIUM puede indicar su ejecutable.
 "use strict";
 const fs = require("node:fs");
 const os = require("node:os");
@@ -81,6 +82,7 @@ async function main() {
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), "centinela-perfil-"));
   const ctx = await chromium.launchPersistentContext(perfil, {
     headless: true, channel: "chromium", locale: "es-MX",
+    executablePath: process.env.CENTINELA_CHROMIUM || undefined,
     // El proxy apunta a un puerto donde no escucha nadie: aunque algo intentara
     // conectarse a Internet, no podría. Los correos simulados no lo necesitan.
     args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--proxy-server=127.0.0.1:9"],
@@ -120,7 +122,12 @@ async function main() {
     // contenido estricta como la suya: el aviso no puede depender de estilos
     // ni scripts metidos en la página.
     const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'";
-    await ctx.route(/^https:\/\/(mail\.google\.com|outlook\.live\.com)\//, (ruta) => {
+    const locales = /^https:\/\/(mail\.google\.com|outlook\.(?:live\.com|office\.com|office365\.com|cloud\.microsoft))\//;
+    const fuera = [];
+    ctx.on("request", (r) => {
+      if (!/^(chrome-extension|data|blob|about):/.test(r.url()) && !locales.test(r.url())) fuera.push(r.url());
+    });
+    await ctx.route(locales, (ruta) => {
       const u = new URL(ruta.request().url());
       const archivo = path.join(PAGINAS, path.basename(u.pathname));
       if (!fs.existsSync(archivo)) return ruta.fulfill({ status: 404, body: "" });
@@ -142,6 +149,8 @@ async function main() {
     const registrados = await sw.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).map((s) => ({ id: s.id, js: s.js })));
     const correo = registrados.find((s) => s.id === "correo");
     comprobar(!!correo && correo.js.join() === "textos.js,dibujos.js,correo/datos.js,correo/motor.js,correo/correo.js", "el script de Correo seguro queda registrado con sus cinco archivos");
+
+    await require("./correo-dinamico.js")({ ctx, panel, comprobar, vigilar, mundoAislado, enAviso });
 
     // --- Gmail: correo peligroso -------------------------------------------
     {
@@ -392,8 +401,6 @@ async function main() {
     const zlib = require("node:zlib");
     const crypto = require("node:crypto");
     // Nada de lo que hacen estas páginas puede salir de la extensión.
-    const fuera = [];
-    ctx.on("request", (r) => { if (!/^(chrome-extension|data|blob|about):/.test(r.url()) && !/^https:\/\/(mail\.google\.com|outlook\.live\.com)\//.test(r.url())) fuera.push(r.url()); });
     const guardar = (valores) => sw.evaluate((v) => chrome.storage.local.set(v), valores);
     const sombra = (page, sel) => page.evaluate((s) => { const h = document.querySelector(s); return h ? chrome.dom.openOrClosedShadowRoot(h).textContent.replace(/\s+/g, " ").trim() : null; }, sel);
     const pulsarEnSombra = (page, sel, nombre) => page.evaluate(([s, n]) => {
@@ -882,4 +889,5 @@ async function main() {
   else console.log("\nTodo en orden.");
 }
 
-main().catch((e) => { console.error(e); process.exitCode = 1; });
+module.exports = { enAviso };
+if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });

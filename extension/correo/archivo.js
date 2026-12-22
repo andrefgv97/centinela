@@ -3,7 +3,7 @@
 // del revisor: qué es en realidad (por sus primeros bytes, no por su nombre) y
 // qué lleva que pueda ejecutar código o engañar. Trabaja en memoria, en la
 // propia pestaña: no sube el archivo, no lo ejecuta y no escribe nada en disco.
-// No es un antivirus: no tiene firmas de virus. Ver AUDITORIA.md.
+// El cotejo con firmas está separado en antivirus.js.
 (() => {
   "use strict";
   const C = globalThis.CentinelaCorreo || null;
@@ -34,7 +34,7 @@
   // Descomprime en memoria con el descompresor del navegador, con un tope de
   // tamaño para que una «bomba» no agote la memoria. Si los datos están cortados
   // devuelve lo que haya salido hasta el fallo.
-  async function inflar(datos, formato, tope) {
+  async function inflar(datos, formato, tope, estricto = false) {
     if (typeof DecompressionStream !== "function" || !datos.length) return null;
     const trozos = [];
     let total = 0;
@@ -45,9 +45,13 @@
         if (done) break;
         trozos.push(value);
         total += value.length;
-        if (total >= tope) { lector.cancel().catch(() => {}); break; }
+        if (total >= tope) {
+          lector.cancel().catch(() => {});
+          if (estricto) return null;
+          break;
+        }
       }
-    } catch { /* datos cortados o dañados: vale lo que haya salido */ }
+    } catch { if (estricto) return null; /* la revisión estructural admite fragmentos */ }
     if (!total) return null;
     const r = new Uint8Array(Math.min(total, tope));
     let o = 0;
@@ -172,8 +176,8 @@
     const m4 = u32be(b, 0);
     if (m4 === 0xfeedface || m4 === 0xfeedfacf || m4 === 0xcefaedfe || m4 === 0xcffaedfe) return { id: "macho" };
     if (m4 === 0xcafebabe) return { id: u32be(b, 4) < 40 ? "macho" : "java-class" };
-    if (aTexto(b, 0, 1024).includes("%PDF-")) return { id: "pdf" };
     if (cab.startsWith("PK\u0003\u0004") || cab.startsWith("PK\u0005\u0006") || cab.startsWith("PK\u0007\u0008")) return { id: "zip" };
+    if (aTexto(b, 0, 1024).includes("%PDF-")) return { id: "pdf" };
     if (firma(b, OLE)) return { id: "ole" };
     if (/^\{\\rt/.test(cab)) return { id: "rtf", texto: comoTexto(b) ?? aTexto(b, 0, 2 << 20) };
     if (firma(b, ONENOTE)) return { id: "onenote" };
@@ -245,17 +249,51 @@
     return { entradas, total, completo, antepuesto: desfase > 0 };
   }
 
-  async function leerEntrada(b, e, tope) {
+  async function leerEntrada(b, e, tope, estricto = false) {
     if (!e || e.cifrado || e.carpeta) return null;
     const o = e.local;
     if (o + 30 > b.length || u32(b, o) !== 0x04034b50) return null;
     const ini = o + 30 + u16(b, o + 26) + u16(b, o + 28);
+    if (estricto && (ini + e.comp > b.length || (u16(b, o + 6) & 1) || u16(b, o + 8) !== e.metodo)) return null;
     const fin = Math.min(b.length, ini + e.comp);
     if (ini >= fin) return null;
     const datos = b.subarray(ini, fin);
     if (e.metodo === 0) return datos.subarray(0, tope);
-    if (e.metodo === 8) return inflar(datos, "deflate-raw", tope);
+    if (e.metodo === 8) return inflar(datos, "deflate-raw", tope, estricto);
     return null;
+  }
+
+  // Primer nivel solamente. Se descuenta el tamaño declarado antes de leer,
+  // incluso ante errores, y no se acepta el hash de una salida truncada.
+  async function revisarMiembros(b, comprobar, signal) {
+    const zip = leerZip(b);
+    if (!zip) return { revisados: 0, incompleto: true };
+    let cupo = 16 << 20, comprimidos = 20 << 20, intentos = 0, revisados = 0;
+    let incompleto = !zip.completo || zip.total !== zip.entradas.length;
+    for (const e of zip.entradas) {
+      signal?.throwIfAborted();
+      if (e.carpeta && !e.tam) continue;
+      if (++intentos > 64) { incompleto = true; break; }
+      if (e.cifrado || e.carpeta || e.tam > (8 << 20) || e.tam > cupo || e.comp > (10 << 20) || e.comp > comprimidos) {
+        incompleto = true;
+        continue;
+      }
+      if (!e.tam && !e.comp) continue;
+      cupo -= e.tam;
+      comprimidos -= e.comp;
+      const bytes = await leerEntrada(b, e, e.tam + 1, true);
+      if (!bytes || bytes.length !== e.tam) { incompleto = true; continue; }
+      await comprobar(bytes, recortar(limpiar(e.nombre), 100));
+      revisados++;
+    }
+    return { revisados, incompleto };
+  }
+
+  function esPrueba(b) {
+    if (b.length < 68 || b.length > 128) return false;
+    const inicio = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$";
+    return aTexto(b, 0, 68) === inicio + "EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*" &&
+      /^[ \t\r\n\x1a]*$/.test(aTexto(b, 68));
   }
 
   const EXT_MACROS = new Set(lista("docm dotm xlsm xltm xlam xlsb pptm potm ppam ppsm sldm"));
@@ -707,7 +745,7 @@
       if (!esTexto && ["documento", "imagen", "media", "fuente"].includes(familia) && S.indexOf("This program cannot be run in DOS mode", 64) > 0) {
         poner("archivo-programa-dentro", "alta", 0.6);
       }
-      if (b.length <= 128 && (esTexto ? tipo.texto : S).includes("EICAR-STANDARD-ANTIVIRUS-TEST-FILE")) poner("archivo-eicar", "info", 0);
+      if (!parcial && esPrueba(b)) poner("archivo-eicar", "info", 0);
     });
 
     await seguro(async () => revisarEnlaces(urls, res.contexto, res, poner));
@@ -731,5 +769,5 @@
     return res;
   }
 
-  globalThis.CentinelaArchivo = Object.freeze({ analizarArchivo, tipoReal, veredicto, LIMITE, CABEZA });
+  globalThis.CentinelaArchivo = Object.freeze({ analizarArchivo, tipoReal, veredicto, revisarMiembros, esPrueba, LIMITE, CABEZA });
 })();

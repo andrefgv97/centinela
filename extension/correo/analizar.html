@@ -30,7 +30,17 @@
     <h1 data-t="archivo.titulo"></h1>
     <p class="lema" data-t="archivo.lema"></p>
     <p data-t="archivo.intro"></p>
-    <p class="honesto hoja" data-t="archivo.honesto"></p>
+    <div class="honesto hoja">
+      <h2 data-t="av.titulo"></h2>
+      <strong id="base-av"></strong>
+      <p data-t="av.resumen"></p>
+      <details>
+        <summary data-t="av.ayuda"></summary>
+        <p data-t="av.pasos"></p>
+        <code id="id-extension" translate="no"></code>
+        <button id="revocar" type="button" class="enlace" data-t="av.quitar" hidden></button>
+      </details>
+    </div>
   </section>
   <section aria-labelledby="t-soltar">
     <div class="zona" id="zona">
@@ -53,6 +63,8 @@
 <script src="datos.js"></script>
 <script src="motor.js"></script>
 <script src="archivo.js"></script>
+<script src="firmas.js"></script>
+<script src="antivirus.js"></script>
 <script src="analizar.js"></script>
 </body>
 </html>

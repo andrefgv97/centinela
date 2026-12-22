@@ -18,7 +18,6 @@
   if (!C || !X || !P) return;
 
   const GMAIL = DEMO || location.hostname === "mail.google.com";
-  const RE_CORREO = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
   const RE_ARCHIVO = /^[^\\/:*?"<>|\r\n]{1,200}\.[a-z0-9]{1,12}$/i;
   const ORDEN_NIVEL = ["sin-alertas", "precaucion", "sospechoso", "peligroso"];
   const visible = (el) => el.isConnected && el.getClientRects().length > 0;
@@ -31,7 +30,9 @@
   let L = X.crear(X.resolver("auto"));
   let confiables = new Set();
   let avisarLimpios = true;
+  let activo = DEMO || !almacen;
   function aplicarAjustes(v) {
+    if (!DEMO && "correo" in v) activar(v.correo === true);
     if ("idioma" in v) L = X.crear(X.resolver(v.idioma));
     if ("correoConfiables" in v && !DEMO) confiables = new Set((Array.isArray(v.correoConfiables) ? v.correoConfiables : []).filter((x) => typeof x === "string"));
     if ("correoLimpios" in v && !DEMO) avisarLimpios = v.correoLimpios !== false;
@@ -51,7 +52,7 @@
     const r = [];
     for (const cont of document.querySelectorAll("div.adn")) {
       if (DEMO && cont.hasAttribute("data-centinela-espera")) continue;
-      const cuerpos = [...cont.querySelectorAll("div.a3s")].filter(visible);
+      const cuerpos = [...cont.querySelectorAll("div.a3s")].filter((b) => visible(b) && !b.isContentEditable);
       if (!cuerpos.length) continue;
       const rem = cont.querySelector(".gD[email]") || cont.querySelector("span[email]");
       const adjuntos = new Set();
@@ -60,8 +61,11 @@
         if (partes.length > 2 && partes[1]) adjuntos.add(partes[1]);
       }
       for (const el of cont.querySelectorAll(".aV3, .aQA span[title]")) {
-        const n = (el.textContent || el.getAttribute("title") || "").trim();
-        if (RE_ARCHIVO.test(n)) adjuntos.add(n);
+        // Gmail puede recortar el nombre visible y conservarlo completo en title.
+        for (const valor of [el.textContent, el.getAttribute("title")]) {
+          const n = (valor || "").trim();
+          if (RE_ARCHIVO.test(n)) adjuntos.add(n);
+        }
       }
       const otros = [...cont.querySelectorAll("[email]")].slice(0, 60).map((el) => el.getAttribute("email") || "");
       r.push({
@@ -90,16 +94,16 @@
     for (const el of cont.querySelectorAll("[title], [aria-label]")) {
       if (!fuera(el)) continue;
       const v = `${el.getAttribute("title") || ""} ${el.getAttribute("aria-label") || ""}`;
-      const m = RE_CORREO.exec(v);
-      if (m) return { nombre: (el.textContent || v).replace(m[0], "").replace(/[<>]/g, "").trim(), correo: m[0] };
+      const correo = C.extraerCorreo(v);
+      if (correo) return { nombre: (el.textContent || v).replace(correo, "").replace(/[<>]/g, "").trim(), correo };
     }
     const caminante = document.createTreeWalker(cont, NodeFilter.SHOW_TEXT);
     for (let n = caminante.nextNode(), i = 0; n && i < 400; n = caminante.nextNode(), i++) {
       if (!fuera(n.parentElement)) continue;
-      const m = /<\s*([^<>\s]+@[^<>\s]+)\s*>/.exec(n.data) || RE_CORREO.exec(n.data);
-      if (m) {
-        const correo = m[1] || m[0];
-        const nombre = (n.parentElement.parentElement?.textContent || "").replace(m[0], "").replace(/[<>]/g, "").trim();
+      const m = /<\s*([^<>\s]+@[^<>\s]+)\s*>/.exec(n.data);
+      const correo = m?.[1] || C.extraerCorreo(n.data);
+      if (correo) {
+        const nombre = (n.parentElement.parentElement?.textContent || "").replace(m?.[0] || correo, "").replace(/[<>]/g, "").trim();
         return { nombre: nombre.slice(0, 120), correo };
       }
     }
@@ -111,7 +115,9 @@
     for (const el of cont.querySelectorAll('[role="option"], [role="listitem"], [role="button"], [download], [title]')) {
       if (cuerpo.contains(el)) continue;
       for (const v of [el.getAttribute("title"), el.getAttribute("aria-label"), el.getAttribute("download")]) {
-        const n = (v || "").split(/\n| \u2013 | - |,/)[0].trim();
+        const nombre = (v || "").trim();
+        // El propio archivo puede llamarse «Pedido - enero.pdf.exe».
+        const n = RE_ARCHIVO.test(nombre) ? nombre : nombre.split(/\n| \u2013 | - |,/)[0].trim();
         if (n && !n.includes("@") && !/^https?:/i.test(n) && RE_ARCHIVO.test(n) && !/^www\./i.test(n)) r.add(n);
       }
       if (r.size > 30) break;
@@ -122,7 +128,7 @@
   function mensajesOutlook() {
     const r = [];
     for (const cuerpo of document.querySelectorAll(SEL_CUERPO_OUTLOOK)) {
-      if (!visible(cuerpo) || cuerpo.closest("[contenteditable='true']")) continue;
+      if (!visible(cuerpo) || cuerpo.isContentEditable) continue;
       let cont = cuerpo.parentElement, rem = { nombre: "", correo: "" };
       for (let i = 0; cont && i < 10; i++, cont = cont.parentElement) {
         rem = remitenteEn(cont, cuerpo);
@@ -144,15 +150,14 @@
     if (!GMAIL) return null;
     if (document.title !== tituloVisto) {
       tituloVisto = document.title;
-      propio = RE_CORREO.exec(tituloVisto)?.[0].toLowerCase() || propio;
+      propio = C.extraerCorreo(tituloVisto).toLowerCase() || propio;
     }
     return propio;
   }
 
   // ------------------------------------------------------------- análisis
-  const resultados = new WeakMap(); // clave del mensaje -> { firma, res }
-  const riesgoDe = new WeakMap();   // enlace -> lo que el motor dijo de él
-  const revisados = new WeakSet();  // enlaces que el motor ya ha mirado
+  let riesgoDe = new Map(); // solo enlaces marcados en los mensajes aún abiertos
+  let revision = 0;
   const SEL_CUERPO = "div.a3s, " + SEL_CUERPO_OUTLOOK;
 
   function marcar(a, x) {
@@ -165,7 +170,7 @@
         if (a.getAttribute("aria-description") !== d) a.setAttribute("aria-description", d);
         if (!a.hasAttribute("data-centinela-desc")) a.setAttribute("data-centinela-desc", "");
       }
-    } else if (a.hasAttribute("data-centinela-riesgo")) {
+    } else {
       riesgoDe.delete(a);
       a.removeAttribute("data-centinela-riesgo");
       if (a.hasAttribute("data-centinela-desc")) { a.removeAttribute("aria-description"); a.removeAttribute("data-centinela-desc"); }
@@ -173,14 +178,15 @@
   }
 
   // `previos`: direcciones de los mensajes anteriores de la misma conversación.
-  function analizar(m, previos) {
+  function analizar(m, previos, pulsado) {
     const enlaces = [];
+    const leerEnlace = (a) => ({ href: typeof a.href === "string" ? a.href : a.getAttribute("href") || "", texto: corto(a.textContent) });
     let cuerpo = "", imagenes = 0, formularios = 0, claves = 0;
     for (const b of m.cuerpos) {
       cuerpo += textoDe(b).slice(0, 60000) + "\n";
       for (const a of b.querySelectorAll("a[href]")) {
         if (enlaces.length >= 300) break;
-        enlaces.push({ href: a.href || a.getAttribute("href") || "", texto: corto(a.textContent), el: a });
+        enlaces.push({ ...leerEnlace(a), el: a });
       }
       for (const img of b.querySelectorAll("img")) if ((img.naturalWidth || img.width) >= 80) imagenes++;
       formularios += b.querySelectorAll("form").length;
@@ -192,19 +198,30 @@
     // Con quién comparar el dominio del remitente: quienes ya estaban en la
     // conversación, los destinatarios de este mensaje y tus remitentes de confianza.
     const conocidos = [...new Set([...previos, ...m.otros, ...confiables].map((x) => String(x).trim().toLowerCase()))].filter((x) => x && x !== correo);
-    const firma = [correo, m.remitente.nombre, m.asunto, cuerpo.length, enlaces.length, enlaces.slice(0, 40).map((e) => e.href).join(" "),
-      m.adjuntos.join("/"), confiable, mio, imagenes, formularios, claves, conocidos.length, conocidos.slice(0, 40).join(",")].join("|");
-    const previo = resultados.get(m.clave);
-    let res = previo && previo.firma === firma ? previo.res : null;
-    if (!res) {
-      res = C.analizarCorreo({
-        remitente: m.remitente, asunto: m.asunto, cuerpo, enlaces, adjuntos: m.adjuntos, imagenes,
-        formularios: { total: formularios, clave: claves }, propio: mio, confiable, conocidos,
-      });
-      resultados.set(m.clave, { firma, res });
+    const datos = {
+      remitente: m.remitente, asunto: m.asunto, cuerpo, adjuntos: m.adjuntos, imagenes,
+      formularios: { total: formularios, clave: claves }, propio: mio, confiable, conocidos,
+    };
+    // Los lectores reutilizan el DOM. El tamaño del texto o los primeros enlaces
+    // no bastan para determinar si sigue siendo el mismo mensaje.
+    const v = vistaDe(m);
+    const firma = JSON.stringify([datos, enlaces.map((e) => [e.href, e.texto])]);
+    if (firma !== v.firmaCorreo) {
+      v.res = C.analizarCorreo({ ...datos, enlaces });
+      v.firmaCorreo = firma;
+      v.revision = ++revision;
+      // Una confirmación de confianza o un aviso cerrado son del mensaje anterior.
+      v.estado = { abierto: 0, pregunta: false, nuevo: true, oculta: false };
     }
+    const res = v.res;
     const porClave = new Map(res.enlacesRiesgo.map((x) => [x.href + "\u0000" + x.texto, x]));
-    for (const e of enlaces) { revisados.add(e.el); marcar(e.el, porClave.get(e.href + "\u0000" + e.texto)); }
+    for (const e of enlaces) marcar(e.el, porClave.get(e.href + "\u0000" + e.texto));
+    // Conservamos el límite de 300 por lectura. Si el usuario pulsa otro enlace,
+    // lo revisamos aparte con el mismo contexto, sin desplazar los anteriores.
+    if (pulsado && enlaces.length === 300 && !enlaces.some((e) => e.el === pulsado) && m.cuerpos.some((b) => b.contains(pulsado))) {
+      const clic = C.analizarCorreo({ ...datos, enlaces: [leerEnlace(pulsado)] });
+      marcar(pulsado, clic.enlacesRiesgo[0]);
+    }
     return res;
   }
 
@@ -551,18 +568,17 @@
   }
 
   // ------------------------------------------------- dónde va cada ficha
-  const vistas = new WeakMap(); // clave del mensaje -> { host, raiz, estado, firma, ... }
+  const vistas = new Map(); // se retiran en cada lectura los mensajes que se cerraron
   function vistaDe(m) {
     let v = vistas.get(m.clave);
     if (!v) {
-      v = { host: null, raiz: null, firma: "", flota: !m.ancla, inserciones: 0, ultima: 0, estado: { abierto: 0, pregunta: false, nuevo: true, oculta: false } };
+      v = { host: null, raiz: null, firma: "", flota: !m.ancla, inserciones: 0, ultima: 0 };
       vistas.set(m.clave, v);
     }
     return v;
   }
-  function firmaDe(res, v, oscuro) {
-    return JSON.stringify([res.nivel, res.puntos, res.hallazgos.map((x) => x.id + x.sev + (x.veces || "")), res.confiable, res.puedeConfiar,
-      L.idioma, v.estado.abierto, v.estado.pregunta, oscuro, v.flota]);
+  function firmaDe(v, oscuro) {
+    return JSON.stringify([v.revision, L.idioma, v.estado.abierto, v.estado.pregunta, oscuro, v.flota]);
   }
   const seMuestra = (res) => res.nivel !== "sin-alertas" || avisarLimpios || res.confiable;
 
@@ -582,7 +598,7 @@
     }
     if (res.nivel === "peligroso" && v.estado.nuevo) v.estado.abierto = 1;
     const oscuro = esOscuro(m.ancla);
-    const firma = firmaDe(res, v, oscuro);
+    const firma = firmaDe(v, oscuro);
     if (firma !== v.firma) {
       v.firma = firma;
       v.raiz.replaceChildren(construirFicha(m, res, v, oscuro));
@@ -597,14 +613,14 @@
   let flotante = null, firmaFlotante = "";
   function pintarFlotante(lista) {
     const visibles = lista.filter((x) => seMuestra(x.res) && !vistaDe(x.m).estado.oculta);
-    if (!visibles.length) { flotante?.host.remove(); firmaFlotante = ""; return; }
+    if (!visibles.length) { flotante?.host.remove(); flotante = null; firmaFlotante = ""; return; }
     const peor = visibles.reduce((p, x) => (ORDEN_NIVEL.indexOf(x.res.nivel) > ORDEN_NIVEL.indexOf(p.res.nivel) ? x : p));
     const v = vistaDe(peor.m);
     if (!flotante) flotante = nuevoHost("centinela-ficha", "data-flota");
     if (!flotante.host.isConnected) raizDoc.append(flotante.host);
     if (peor.res.nivel === "peligroso" && v.estado.nuevo) v.estado.abierto = 1;
     const oscuro = esOscuro(peor.m.cuerpos[0]);
-    const firma = firmaDe(peor.res, v, oscuro) + (peor.m.remitente.correo || "");
+    const firma = firmaDe(v, oscuro);
     if (firma !== firmaFlotante) {
       firmaFlotante = firma;
       flotante.raiz.replaceChildren(construirFicha(peor.m, peor.res, v, oscuro));
@@ -664,7 +680,7 @@
       botones));
     raiz.append(dlg);
     raizDoc.append(host);
-    altoAbierto = { host, dlg };
+    altoAbierto = { host, dlg, enlace, href: enlace.getAttribute("href") };
     dlg.addEventListener("cancel", (e) => { e.preventDefault(); cerrarAlto(); });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) cerrarAlto(); });
     try { dlg.showModal(); } catch { dlg.setAttribute("open", ""); }
@@ -674,12 +690,14 @@
 
   // Frena los clics en enlaces graves y pide confirmación.
   function alClic(e) {
+    if (!activo) return;
     if (e.type === "auxclick" ? e.button !== 1 : e.button !== 0) return;
     const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    // Un enlace del correo que aún no se ha revisado (el mensaje acaba de
-    // abrirse o de cambiar) se revisa ahora, antes de dejar pasar el clic.
-    if (!revisados.has(a) && a.closest(SEL_CUERPO)) { clearTimeout(pendiente); escanear(); }
+    if (!a || !a.closest(SEL_CUERPO)) return;
+    // Puede cambiar el destino de un nodo ya revisado justo antes del clic.
+    // El observador aún no se habrá ejecutado. Releemos los datos actuales.
+    clearTimeout(pendiente);
+    escanear(a);
     const x = riesgoDe.get(a);
     if (!x || (x.sev !== "critica" && x.sev !== "alta")) return;
     e.preventDefault();
@@ -712,7 +730,7 @@
     caja.style.left = izq + "px";
     caja.style.top = arriba + "px";
   }
-  const enlaceDe = (e) => (e.target instanceof Element ? e.target.closest("a[data-centinela-riesgo]") : null);
+  const enlaceDe = (e) => (activo && e.target instanceof Element ? e.target.closest("a[data-centinela-riesgo]") : null);
   document.addEventListener("mouseover", (e) => { const a = enlaceDe(e); if (a) mostrarPista(a); else if (enlacePista) ocultarPista(); }, true);
   document.addEventListener("focusin", (e) => { const a = enlaceDe(e); if (a) mostrarPista(a); else if (enlacePista) ocultarPista(); }, true);
   document.addEventListener("scroll", () => { if (enlacePista) ocultarPista(); }, true);
@@ -720,40 +738,70 @@
 
   // ------------------------------------------------------------ ciclo
   let pendiente = 0;
-  function escanear() {
+  function escanear(pulsado = null) {
     pendiente = 0;
     let mensajes = [];
-    try { mensajes = GMAIL ? mensajesGmail() : mensajesOutlook(); } catch (err) { depurar(err); }
+    if (activo) {
+      try { mensajes = GMAIL ? mensajesGmail() : mensajesOutlook(); } catch (err) { depurar(err); }
+    }
+    const anteriores = riesgoDe, abiertos = new Set(mensajes.map((m) => m.clave));
+    riesgoDe = new Map();
+    for (const [clave, v] of vistas) {
+      if (!abiertos.has(clave)) { v.host?.remove(); vistas.delete(clave); }
+    }
     const flotantes = [], previos = [];
     for (const m of mensajes) {
       try {
-        const res = analizar(m, previos);
+        const res = analizar(m, previos, pulsado);
         if (!pintarEnLinea(m, res)) flotantes.push({ m, res });
       } catch (err) { depurar(err); }
       if (m.remitente.correo) previos.push(m.remitente.correo);
     }
+    for (const a of anteriores.keys()) if (!riesgoDe.has(a)) marcar(a, null);
+    if (enlacePista && riesgoDe.get(enlacePista) !== anteriores.get(enlacePista)) ocultarPista();
+    if (altoAbierto && (!activo || !visible(altoAbierto.enlace) || altoAbierto.enlace.getAttribute("href") !== altoAbierto.href)) cerrarAlto();
     try { pintarFlotante(flotantes); } catch (err) { depurar(err); }
     if (DEMO) document.dispatchEvent(new CustomEvent("centinela-listo"));
   }
   function programar(espera = 600) {
+    if (!activo) return;
     if (pendiente) { if (espera) return; clearTimeout(pendiente); }
     pendiente = setTimeout(escanear, espera);
   }
   const esNuestro = (n) => n instanceof Element && /^CENTINELA-/.test(n.tagName);
-  new MutationObserver((cambios) => {
+  const observador = new MutationObserver((cambios) => {
     // Lo que nosotros mismos ponemos o quitamos no cuenta como cambio del correo.
-    const ajeno = cambios.some((c) => !esNuestro(c.target) && ![...c.addedNodes, ...c.removedNodes].every(esNuestro));
+    const ajeno = cambios.some((c) => !esNuestro(c.target) &&
+      (c.type !== "childList" || ![...c.addedNodes, ...c.removedNodes].every(esNuestro)));
     if (ajeno) programar();
-  }).observe(raizDoc, { childList: true, subtree: true });
+  });
+  function activar(si) {
+    activo = si;
+    if (!si) {
+      observador.disconnect();
+      clearTimeout(pendiente);
+      escanear(); // retirar fichas, marcas y diálogos sin leer mensajes
+      tituloVisto = propio = null;
+      pista = null;
+      return;
+    }
+    observador.observe(raizDoc, {
+      childList: true, subtree: true, characterData: true,
+      attributeFilter: ["href", "email", "name", "download_url", "download", "title", "aria-label", "role",
+        "hidden", "class", "style", "contenteditable", "type", "width"],
+    });
+  }
+  if (activo) activar(true);
   addEventListener("hashchange", () => programar());
   if (DEMO) document.addEventListener("centinela-revisar", () => programar(0));
 
   if (almacen) {
-    almacen.get(["idioma", "correoConfiables", "correoLimpios"]).then((v) => { aplicarAjustes(v || {}); programar(0); }).catch((err) => { depurar(err); programar(0); });
+    const ajustes = ["correo", "idioma", "correoConfiables", "correoLimpios"];
+    almacen.get(ajustes).then((v) => { aplicarAjustes(v || {}); programar(0); }).catch((err) => { depurar(err); programar(0); });
     chrome.storage.onChanged.addListener((cambios, zona) => {
       if (zona !== "local") return;
       const v = {};
-      for (const k of ["idioma", "correoConfiables", "correoLimpios"]) if (k in cambios) v[k] = cambios[k].newValue;
+      for (const k of ajustes) if (k in cambios) v[k] = cambios[k].newValue;
       if (!Object.keys(v).length) return;
       aplicarAjustes(v);
       programar(0);

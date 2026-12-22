@@ -1,6 +1,6 @@
 # Informe de auditoría
 
-Primera auditoría: 8 de diciembre de 2026 (v1.0.0). Última revisión: 17 de diciembre de 2026 (v1.3.0).
+Primera auditoría: 8 de diciembre de 2026 (v1.0.0). Revisión de correo y antivirus del 22 de diciembre de 2026 (v1.4.0).
 
 ## 1. Qué recursos externos se usan
 
@@ -11,6 +11,8 @@ Primera auditoría: 8 de diciembre de 2026 (v1.0.0). Última revisión: 17 de di
 | Atkinson Hyperlegible Next | github.com/google/fonts, `ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext[wght].ttf` | Tipografía (datos, sin código) | Texto de las páginas de la extensión |
 | Atkinson Hyperlegible Mono | mismo repositorio, `ofl/atkinsonhyperlegiblemono/AtkinsonHyperlegibleMono[wght].ttf` | Tipografía | Direcciones, nombres de archivo y huellas |
 | Big Shoulders Stencil | mismo repositorio, `ofl/bigshouldersstencil/BigShouldersStencil[opsz,wght].ttf` | Tipografía | Títulos y sellos |
+| Huellas de muestras | [ESET, revisión del 15 de diciembre de 2026](https://github.com/eset/malware-ioc/tree/b32ec0c4fba9c45421d72749fe09ae8b703d318f) | 6 162 SHA-256 distintos, BSD de dos cláusulas | Antivirus incluido |
+| ClamAV | [Motor externo opcional](https://docs.clamav.net/manual/Usage/Scanning.html) instalado por el usuario | Programa local con sus propias firmas | Segunda opinión bajo demanda |
 
 Huellas SHA-256 de las copias auditadas de las listas (en `listas/SHA256SUMS`):
 
@@ -29,7 +31,7 @@ Tipografías: descargadas de la revisión `214da10a99e5a6d390cb7465c4bd217f4d3f4
 
 Una prueba (`pruebas/empaquetado.test.js`) comprueba estas huellas antes de cada release: si alguien cambia un archivo de tipografía, la publicación se detiene.
 
-No se usa código de terceros. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. No hay dependencias, bibliotecas ni paso de compilación con paquetes externos. La mascota (el centinela, un autómata de latón con un farol por cabeza), la señal de alto de los iconos, la filigrana del fondo, la fibra del papel y la tinta de los sellos son dibujos propios, hechos con código: `extension/dibujos.js`, tres archivos SVG en `extension/imagenes/` que no cargan nada de fuera y `herramientas/iconos.js`, que dibuja los cuatro iconos.
+La extensión empaquetada no incluye código de terceros. El conector opcional invoca una instalación externa de ClamAV. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. La revisión incluida no requiere bibliotecas externas. El conector usa la biblioteca estándar de Python. La mascota (el centinela, un autómata de latón con un farol por cabeza), la señal de alto de los iconos, la filigrana del fondo, la fibra del papel y la tinta de los sellos son dibujos propios, hechos con código: `extension/dibujos.js`, tres archivos SVG en `extension/imagenes/` que no cargan nada de fuera y `herramientas/iconos.js`, que dibuja los cuatro iconos.
 
 ## 2. Auditoría de las listas
 
@@ -69,13 +71,13 @@ Una tipografía es un archivo de datos, pero la interpreta el navegador, así qu
 
 - Ninguna llamada de red: no hay `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` ni URLs remotas. Se comprueba con una búsqueda en todo `extension/` antes de cada release, y la misma búsqueda forma parte de las pruebas.
 - Sin `eval`, `new Function` ni código remoto. La política de seguridad del manifiesto lo prohíbe explícitamente (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`), así que aunque alguien añadiera una llamada de red, el navegador la bloquearía en las páginas de la extensión. Esas páginas no llevan código ni estilos en línea.
-- `declarativeNetRequest` hace que sea el navegador quien filtra: el código de la extensión nunca ve tus URLs ni el contenido de las páginas.
+- `declarativeNetRequest` hace que sea el navegador quien filtra: el módulo de bloqueo de red no inspecciona el contenido de las peticiones.
 - `activeTab` solo da acceso a la dirección de la pestaña actual cuando abres el panel, para el botón "Pausar en este sitio".
 - No hay permiso `tabs`, ni `history`, ni `cookies`, ni `webRequest`, ni `clipboardRead`.
 - Los permisos de sitios son todos opcionales y se piden al encender cada módulo: todos los sitios para "Ocultar huecos" (inyecta un archivo CSS, no JavaScript), YouTube para su módulo, y Gmail y Outlook web para Correo seguro.
 - El paquete lleva solo archivos que se pueden leer y revisar. Las versiones 1.0.0 y 1.1.0 llevaban además `_metadata/`: dos índices binarios de las reglas que Chrome genera él solo al cargar la extensión y que se colaron en el repositorio al probar la 1.0.0. Se quitaron en la 1.3.0. Al cargar la extensión, Chrome los crea de nuevo a partir de `reglas/*.json`, que es lo que se audita; se comprobó cargándola desde una carpeta limpia (los índices que generó eran idénticos, byte a byte, a los que había).
 
-Qué se guarda, y dónde. Todo queda en el navegador (`chrome.storage.local` y las reglas dinámicas); nada se sincroniza ni se envía:
+La extensión guarda preferencias y reglas en el navegador. La instalación opcional del conector guarda su configuración aparte.
 
 | Dato | Contenido |
 |---|---|
@@ -87,7 +89,7 @@ Qué se guarda, y dónde. Todo queda en el navegador (`chrome.storage.local` y l
 | `correoConfiables` | Las direcciones de correo en las que dijiste confiar (500 como mucho) |
 | `localStorage` de las páginas de la extensión | Una copia del idioma y de los ajustes, para pintar a la primera sin parpadeo |
 
-La lista de remitentes de confianza es el único dato personal que Centinela guarda. Se vacía desde el panel. El contenido de los correos y de los archivos revisados no se guarda nunca. El botón «Copiar la huella» del revisor escribe en el portapapeles cuando lo pulsas; Centinela no lo lee en ningún caso.
+La lista de remitentes de confianza es el único dato personal que Centinela guarda. Se vacía desde el panel. La extensión no guarda el contenido de los correos ni de los adjuntos. Al pedir una revisión adicional, ClamAV puede usar archivos temporales locales. El botón «Copiar la huella» del revisor escribe en el portapapeles cuando lo pulsas; Centinela no lo lee en ningún caso.
 
 ### Módulo de YouTube (v1.1.0)
 
@@ -149,13 +151,13 @@ Errores de la demo corregidos en la v1.2.0 (cada uno tiene su prueba en `pruebas
 
 **El revisor de archivos** (`extension/correo/archivo.js`).
 
-- Lee el archivo que tú eliges o sueltas en su página, en memoria y dentro de esa pestaña. No lo sube, no lo ejecuta, no lo guarda y no escribe nada en disco. La política de la página (`connect-src 'none'`) impide además cualquier envío.
+- Lee el archivo que tú eliges o sueltas en su página, en memoria y dentro de esa pestaña. No lo sube, no lo ejecuta, no lo guarda y no escribe nada en disco. La política de la página bloquea las conexiones web. La mensajería nativa opcional de la v1.4.0 es un canal local distinto.
 - Identifica el tipo por los primeros bytes y mira la estructura: programas de Windows, macOS y Linux, ZIP (por dentro), documentos de Office modernos y antiguos, PDF, RTF, páginas HTML y SVG, accesos directos, scripts e imágenes de disco.
 - Al descomprimir para mirar por dentro hay topes de tamaño, para que un archivo preparado para agotar la memoria (una «bomba») no lo consiga. De los archivos de más de 64 MB solo se lee el primer megabyte, y no se calcula su huella.
 - El contenido del archivo se enseña como texto. Los enlaces que lleva dentro no se pueden pulsar.
 - Calcula la huella SHA-256 con la función del navegador. Buscarla en un antivirus en línea es decisión tuya y lo haces tú: Centinela no la envía.
 - Los tres archivos de mentira para probar se fabrican en la pestaña y son inofensivos: una cabecera de programa de 1 KB sin programa detrás, una página con un formulario que apunta a una dirección reservada para ejemplos (`203.0.113.9`) y un ZIP con un archivo de texto. La página no los abre ni los descarga.
-- **No es un antivirus.** No tiene firmas de virus ni ejecuta el archivo para ver qué hace. Avisa de lo que puede ejecutar código o engañar; un archivo sin avisos puede seguir siendo peligroso. La página lo dice arriba, antes de que sueltes nada.
+- En la 1.3.0 se analizaba la estructura del archivo y se reconocía un marcador de pruebas. La 1.4.0 añade el cotejo de firmas y ClamAV opcional.
 
 **Las páginas de la extensión** (panel, revisor y práctica).
 
@@ -193,6 +195,22 @@ Módulo Correo seguro (v1.3.0):
 - `node --test pruebas/*.test.js`: 58 pruebas. Cubren el motor (27), el corpus de correos (4), el revisor de archivos (11), los textos en los dos idiomas (6), los correos de la práctica (4) y el empaquetado (6: ni red ni `eval`, permisos mínimos, páginas sin código en línea, recursos que existen, tipografías intactas). Se ejecutan también antes de cada release.
 - `node pruebas/e2e/navegador.js`: 140 comprobaciones en un Chromium real con la extensión cargada, sobre páginas servidas como `mail.google.com` y `outlook.live.com` con una política de seguridad estricta. El navegador de la prueba tiene la salida a Internet cortada, y la prueba comprueba además que ninguna página de la extensión pide nada de fuera. Cubre el aviso (veredicto, par Dice/Es, letras rodeadas, clic frenado con botón izquierdo, rueda y teclado, enlace recién llegado, enlace legítimo intacto, tema oscuro, conversación con un dominio parecido, confiar y dejar de confiar, línea discreta, Outlook con Safe Links), el alto con su barrera (también con movimiento reducido), el panel (cabe en la ventana del icono, que no puede pasar de 800 × 600, también en su caso más alto: con un sitio en pausa y la pregunta de vaciar a la vista), los ajustes, el revisor de archivos, una ronda completa de práctica en los dos idiomas, en escritorio y en celular, y los gestos del centinela en cada pantalla (incluido que se queda quieto al apagar las animaciones). Terminó sin errores ni avisos en la consola.
 - Rendimiento: un boletín de 64.000 caracteres con 300 enlaces se analiza en unos 25 ms en la máquina de pruebas; un correo corriente, en menos de 1 ms.
+
+### Correo seguro y antivirus en la v1.4.0
+
+**Correo.** Se añadió la [comparación reproducible de dos colecciones históricas](PRUEBAS-CORREO.md). Sobre 8 157 mensajes distintos, el umbral «Sospechoso o Peligroso» detectó 3 153 de 4 897 fraudes y marcó 46 de 3 260 legítimos. Se revisaron las negaciones en español e inglés, el contexto de peticiones bancarias, las redirecciones, los dominios internacionales y las extensiones de archivos. Los mensajes y enlaces visibles se vuelven a comprobar cuando cambian. El enlace se revisa de nuevo al pulsar, aunque esté más allá de los primeros 300. Se retiran marcas y avisos al desactivar el módulo.
+
+**Catálogo local.** El generador solo lee las listas llamadas samples.sha256 de la revisión fijada en herramientas/firmas.py. Se validaron 154 listas y se eliminaron duplicados. El resultado ordenado, con un salto de línea entre huellas y sin salto final, tiene SHA-256 2f8ecb78822bb652cd998da234b7b2544df478f8ed6113da6b895ee27da68063. Se comprueba la integridad antes de usarlo y en las pruebas. La licencia se conserva en extension/correo/ESET-LICENSE.txt. Para reproducir el catálogo se puede ejecutar python3 herramientas/firmas.py RUTA_DEL_CLON_LOCAL desde el repositorio. Para renovar la lista, revisa el origen, la licencia, el identificador de la nueva revisión y el resultado antes de actualizar las referencias de pruebas.
+
+**Frontera con el equipo.** La revisión por firmas no necesita permisos nuevos. El permiso opcional nativeMessaging se pide solo desde el revisor, al pulsar el botón de ClamAV. La [mensajería nativa de Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) no queda limitada por la política de red de las páginas. Este código abre únicamente com.centinela.clamav. El instalador restringe el registro a un origen de extensión por navegador y lo comprueba también en el proceso. La confianza en la instalación local de Python y de ClamAV es necesaria.
+
+Se transmite un archivo elegido, en bloques de 192 KiB con acuse de recibo, sin ruta, nombre, mensaje de correo ni credenciales. El proceso comprueba los tamaños, el orden y la huella antes de invocar clamscan por entrada estándar con opciones fijas y sin intérprete de órdenes. ClamAV puede crear temporales en un directorio privado. El análisis tiene límites de tiempo, tamaño y recursión. Errores, cancelaciones, límites notificados y bases ausentes o antiguas generan una revisión incompleta. La página muestra los resultados como texto. Para actualizar firmas de ClamAV se usa [FreshClam](https://docs.clamav.net/manual/Usage/SignatureManagement.html) por separado.
+
+**Pruebas efectivamente realizadas en Linux.**
+
+- Pasaron 93 pruebas de Node.js, incluida la comprobación histórica opcional, y 7 de Python. La prueba de motor utilizó ClamAV 1.4.6 con una base temporal de una firma EICAR, un control de texto y el marcador suelto y comprimido. Se verificó también la comunicación por tuberías desde JavaScript con el conector instalado para una cuenta temporal, una firma de control y un archivo en varios bloques. En esa prueba se simuló el dato de fecha de la base.
+- Pasaron 25 comprobaciones dinámicas en Chrome Headless Shell 151 con DOM de prueba de Gmail y Outlook. También se ejercitó el revisor real en los dos idiomas, con permisos y puerto nativo simulados, comprobando selección, sustitución, cancelación, alertas y ausencia del motor.
+- No se tuvieron que abrir cuentas de correo, descargar malware ni subir documentos. El entorno impidió crear el socket local del perfil completo de Chrome y el servidor de firmas oficiales rechazó la descarga. No se validaron aquí la extensión completa instalada, el diálogo real de permiso y el registro del navegador con ClamAV, una base oficial actualizada ni macOS. Las cifras de las secciones anteriores se refieren a sus versiones respectivas.
 
 ## 5. Cómo repetir la auditoría
 

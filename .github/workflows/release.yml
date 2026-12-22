@@ -50,13 +50,14 @@ jobs:
 
       - name: Probar el motor de Correo seguro
         working-directory: repo
-        run: node --test pruebas/*.test.js
+        run: |
+          node --test pruebas/*.test.js
+          python3 -m unittest discover -s pruebas -p 'test_*.py'
 
       - name: Empaquetar
         working-directory: repo
         run: |
-          cp -r extension "centinela-$TAG"
-          zip -qr "../centinela-$TAG.zip" "centinela-$TAG"
+          sh herramientas/empaquetar.sh ..
           cd .. && sha256sum "centinela-$TAG.zip" > "centinela-$TAG.zip.sha256"
 
       - name: Publicar

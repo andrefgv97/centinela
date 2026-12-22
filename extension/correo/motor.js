@@ -20,7 +20,7 @@
   // y con la puntuación tipográfica (’ “ ” ‑ –) pasada a la del teclado, que es
   // la que usan las reglas: «can’t» y «can't» deben pesar lo mismo.
   const normalizar = (s) =>
-    sinAcentos(quitarInvisibles(s)).toLowerCase()
+    sinAcentos(quitarInvisibles(s).normalize("NFKC")).toLowerCase()
       .replace(/[\u2018\u2019\u201A\u201B\u02BC\u2032\uFF07`\u00B4]/g, "'")
       .replace(/[\u201C\u201D\u201E\u201F\u2033\uFF02]/g, '"')
       .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, "-")
@@ -448,7 +448,8 @@
   // ----------------------------------------------------------------- enlaces
   const EXT_EJECUTABLE_ENLACE = new Set(["exe", "scr", "pif", "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "jse", "wsf", "wsh", "hta",
     "msi", "msix", "msixbundle", "appx", "appxbundle", "appinstaller", "jar", "apk", "xapk", "lnk", "reg", "cpl", "scf", "iso",
-    "vhd", "vhdx", "chm", "library-ms", "search-ms", "settingcontent-ms", "application", "gadget", "msc", "xll", "sct", "wsc", "jnlp"]);
+    "vhd", "vhdx", "chm", "library-ms", "search-ms", "settingcontent-ms", "application", "gadget", "msc", "xll", "sct", "wsc", "jnlp",
+    "dmg", "pkg", "command", "scpt", "applescript", "rdp", "sh", "desktop"]);
   const EXT_COMPRIMIDO = new Set(["zip", "rar", "7z", "gz", "tgz", "tar", "bz2", "xz", "cab", "ace", "arj", "lzh", "uue", "r00", "001", "zipx"]);
   const RUTA_LOGIN = /(?:^|[^a-z])(log[-_]?in|sign[-_]?in|signon|log[-_]?on|verif(?:y|ication|icar|icacion)|secure|account|update|password|passwd|wallet|banca|acceso|validar|validacion|actualizar|confirmar|desbloque|recuperar|restablecer|webscr|auth|sso|credential|unlock|suspend|billing)(?:$|[^a-z])/;
   const TEXTO_ACCION = /(?<![a-z])(inicia(?:r)? sesion|ingres(?:a|ar|e)|acced(?:e|er|a)|verific(?:a|ar|que)|confirm(?:a|ar|e)|actualiz(?:a|ar|e)|desbloque(?:a|ar|e)|reactiv(?:a|ar|e)|restablec(?:e|er|a)|recuper(?:a|ar|e)|valid(?:a|ar|e)|pag(?:a|ar|ue)|sign in|log ?in|verify|confirm|update|unlock|restore|reset|pay now)(?![a-z])/;
@@ -483,22 +484,30 @@
   };
   const aUrl = (s) => { try { return new URL(/^\/\//.test(s) ? "https:" + s : /^www\./i.test(s) ? "https://" + s : s); } catch { return null; } };
 
-  // Destinos que hay dentro de una URL envuelta o de redirección. Se analizan
-  // todos los parámetros candidatos, no solo el primero.
+  // En una envoltura puede haber varios parámetros candidatos, incluso
+  // repetidos. Se consideran hasta tres destinos distintos por salto.
   function desenvolver(u) {
-    const host = u.hostname, ps = parametros(u);
-    const valor = (nombres) => { for (const n of nombres) { const x = ps.find(([k]) => k === n); if (x && x[1]) return x[1]; } return null; };
+    const host = u.hostname.replace(/\.+$/, ""), ps = parametros(u);
+    const candidatos = (e) => {
+      const destinos = new Set();
+      for (const [k, v] of ps) {
+        if (!e.params.includes(k) || !v) continue;
+        let t = v;
+        if (e.proofpointV2) t = decodificar(t.replace(/_/g, "/").replace(/-([0-9A-F]{2})/gi, "%$1"));
+        if (e.base64) t = base64url(t) || t;
+        if (e.bing && /^a1/.test(t)) t = base64url(t.slice(2));
+        if (pareceUrl(t)) destinos.add(t);
+        if (destinos.size === 3) break;
+      }
+      return [...destinos];
+    };
     for (const e of ENVOLTURAS) {
       if (!e.re.test(host) || (e.path && !e.path.test(u.pathname))) continue;
       let t = null;
       if (e.proofpointV3) { const m = /\/v3\/__(.+?)__;/.exec(decodificar(u.pathname + u.search)); t = m && m[1]; }
       else if (e.cisco) { t = decodificar(u.pathname.split("/").filter(Boolean).pop() || ""); }
-      else if (e.params) {
-        t = valor(e.params);
-        if (t && e.proofpointV2) t = decodificar(t.replace(/_/g, "/").replace(/-([0-9A-F]{2})/gi, "%$1"));
-        if (t && e.base64) t = base64url(t) || t;
-      }
-      return { tipo: "envoltura", nombre: e.name, destinos: t && pareceUrl(t) ? [t] : [] };
+      const destinos = e.params ? candidatos(e) : t && pareceUrl(t) ? [t] : [];
+      return { tipo: "envoltura", nombre: e.name, destinos };
     }
     for (const e of REDIRECTORES) {
       if (!e.re.test(host) || (e.path && !e.path.test(u.pathname))) continue;
@@ -506,15 +515,15 @@
       if (e.amp) t = "https://" + u.pathname.replace(/^\/amp\/s\//, "");
       else if (e.yahoo) { const m = /\/RU=([^/]+)\//.exec(u.pathname); t = m ? decodificar(m[1]) : null; }
       else if (e.query) t = decodificar(u.search.slice(1));
-      else if (e.params) { t = valor(e.params); if (t && e.bing && /^a1/.test(t)) t = base64url(t.slice(2)); }
-      if (t && pareceUrl(t)) return { tipo: "redirector", nombre: host, destinos: [t] };
+      const destinos = e.params ? candidatos(e) : t && pareceUrl(t) ? [t] : [];
+      if (destinos.length) return { tipo: "redirector", nombre: host, destinos };
     }
     const destinos = [];
     for (const [k, v] of ps) {
       if (!PARAM_REDIR.has(k)) continue;
       let t = v;
       if (!pareceUrl(t) && /^[A-Za-z0-9_-]{16,}={0,2}$/.test(t)) { const d = base64url(t); if (pareceUrl(d)) t = d; }
-      if (pareceUrl(t)) destinos.push(t);
+      if (pareceUrl(t) && !destinos.includes(t)) destinos.push(t);
       if (destinos.length >= 3) break;
     }
     return destinos.length ? { tipo: "parametro", nombre: host, destinos } : null;
@@ -593,9 +602,11 @@
     if (!u0) return res;
     const esquema = u0.protocol.slice(0, -1).toLowerCase();
     if (esquema !== "http" && esquema !== "https") {
-      const e = D.esquemas[esquema];
-      if (e && !D.esquemasInocuos.includes(esquema)) hs.push(hallazgo("esquema", SEV_DATOS[e[1]] || "alta", e[2], { esquema }));
-      res.inocuo = true;
+      const e = Object.hasOwn(D.esquemas, esquema) && D.esquemas[esquema];
+      // En data: basta con mirar el tipo declarado. No se decodifica el contenido.
+      const revisar = esquema !== "data" || /^\s*(?:text\/html|application\/xhtml\+xml|image\/svg\+xml|(?:text|application)\/(?:java|ecma)script)\s*[;,]/i.test(u0.pathname);
+      if (e && revisar && !D.esquemasInocuos.includes(esquema)) hs.push(hallazgo("esquema", SEV_DATOS[e[1]] || "alta", e[2], { esquema }));
+      res.inocuo = !hs.length;
       return res;
     }
     const textoLimpio = quitarInvisibles(String(texto || "")).replace(/\s+/g, " ").trim();
@@ -606,12 +617,19 @@
     // Sigue envolturas y redirecciones hasta 3 niveles. Las "hojas" son los
     // destinos finales: con ellos se compara lo que promete el texto.
     const hojas = [];
+    const revisar = (u) => {
+      const desde = hs.length;
+      const c = revisarHost(u, ctxEnlace, hs);
+      let gravedad = 0;
+      for (let i = desde; i < hs.length; i++) gravedad = Math.max(gravedad, ORDEN[hs[i].sev]);
+      return { u, c, gravedad, opaco: c.envio };
+    };
     let pendientes = [u0], nivel = 0, revisadas = 0;
     while (pendientes.length && nivel < 4 && revisadas < 6) {
       const sig = [];
       for (const u of pendientes) {
         revisadas++;
-        const c = revisarHost(u, ctxEnlace, hs);
+        const actual = revisar(u), c = actual.c;
         const d = desenvolver(u);
         const dentro = d ? d.destinos.map(aUrl).filter((x) => x && /^https?:$/.test(x.protocol)) : [];
         // Los rastreadores de boletines y las marcas no reenvían por un parámetro suelto.
@@ -622,13 +640,14 @@
           }
           sig.push(...dentro);
         } else {
-          hojas.push({ u, c, opaco: c.envio || (!!d && d.tipo === "envoltura") });
+          hojas.push({ ...actual, opaco: c.envio || d?.tipo === "envoltura" });
         }
       }
       pendientes = sig; nivel++;
     }
-    for (const u of pendientes.slice(0, 3)) { const c = revisarHost(u, ctxEnlace, hs); hojas.push({ u, c, opaco: c.envio }); }
-    const hoja = hojas[hojas.length - 1] ?? { u: u0, c: clasificarDominio(u0.hostname), opaco: false };
+    for (const u of pendientes.slice(0, 3)) hojas.push(revisar(u));
+    // En el aviso interesa el candidato de mayor riesgo, independientemente del orden.
+    const hoja = hojas.reduce((a, b) => a.gravedad > b.gravedad ? a : b);
     const mostrarHoja = hoja.c.idn ? hoja.c.unicode : hoja.u.hostname.toLowerCase();
     res.destino = hoja.u.href;
     res.hostFinal = mostrarHoja;
@@ -667,7 +686,9 @@
   }
 
   // --------------------------------------------------------------- remitente
-  const RE_CORREO = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+  // No volver a intentar cada sufijo de un bloque largo sin dirección.
+  const RE_CORREO = /(?<![a-z0-9._%+-])[a-z0-9._%+-]+@[\p{L}\p{M}\p{N}.-]+\.(?:xn--[a-z0-9-]+|\p{L}{2,})/iu;
+  const extraerCorreo = (texto) => RE_CORREO.exec(texto)?.[0] || "";
   // ¿El nombre se presenta como la marca? "Soporte PayPal" sí; "Laura Santander" no.
   function reclamaIdentidad(nombre, menciones) {
     if (!menciones.size) return false;
@@ -703,7 +724,7 @@
     if (BIDI.test(nombre) || (String(nombre).match(INVISIBLES) || []).length >= 2) {
       hs.push(hallazgo("nombre-invisibles", "media", 0.35, { nombre: recortar(nombreLimpio, 60) }));
     }
-    const enNombre = RE_CORREO.exec(nombreLimpio)?.[0]?.toLowerCase();
+    const enNombre = extraerCorreo(nombreLimpio).toLowerCase();
     if (enNombre && enNombre !== dir && hostAscii(enNombre.split("@")[1]) !== dominio) {
       hs.push(hallazgo("nombre-con-correo", "alta", 0.6, { mostrado: recortar(enNombre, 60), real: dir, dice: recortar(enNombre, 60), es: dir }));
     }
@@ -763,7 +784,7 @@
     // El dominio del remitente se parece al tuyo (fraude del jefe o del proveedor).
     const propio = ctx.propio ? partesDominio(hostAscii(String(ctx.propio).toLowerCase().split("@").pop())) : null;
     if (propio && propio.etiqueta && propio.etiqueta.length >= 4 && !GRATIS.has(propio.registrable) && c.registrable !== propio.registrable && c.etiqueta) {
-      const mia = propio.etiqueta, suya = etiquetaUnicode(c.etiqueta).toLowerCase();
+      const mia = etiquetaUnicode(propio.etiqueta).toLowerCase(), suya = etiquetaUnicode(c.etiqueta).toLowerCase();
       const igual = suya !== mia ? esqueleto(suya, true) === esqueleto(mia, true) : c.sufijo !== propio.sufijo;
       const errata = mia.length >= 5 && aUnaLetra(suya, mia);
       // Tu dominio con una palabra pegada: empresa-pagos.com, empresamx.com.
@@ -864,7 +885,12 @@
     const crudo = String(nombre || "");
     if (!crudo.trim()) return hs;
     const limpio = quitarInvisibles(crudo).replace(/[\s.]+$/, "").trim();
-    const ver = recortar(limpio, 70);
+    // El sufijo real debe quedar visible en la ficha aunque el nombre sea largo.
+    const abreviar = (s) => {
+      const letras = Array.from(s);
+      return letras.length > 70 ? letras.slice(0, 45).join("") + "…" + letras.slice(-24).join("") : s;
+    };
+    const ver = abreviar(limpio);
     const ext = (/\.([a-z0-9-]{1,20})$/i.exec(limpio)?.[1] || "").toLowerCase();
     const con = (id, sev, peso, datos = {}) => hs.push(hallazgo(id, sev, peso, { archivo: ver, ext, ...datos }, { archivo: limpio }));
     if (BIDI.test(crudo)) {
@@ -878,8 +904,8 @@
     const relleno = /\S( {4,}|_{6,})\.[a-z0-9]{1,8}$/i.exec(limpio);
     // Para enseñarlo: el nombre que se ve a primera vista y el nombre entero,
     // con el relleno de espacios resumido en unos puntos suspensivos.
-    const entero = recortar(limpio.replace(/ {4,}|_{6,}/g, " \u2026 "), 70);
-    const aPrimeraVista = (n) => recortar(limpio.slice(0, n).replace(/[\s._-]+$/, ""), 60);
+    const entero = abreviar(limpio.replace(/ {4,}|_{6,}/g, " \u2026 "));
+    const aPrimeraVista = (n) => abreviar(limpio.slice(0, n).replace(/[\s._-]+$/, ""));
     if (doble && EXT_SENUELO.has(d1) && EXT_PELIGROSA.has(d2)) {
       con("adjunto-doble-extension", "critica", 0.9, { aparenta: d1, tipo: TIPOS.get(d2) || "", dice: aPrimeraVista(limpio.length - d2.length - 1), es: entero });
     } else if (doble && EXT_SENUELO.has(d1) && d1 !== d2 && (EXT_HTML.has(d2) || d2 === "svg")) {
@@ -906,16 +932,18 @@
 
   // ------------------------------------------------------------------- texto
   const compilar = (pats, banderas = "g") => new RegExp(`(?<![a-z0-9])(?:${pats.join("|")})(?![a-z0-9])`, banderas);
-  const REGLAS = D.reglas.map((r) => ({ ...r, re: compilar(r.patrones) }));
+  const REGLAS = D.reglas.map((r) => ({
+    ...r, re: compilar(r.patrones),
+    conAmenaza: r.conAmenazaDeCuenta && compilar([...r.patrones, ...r.conAmenazaDeCuenta]),
+  }));
   const RE_NEGACION = compilar(D.negaciones);
-  const RE_NEGACION_UNA = compilar(D.negaciones, "");
   const RE_CLAVE_COMPRIMIDO = /(?<![a-z])(?:contrasena|clave|password|pass|pwd|passcode|codigo)(?: (?:del|de la|de los|para (?:abrir|descomprimir)(?: el| la)?) (?:archivo|zip|documento|adjunto|pdf|rar|comprimido|factura))?\s*(?:es|is|:|=)\s*["'«“]?[a-z0-9!@#$%^&*._-]{3,32}|protegid[oa] con contrasena|password[- ]protected|encrypted (?:file|archive|zip|attachment)/;
   const RE_TELEFONO = /(?<![\d])(?:\+?\d{1,3}[ .-]?)?(?:\(\d{2,4}\)|\d{2,4})[ .-]?\d{3,4}[ .-]?\d{4}(?![\d])/;
   const RE_LLAMAR = /(?<![a-z])(?:llam[ae]|llamar|comunic[ae]|comunicarse|marca|marque|call|dial|contact us at|tel(?:efono)?\.?:?|phone:?) .{0,40}\d{3}/;
   const RE_MFA = /(?<![a-z])(?:mfa|2fa|doble factor|dos factores|autenticacion|autenticador|authenticator|two[- ]factor|multi[- ]factor|reautentic[a-z]*|re-?authenticate)(?![a-z])/;
   const RE_FACTURA = /(?<![a-z])(?:factura|invoice|comprobante|pago|payment|remittance|orden de compra|purchase order|cotizacion|quotation|estado de cuenta|recibo|receipt)(?![a-z])/;
   const RE_MENSAJERIA = /(?<![a-z])(?:whatsapp|telegram|wa\.me|t\.me)(?![a-z])/;
-  const RE_CRIPTO = /bitcoin|btc|ethereum|eth|usdt|cripto|crypto|wallet|cartera|monedero/i;
+  const RE_CRIPTO = /\b(?:bitcoins?|btc|ethereum|eth|usdt|cripto(?:monedas?)?|crypto(?:currenc(?:y|ies))?|wallets?|carteras?|monederos?)\b/i;
   const LETRA = "\\p{Script=Latin}\\p{Script=Cyrillic}\\p{Script=Greek}";
   const RE_INVISIBLE_ENTRE = new RegExp(`[${LETRA}][\\u034F\\u115F\\u1160\\u17B4\\u17B5\\u180B-\\u180F\\u200B-\\u200D\\u2060-\\u2064\\u3164\\uFEFF\\uFFA0]+(?=[${LETRA}])`, "gu");
 
@@ -939,22 +967,32 @@
     const asuntoCrudo = String(asunto);
     const crudo = (asuntoCrudo + "\n" + String(cuerpo)).slice(0, 60000);
     const t = normalizar(crudo.replace(/[\n\r]+/g, " . "));
-    // La negación ("nunca te pediremos tu contraseña") solo vale dentro de la
-    // misma oración y antes de la coincidencia.
+    // La negación incluye su verbo («never share»), pero su alcance termina
+    // al cambiar de oración o introducir una salvedad («pero», «but»).
     const cortes = [0];
-    for (const m of t.matchAll(/[.!?;:]\s/g)) cortes.push(m.index + 1);
+    for (const m of t.matchAll(/[.!?;:]\s|\b(?:pero|sin embargo|but|however)\b/g)) cortes.push(m.index + m[0].length);
     const oracion = (i) => { let lo = 0, hi = cortes.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (cortes[mid] <= i) lo = mid; else hi = mid - 1; } return lo; };
-    const negadas = new Set();
-    for (const m of t.matchAll(RE_NEGACION)) negadas.add(oracion(m.index));
+    const negadas = new Map();
+    for (const m of t.matchAll(RE_NEGACION)) {
+      const o = oracion(m.index);
+      if (!negadas.has(o)) negadas.set(o, m.index);
+    }
     const visto = {};
     for (const r of REGLAS) {
       let n = 0, ejemplo = null;
-      r.re.lastIndex = 0;
-      for (let m, vueltas = 0; (m = r.re.exec(t)) && vueltas < 50; vueltas++) {
-        if (m[0] === "") { r.re.lastIndex++; continue; }
+      // Actualizar un perfil es rutinario salvo que se alegue un bloqueo.
+      const re = r.conAmenaza && visto["account-threat"] ? r.conAmenaza : r.re;
+      re.lastIndex = 0;
+      for (let m, vueltas = 0; (m = re.exec(t)) && vueltas < 50; vueltas++) {
+        if (m[0] === "") { re.lastIndex++; continue; }
         if (r.neg) {
           const o = oracion(m.index);
-          if (negadas.has(o) && RE_NEGACION_UNA.test(t.slice(cortes[o], m.index))) continue;
+          if (negadas.has(o) && negadas.get(o) <= m.index) {
+            // Una regla de varias palabras puede alcanzar la siguiente frase.
+            // Reanudar allí evita perder una petición independiente.
+            re.lastIndex = cortes[o + 1] ?? t.length;
+            continue;
+          }
         }
         n++; ejemplo ??= m[0];
       }
@@ -1179,7 +1217,7 @@
 
   const api = {
     VERSION: 2, NIVELES, ORDEN,
-    analizarCorreo, analizarEnlace, analizarRemitente, analizarAdjunto, analizarTexto,
+    analizarCorreo, analizarEnlace, analizarRemitente, analizarAdjunto, analizarTexto, extraerCorreo,
     clasificarDominio, marcasEnTexto, marcasDisfrazadas, partesDominio, esqueleto, disfraces, senalar, punycodeDecodificar,
   };
   globalThis.CentinelaCorreo = Object.freeze(api);

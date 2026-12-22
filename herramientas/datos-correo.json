@@ -3324,6 +3324,11 @@
   }
  ],
  "esquemas": {
+  "data": [
+   "phishing",
+   "high",
+   0.65
+  ],
   "javascript": [
    "phishing",
    "critical",
@@ -4488,7 +4493,9 @@
    "per": 0.07,
    "max": 0.35,
    "patrones": [
-    "(?:su|tu) cuenta (?:ha sido|fue|esta|sera|podria ser) (?:suspendid|bloquead|restringid|limitad|desactivad|inhabilitad|congelad|cancelad)[ao]",
+    "(?:su|tu) cuenta (?:ha sido|fue|esta|sera|podria ser) (?:temporalmente )?(?:suspendid|bloquead|restringid|limitad|desactivad|inhabilitad|congelad|cancelad)[ao]",
+    "(?:su|tu|el) acceso (?:a (?:la banca|(?:su|tu|la) cuenta) )?(?:ha sido|fue|esta|sera) (?:temporalmente )?(?:limitado|restringido|suspendido|bloqueado)",
+    "hemos (?:limitado|restringido|suspendido|bloqueado) (?:temporalmente )?(?:el|su|tu) acceso",
     "actividad (?:inusual|sospechosa|irregular|no autorizada)",
     "movimientos? (?:inusual|sospechos|no reconocid|irregular)[a-z]*",
     "acceso no autorizado",
@@ -4498,7 +4505,9 @@
     "transaccion (?:sospechosa|no reconocida|no autorizada)",
     "por (?:motivos|razones) de seguridad",
     "bloqueo preventivo",
-    "your account (?:has been|was|is|will be) (?:suspended|locked|limited|restricted|disabled|closed|on hold|compromised)",
+    "your (?:[a-z]{2,24} )?account (?:has been|was|is|will be) (?:temporarily )?(?:suspended|locked|limited|restricted|disabled|closed|on hold|compromised)",
+    "(?:your (?:online banking |account )?access|access to your (?:[a-z]{2,24} )?account) (?:has been|was|is|will be) (?:temporarily )?(?:limited|restricted|suspended|blocked|disabled)",
+    "we(?: have|'ve)? (?:temporarily )?(?:limited|restricted|suspended|blocked) (?:your (?:account )?access|access to your (?:[a-z]{2,24} )?account)",
     "unusual (?:activity|sign-?in|login)",
     "suspicious (?:activity|login|sign-?in|transaction)",
     "unauthori[sz]ed (?:access|login|transaction|charge|payment)",
@@ -4515,9 +4524,14 @@
    "per": 0.08,
    "max": 0.5,
    "neg": true,
+   "conAmenazaDeCuenta": [
+    "(?:actualiza|actualice|actualizar|verifique|verifica|confirme|confirma) (?:su|tu) perfil",
+    "(?:update|verify|confirm) your (?:online |banking )?profile"
+   ],
    "patrones": [
     "(?:ingres[ae]|introduzc[ao]|introduce|proporcion[ae]|confirm[ae]|verifi(?:que|ca|car)|valid[ae]|actualic[ae]|actualiza|envi[ae]|escrib[ae]|captur[ae]|compart[ae]|digit[ae]|indiqu?e|reenvi[ae]|responda con|responde con|proporcionar|enviar|actualizar|confirmar|validar) .{0,40}(?:contrasena|clave de acceso|nip|pin|cvv|cvc|codigo de seguridad|token|codigo de verificacion|codigo sms|clave dinamica|otp|numero de (?:su |tu )?tarjeta|datos (?:bancarios|de (?:su |tu )?tarjeta|de acceso|personales)|credenciales|usuario y contrasena|curp|rfc|credencial de elector|fecha de (?:vencimiento|expiracion))",
     "confirm[ae] (?:su|tu) identidad",
+    "(?:confirm[ae]|confirmar|verifi(?:que|ca|car)|actuali(?:ce|za|zar)|valid[ae]|validar|introduzca|ingres[ae]) (?:su |sus |tu |tus |la |los )?(?:informacion (?:personal|financiera|bancaria)|(?:datos|informacion) de (?:la |tu |su )?tarjeta|credenciales de acceso)",
     "verifi(?:que|ca) (?:su|tu) (?:cuenta|identidad|informacion|datos)",
     "valid[ae] (?:su|tu) (?:cuenta|identidad|informacion|datos)",
     "actualic[ae] (?:sus|tus) datos",
@@ -4526,6 +4540,7 @@
     "desbloque[ae] (?:su|tu) (?:cuenta|tarjeta)",
     "(?:enter|provide|confirm|verify|validate|update|send|submit|share|type|reply with|re-?enter) .{0,40}(?:password|passcode|pin|cvv|cvc|security code|verification code|one[- ]time (?:code|password|passcode)|otp|card number|bank (?:details|account)|login (?:details|credentials)|credentials|social security|ssn|date of birth|expiration date)",
     "confirm your identity",
+    "(?:confirm|verify|validate|provide|submit|update|re-?enter|re-?confirm) (?:your |the )?(?:personal|banking|financial|account|(?:credit |debit )?card) (?:details|information|data|credentials)",
     "verify your (?:account|identity|information|details|email)",
     "validate your (?:account|identity|information|email)",
     "update your (?:account|billing|payment|personal) (?:information|details)",
@@ -4853,18 +4868,20 @@
     "heredero",
     "(?:familiar|pariente) mas cercano",
     "(?:difunto|fallecido|finado) (?:cliente|senor|sr|esposo|padre)",
-    "(?:fondos|deposito|dinero) (?:no reclamados?|abandonados?|inactivos?)",
+    "(?:fondos|deposito|dinero|bienes|activos|patrimonio) (?:sin reclamar|no reclamados?|abandonados?|inactivos?)",
+    "(?:ayuda|asistencia|colaboracion|cooperacion|socio) (?:para |a )?(?:transferir|trasladar) (?:los |estos |dichos )?(?:fondos|bienes|activos) (?:al extranjero|fuera del pais|a una cuenta (?:extranjera|en el extranjero))",
     "(?:abogado|notario) (?:personal )?(?:de|del|representante)",
-    "beneficiario (?:legal|legitimo)",
+    "(?:unic[oa] beneficiari[oa]|beneficiari[oa] (?:legal|legitim[oa]|de (?:los bienes|la herencia|la fortuna)))",
     "(?:usd|us\\$|\\$|eur) ?\\d{1,3}(?:[.,]\\d{3}){2,5}",
     "(?:millones|million) (?:de )?(?:dolares|dollars|usd|euros?|libras|pounds)",
     "(?:transferir|trasladar) (?:los|estos|dichos) fondos",
     "inheritance",
     "next of kin",
     "(?:late|deceased) (?:client|husband|father|mr|mrs|wife)",
-    "unclaimed (?:funds|inheritance|deposit)",
+    "(?:unclaimed|abandoned|dormant) (?:funds|inheritance|deposits?|assets|estate|bank account)",
+    "(?:help|assist|assistance|cooperation|partnership) (?:me |us )?(?:to |in )?(?:transfer|transferring|move|moving) (?:the |these |this )?(?:funds?|money|assets) (?:abroad|overseas|out of (?:the |my )?country|(?:in)?to a foreign (?:bank )?account)",
     "(?:barrister|solicitor)",
-    "beneficiary",
+    "(?<!(?:add|edit|update|set|select|review|change|remove|register) (?:a |the |your )?(?:new )?)beneficiary",
     "(?:compensation|reimbursement) (?:fund|payment)",
     "(?:atm|visa) card (?:worth|valued|loaded)",
     "diplomatic (?:courier|agent|delivery)",
@@ -4884,6 +4901,9 @@
     "(?:pague|pagar|paga|pagues|abona|abone|cubrir|cubra|deposite|depositar|deposita) (?:los|las|el|la|un|una) (?:gastos|costos?|cargos?|impuestos|tarifas?|comision|cuota) (?:de|del|por) (?:envio|tramite|transferencia|liberacion|aduana|seguro|notario|abogado|gestion|procesamiento|apertura|activacion)",
     "(?:processing|clearance|release|transfer|shipping|delivery|legal|stamp duty|insurance|activation|administrative) (?:fee|fees|charge|charges|cost)",
     "pay (?:the |a )?(?:small )?(?:fee|charge)",
+    "(?:up[- ]?front|advance|remittance|courier|handling|notari[sz]ation) (?:fees?|charges?|payment|commission)",
+    "(?:pay|send|remit) (?:the |a )?(?:small )?(?:commission|deposit|tax) (?:first|in advance|to (?:receive|release|unlock|claim))",
+    "(?:pagar|pague|paga|enviar|envie|abonar|abone|cubrir|cubra) (?:una |la |un |el )?(?:pequen[oa] )?(?:comision|cuota|tarifa|impuesto|anticipo) (?:previa|anticipada|por adelantado|para (?:liberar|recibir|reclamar|desbloquear))",
     "(?:send|provide) (?:us )?(?:your|the following) (?:full name|address|phone|occupation|age|details)",
     "(?:envie|enviar|proporcione|mande|envienos) (?:sus|los siguientes|tus) datos(?: personales| completos)?",
     "nombre completo.{0,60}(?:direccion|telefono|ocupacion|edad)",
@@ -5263,13 +5283,12 @@
  "negaciones": [
   "nunca (?:te |le |les )?(?:pediremos|solicitaremos|pedira|solicitara|pide|solicita|pedimos|solicitamos|enviaremos|preguntaremos)",
   "no (?:te |le |les )?(?:pediremos|solicitaremos|pedira|solicitara|pedimos|solicitamos)",
-  "(?:no|nunca) (?:compartas|comparta|compartir|proporciones|proporcione|des|de a nadie)",
+  "(?:no|nunca) (?:compartas|comparta|compartir|proporciones|proporcione|envies|envie|enviar|des|de a nadie)",
   "nadie de .{0,30}(?:te|le) (?:pedira|solicitara)",
   "will never (?:ask|request|email|call)",
-  "never (?:ask|request|share)",
+  "never (?:ask|request|share|send|provide|enter)",
   "we (?:do not|don'?t) ask",
-  "do not share",
-  "don'?t share",
+  "(?:do not|don'?t) (?:share|send|provide|enter)",
   "no lo compartas",
   "no la compartas",
   "no los compartas"
@@ -5330,6 +5349,8 @@
   "dmg",
   "pkg",
   "command",
+  "scpt",
+  "applescript",
   "desktop",
   "sh",
   "py"
@@ -5603,6 +5624,14 @@
   ],
   [
    "command",
+   "mac"
+  ],
+  [
+   "scpt",
+   "mac"
+  ],
+  [
+   "applescript",
    "mac"
   ],
   [

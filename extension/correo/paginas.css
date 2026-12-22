@@ -13,7 +13,16 @@ body.pagina { padding: clamp(1rem, 2.6vw, 2rem) max(clamp(1rem, 4vw, 3.5rem), en
 /* ====================================================== revisor de archivos */
 .revisor main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
 .revisor .portada { position: sticky; top: 1.5rem; }
-.honesto { margin-top: .6rem; padding: .9rem 1.1rem; border-left: 5px solid var(--ambar); color: var(--suave); max-width: 34rem; }
+.honesto { display: grid; gap: .35rem; margin-top: .6rem; padding: .9rem 1.1rem; border-left: 5px solid var(--ambar); color: var(--suave); max-width: 34rem; }
+.honesto h2 { color: var(--tinta); font-size: 1.4rem; }
+.honesto summary { color: var(--azul); cursor: pointer; line-height: 44px; font-weight: 600; }
+.honesto code { display: block; margin-top: .5rem; font: 500 .9375rem/1.5 var(--f-maquina); overflow-wrap: anywhere; }
+.av-informe { display: grid; gap: .35rem; background: var(--velo); border: 1px solid var(--linea); border-radius: 5px; padding: .85rem 1rem; }
+.av-informe p { overflow-wrap: anywhere; }
+.av-informe .clam { display: flex; gap: .5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: .65rem; margin-top: .35rem; border-top: 1px dashed var(--linea); }
+.av-informe .clam p { flex: 1 1 12rem; }
+.av-informe .alerta { color: var(--rojo-letra); font-weight: 700; }
+@media (max-height: 780px) { .revisor .portada { position: static; } }
 
 /* La mesa de luz: un marco oscuro con el cristal encendido por debajo. */
 .zona { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem clamp(1rem, 2.4vw, 2rem); align-items: center; min-height: 21rem;
