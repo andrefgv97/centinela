@@ -1,37 +1,38 @@
-# Publica una release al subir una etiqueta vX.Y.Z.
-# Herramientas del runner y proveedores verificados por SHA-256.
+# Lanzamiento verificado de Centinela 1.5.0. El código a publicar es el de main.
 name: Release
-
 on:
   push:
-    tags: ["v*.*.*"]
-  # También se puede lanzar a mano desde la pestaña Actions: toma la versión
-  # de manifest.json y crea la etiqueta vX.Y.Z sobre main.
-  workflow_dispatch:
-
+    branches: ["release/v1.5.0"]
 permissions:
   contents: write
-
 jobs:
   release:
-    runs-on: ubuntu-latest
+    if: github.repository == 'andrefgv97/centinela' && github.event.before == '21cdbf734037a115415e1b2d6bafd2771451f50e'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      REF: 21cdbf734037a115415e1b2d6bafd2771451f50e
+      TAG: v1.5.0
     steps:
-      - name: Elegir versión
+      - name: Descargar la versión y los controles de publicación
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            v=$(gh api "repos/$GITHUB_REPOSITORY/contents/extension/manifest.json?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])")
-            echo "TAG=v$v" >> "$GITHUB_ENV"; echo "REF=$GITHUB_SHA" >> "$GITHUB_ENV"
-          else
-            echo "TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"; echo "REF=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
-          fi
-        env:
-          GH_TOKEN: ${{ github.token }}
+          git init -q repo
+          git -C repo fetch -q --depth=2 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C repo checkout -q --detach "$REF"
+          test "$(git -C repo rev-parse HEAD^{tree})" = "3722e0bc76e79be508ca751fc56f6848c66eeb32"
+          for f in originales.json verificar.py; do
+            git -C repo show "$GITHUB_SHA:.github/comprobar/$f" > "$f"
+          done
 
-      - name: Descargar código
+      - name: Preparar el compilador de la versión probada
         run: |
-          git init -q repo && cd repo
-          git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$REF"
-          git checkout -q FETCH_HEAD
+          curl -fsSL --retry 3 https://go.dev/dl/go1.26.12.linux-amd64.tar.gz -o go.tar.gz
+          echo '625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f  go.tar.gz' | sha256sum -c
+          tar xzf go.tar.gz
+          echo "$PWD/go/bin" >> "$GITHUB_PATH"
+          echo "GOROOT=$PWD/go" >> "$GITHUB_ENV"
+          n=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin' -type d | sort -V | tail -1)
+          if [ -n "$n" ]; then echo "$n" >> "$GITHUB_PATH"; fi
 
       - name: Comprobar versión del manifiesto
         working-directory: repo
@@ -51,6 +52,8 @@ jobs:
       - name: Probar el motor de Correo seguro
         working-directory: repo
         run: |
+          go version
+          node --version
           node --test pruebas/*.test.js
           python3 -m unittest discover -s pruebas -p 'test_*.py'
 
@@ -63,9 +66,34 @@ jobs:
           cd ../distribucion
           sha256sum -c *.sha256
 
-      - name: Publicar
+
+      - name: Verificar cada archivo y los permisos de ejecución
+        run: |
+          python3 verificar.py distribucion
+          cd distribucion
+          sha256sum -c *.sha256
+
+      - name: Publicar los instaladores y las fuentes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$TAG" distribucion/*.zip distribucion/*.sha256 --target "$GITHUB_SHA" --title "Centinela $TAG" --notes "ClamAV integrado en Mac y Linux. Descarga el ZIP de tu sistema, abre Iniciar Centinela y actualiza las firmas desde el revisor. La aplicación de Mac tiene firma de desarrollo sin notarización. Las fuentes se ofrecen en el ZIP Fuentes."
+          cat > notas.md <<'FIN'
+          **Centinela 1.5.0 incluye ClamAV 1.4.7 LTS y FreshClam.** Los análisis se realizan en tu equipo. No necesitas instalar ClamAV, Homebrew ni Python por separado.
+
+          ### Elige el ZIP de tu equipo
+
+          - **Centinela-1.5.0-Mac-Universal.zip** para macOS 14.8 o posterior, Apple Silicon e Intel. Esta compilación tiene firma ad hoc de desarrollo, sin Developer ID ni notarización de Apple. No se ha ejecutado en macOS y el sistema puede bloquearla. Mantén activadas las protecciones del sistema.
+          - **Centinela-1.5.0-Linux-x64.zip** para x86_64 con glibc 2.34 o posterior y libgcc_s.so.1. Se probó el motor real en Linux con firmas oficiales.
+          - **Centinela-1.5.0-Fuentes.zip** contiene el proyecto, las pruebas, las licencias y las fuentes correspondientes de ClamAV. Cada ZIP tiene un archivo de verificación SHA-256.
+
+          ### Primer uso
+
+          1. Descomprime el ZIP de tu sistema y abre **Iniciar Centinela**. Selecciona el navegador. En Linux ejecuta `"./Iniciar Centinela" chrome` sin sudo. Puedes cambiar chrome por edge, brave o chromium.
+          2. Desactiva la versión anterior y carga la carpeta **extension** que indica el asistente desde el modo de desarrollador del navegador. Los ajustes de una versión anterior pueden quedar asociados a su identificador anterior.
+          3. En **Correo seguro → Revisar un archivo → Actualizar firmas**, autoriza la comunicación local. La primera descarga de firmas ronda los 113 MB y se inicia a petición tuya.
+          4. Elige un archivo de hasta 64 MiB y pulsa **Analizar con ClamAV**. Un análisis sin coincidencias no garantiza que sea seguro.
+
+          La comunicación nativa propia del navegador queda pendiente de prueba en un perfil completo. Consulta la [guía de instalación y permisos](https://github.com/andrefgv97/centinela/blob/v1.5.0/antivirus/LEEME.md) y las [pruebas y limitaciones](https://github.com/andrefgv97/centinela/blob/v1.5.0/AUDITORIA.md).
+          FIN
+          gh release create "$TAG" distribucion/*.zip distribucion/*.sha256 --target "$REF" --title "Centinela $TAG" --notes-file notas.md
