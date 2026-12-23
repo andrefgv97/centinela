@@ -1,0 +1,26 @@
+CENTINELA 1.5.0  /  LINUX x86_64
+ClamAV 1.4.7 incluido · glibc 2.34 o posterior y libgcc_s.so.1
+
+1. Descomprime todo el ZIP. Desde esa carpeta, en una terminal de tu usuario,
+   ejecuta el siguiente comando sin sudo.
+
+   "./Iniciar Centinela" chrome
+
+   Sustituye chrome por chromium, edge o brave si corresponde. La herramienta
+   prepara la extensión y ClamAV en tu cuenta. No requiere Python ni una
+   instalación global de ClamAV.
+
+2. Desactiva la versión anterior de Centinela. En la página de extensiones del
+   navegador activa el modo de desarrollador, pulsa Cargar descomprimida y elige
+   la carpeta extension cuya ruta aparece en la terminal.
+
+3. Abre Correo seguro → Revisar un archivo → Actualizar firmas. Acepta el permiso
+   de comunicación local y espera a ver «Firmas vigentes». La primera descarga
+   de las bases oficiales ronda los 113 MB. Mantén abierta la pestaña.
+
+4. Elige un archivo y pulsa Analizar con ClamAV. El análisis es local.
+   No abras un adjunto solo porque no haya alertas.
+
+Para desvincular Chrome usa "./Iniciar Centinela" chrome --quitar
+Consulta Guia-del-antivirus.md para otros detalles. Las licencias y el origen
+del motor aparecen en Licencias/AVISOS.md.

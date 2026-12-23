@@ -1,22 +1,20 @@
-# Centinela
+# Centinela 1.5.0
 
 Extensión para navegadores Chromium (Chrome, Edge, Brave, Vivaldi, Opera) que bloquea anuncios y rastreadores y, si tú lo enciendes, te avisa de correos peligrosos en Gmail y Outlook web. Usa Manifest V3 y `declarativeNetRequest`: el navegador aplica las reglas de bloqueo por sí mismo y la extensión nunca ve el contenido de las peticiones.
 
-- Cero telemetría y ninguna conexión de red propia.
-- Las listas (EasyList y EasyPrivacy) van empaquetadas dentro de la extensión. No se descarga nada mientras se usa.
+- La extensión no hace peticiones de red propias ni registra telemetría. Al pulsar **Actualizar firmas**, el actualizador local FreshClam se conecta al proveedor para obtener las bases oficiales.
+- Las listas (EasyList y EasyPrivacy) van empaquetadas dentro de la extensión. No se descargan automáticamente.
 - Permisos mínimos: `declarativeNetRequest`, `activeTab`, `scripting` y `storage`. Ninguno muestra aviso al instalar.
-- Todo lo demás es opcional y viene apagado: los permisos de sitios se solicitan al activar cada módulo. El permiso de mensajería nativa se pide solo cuando pulsas **Analizar con ClamAV**.
+- Todo lo demás es opcional y viene apagado: los permisos de sitios se solicitan al activar cada módulo. El permiso de mensajería nativa se pide al consultar el estado, actualizar las firmas o analizar con ClamAV por primera vez.
 - En español y en inglés. Toma el idioma del navegador y se puede cambiar en **Ajustes**.
 
-## Instalación (2 minutos)
+## Instalación del paquete integrado
 
-1. Descarga `centinela-vX.Y.Z.zip` de la última [release](https://github.com/andrefgv97/centinela/releases/latest) y descomprímelo. Guarda la carpeta en un sitio fijo (si la borras o la mueves, la extensión deja de funcionar).
-2. Abre `chrome://extensions` (en Edge: `edge://extensions`, en Brave: `brave://extensions`).
-3. Activa **Modo de desarrollador** (interruptor arriba a la derecha; en Edge, abajo a la izquierda).
-4. Pulsa **Cargar descomprimida** y elige la subcarpeta **extension** (la que contiene `manifest.json`).
-5. Fija el icono rojo en la barra (icono de pieza de puzle → chincheta).
+1. Descomprime el ZIP de Mac Universal o Linux x64. Abre **Iniciar Centinela** y escoge tu navegador. En Linux puedes ejecutar `"./Iniciar Centinela" chrome` sin sudo. El asistente instala el motor privado y configura el acceso solo para esta extensión.
+2. En Chrome, Edge, Brave o Chromium, desactiva la versión anterior si la usabas. Activa el modo de desarrollador en la página de extensiones y elige **Cargar descomprimida**. Selecciona la carpeta **extension** que indica el asistente. No es necesario introducir el ID.
+3. En **Correo seguro → Revisar un archivo → Actualizar firmas** acepta el permiso de comunicación local. Espera la descarga de las bases. Puedes usar **Ver estado** y **Analizar con ClamAV** sin conexión con bases vigentes.
 
-Listo. El número sobre el icono indica cuántas peticiones se bloquearon en la pestaña.
+Lee la [guía de activación, privacidad y retirada](antivirus/LEEME.md). La edición Mac requiere macOS 14.8 o posterior y tiene firma ad hoc de desarrollo, sin notarización. La edición Linux requiere glibc 2.34 o posterior y libgcc_s.so.1. El cotejo incorporado y Correo seguro también funcionan con el código fuente de la extensión sin activar el motor nativo.
 
 ## Uso
 
@@ -88,7 +86,7 @@ También calcula la huella SHA-256 del archivo, por si tú decides buscarla en u
 
 Centinela compara cada archivo completo de hasta 64 MiB con **6 162 firmas SHA-256 de muestras identificadas por ESET**. También revisa el primer nivel de los ZIP compatibles, con límites de tamaño y cantidad. Si una parte queda pendiente, la ficha lo indica. Una coincidencia se marca como peligrosa. La prueba inofensiva EICAR se distingue de una detección de malware. Una huella desconocida no garantiza que un archivo sea seguro.
 
-Para una segunda revisión en macOS o Linux, puedes [configurar el conector de ClamAV](antivirus/LEEME.md). El botón **Analizar con ClamAV** es opcional. Solo al pulsarlo se pasan los bytes de ese archivo al motor local. ClamAV puede crear archivos temporales. El antivirus no vigila todas las descargas ni borra archivos. La actualización de la base de ClamAV se realiza por separado con FreshClam.
+Para una segunda revisión en macOS o Linux, el [paquete de Centinela incluye ClamAV y FreshClam](antivirus/LEEME.md). El botón **Analizar con ClamAV** es opcional. Solo al pulsarlo se pasan los bytes de ese archivo al motor local. ClamAV puede crear archivos temporales. El antivirus no vigila todas las descargas ni borra archivos. La actualización se solicita directamente en el revisor.
 
 ### Práctica: Ronda de guardia
 
@@ -96,7 +94,7 @@ Nueve correos inventados, unos buenos y otros no. Decides a cuáles les das el a
 
 ### Lo que no hace, a propósito
 
-- No envía nada fuera de tu equipo y no guarda tus correos. Lo único que guarda son tus preferencias y la lista de remitentes de confianza.
+- No transmite tus mensajes ni tus archivos y no guarda tus correos. Lo único que guarda son tus preferencias y la lista de remitentes de confianza.
 - No abre ni descarga los adjuntos del correo: para eso está **Revisar un archivo**, con el archivo que tú elijas.
 - No ve las cabeceras técnicas del correo (SPF, DKIM, DMARC). Gmail y Outlook ya las comprueban y avisan ellos mismos.
 - No frena lo que abras desde el menú del botón derecho («Abrir enlace en una pestaña nueva»), solo los clics.
@@ -109,15 +107,16 @@ Los datos (marcas con sus dominios, listas y reglas de texto) están en [`herram
 
 ## Pruebas
 
-Desde el repositorio de código, con Node.js 24 y Python 3.9 o posterior, ejecuta los siguientes comandos.
+Desde el repositorio de código, con Node.js 24, Go 1.26 y Python 3.11 o posterior, ejecuta los siguientes comandos.
 
 ~~~sh
 node --test pruebas/*.test.js
+(cd integrado && go test -race ./... && go vet ./...)
 python3 -m unittest discover -s pruebas -p 'test_*.py' -v
 CENTINELA_CORPUS=../datos-correo node --test pruebas/evaluar-correo.test.js
 ~~~
 
-Las dos primeras suites comprueban los detectores, la interfaz bilingüe, los filtros de privacidad y el conector. Una prueba de integración usa clamscan si está disponible y una base de prueba temporal. La tercera requiere los CSV verificados que se describen en [la evaluación histórica](PRUEBAS-CORREO.md). No se incluyen mensajes ni archivos de malware en la distribución.
+Node y Go comprueban detección, interfaz, privacidad y protocolo del motor. Python conserva pruebas del conector anterior. El último comando requiere los CSV verificados que se describen en [la evaluación histórica](PRUEBAS-CORREO.md). No se incluyen mensajes ni archivos de malware en la distribución.
 
 Con Playwright y Chromium instalados fuera del repositorio también se pueden ejecutar las pruebas de interfaz. La variable CENTINELA_CHROMIUM permite indicar la ruta del ejecutable.
 
@@ -164,7 +163,8 @@ extension/            ← esto es lo que se carga en el navegador
     analizar.html/js  página «Revisar un archivo»
     demo.html/js      página de práctica «Ronda de guardia»
     demo-datos.js     los nueve correos de la práctica
-antivirus/            conector opcional de ClamAV e instrucciones
+antivirus/            guía y conector legado de la 1.4.0
+integrado/            asistente de activación, motor, pruebas y empaquetado
 listas/               listas originales auditadas + SHA256SUMS
 herramientas/convertir.py     conversor de listas a reglas
 herramientas/datos-correo.*   datos del detector de correo y su generador
@@ -176,7 +176,7 @@ AUDITORIA.md          informe de auditoría
 
 ## Licencia
 
-El código de Centinela (la extensión, el conversor y los scripts) es MIT: puedes usarlo, copiarlo, modificarlo y redistribuirlo, también con fines comerciales, siempre que conserves el aviso de copyright. Se ofrece sin garantía. El texto completo está en [LICENSE](LICENSE). La licencia MIT no cubre las listas, las reglas que salen de ellas ni las tipografías. Las firmas de ESET también tienen su propia licencia.
+El código propio de Centinela es MIT. Se exceptúan los scripts GPL de adaptación del motor de Mac y las dependencias con licencia propia. Para el código MIT, puedes usarlo, copiarlo, modificarlo y redistribuirlo, también con fines comerciales, siempre que conserves el aviso de copyright. Se ofrece sin garantía. El texto completo está en [LICENSE](LICENSE). La licencia MIT no cubre las listas, las reglas que salen de ellas ni las tipografías. Las firmas de ESET también tienen su propia licencia.
 
 ## Licencias de las listas y las tipografías
 
@@ -184,10 +184,8 @@ EasyList y EasyPrivacy son obra de los autores de EasyList (https://easylist.to)
 
 Las tipografías de `extension/fuentes/` (Atkinson Hyperlegible Next y Atkinson Hyperlegible Mono, de sus respectivos autores, y Big Shoulders Stencil, de The Big Shoulders Project Authors) se distribuyen bajo la SIL Open Font License 1.1. Van sin modificar y con el texto de su licencia al lado.
 
-Los indicadores de [ESET](https://github.com/eset/malware-ioc) se incluyen bajo la [licencia BSD de dos cláusulas](extension/correo/ESET-LICENSE.txt). ClamAV se instala aparte.
+Los indicadores de [ESET](https://github.com/eset/malware-ioc) se incluyen bajo la [licencia BSD de dos cláusulas](extension/correo/ESET-LICENSE.txt). ClamAV 1.4.7 y sus componentes se entregan con sus [licencias, fuentes y avisos](integrado/AVISOS.md).
 
-## Publicar una nueva versión
+## Verificación y reconstrucción
 
-1. Cambia `"version"` en `extension/manifest.json` (por ejemplo `1.1.0`) y súbelo a `main`.
-2. En GitHub, ve a **Actions → Release → Run workflow** (o sube la etiqueta `v1.1.0` con git).
-3. GitHub Actions comprueba que la versión coincide y que no hay llamadas de red, pasa las pruebas, empaqueta la extensión, su documentación y el conector opcional y publica la release con el zip y su huella SHA-256.
+Consulta [la guía de construcción](integrado/AVISOS.md) y la sección 6 de [AUDITORIA.md](AUDITORIA.md). La distribución incluye instaladores, licencias y un ZIP de fuentes correspondiente. El paquete de desarrollo de Mac no está notarizado. El flujo de versiones de este repositorio produce archivos para cada sistema. Si se desea actualizar una web de descargas también deben cambiarse los enlaces y las huellas del sitio.

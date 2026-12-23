@@ -1,0 +1,22 @@
+{
+  "proveedor":"Cisco-Talos/clamav",
+  "licencia":"GPL-2.0",
+  "version":"1.4.7",
+  "plataforma":"Linux x86_64, glibc 2.34 o posterior y libgcc_s.so.1",
+  "release":"https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.4.7",
+  "paquete":{
+    "url":"https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.4.7/clamav-1.4.7.linux.x86_64.deb",
+    "sha256":"3bbb8ac72e9f9238d51ec6d52d8c34ab78967061ce6d15908fcbe4c4fb2bea3a"
+  },
+  "fuente":{
+    "url":"https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.4.7/clamav-1.4.7.tar.gz",
+    "sha256":"3f93bf28b193677d09427a19602bf07af30629edbce93fd7f92b92a64e75c027"
+  },
+  "archivos":{
+    "bin/clamscan":"253b2a36e9283fc6bb279c943b0c01454f44d632641419a5ca8c694304a4d800",
+    "bin/freshclam":"eebca76cf3d0048103aaa9354662c3d9a1612319a07c21e1c0a2709121ad74bc",
+    "lib/libclamav.so.12":"1a488d105726c6461c16360e04278e425287b738cae6748fa35ce3bf6118eb5b",
+    "lib/libclammspack.so.0":"215371cfd585f8a8ce166352b3b64d6f212a675c66229a152688c552becb9f91",
+    "lib/libfreshclam.so.3":"bcab5c4e0425df4eddb083197745a97eb33f007a89ff8c1a4cbcd7fc2c257ecd"
+  }
+}

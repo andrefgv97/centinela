@@ -226,3 +226,32 @@ node --test pruebas/*.test.js
 ```
 
 Lo esencial es que el conversor solo genera `block` y `allow`, así que una lista modificada podría como mucho bloquear o permitir peticiones de más, nunca enviar tus datos.
+
+## 6. Integración de ClamAV en la edición 1.5.0 · 22 de diciembre de 2026
+
+Se mantiene la evaluación histórica de correo de 1.4.0. Los cambios de 1.5.0 afectan al revisor, la activación y el análisis nativo. No se han usado mensajes privados ni programas maliciosos para medir la protección de ClamAV.
+
+- La nueva clave pública fija el ID de desarrollo de la extensión. El registro nativo com.centinela.integrado admite solo ese origen. El control restringe el acceso a un ID, sin certificar la procedencia de una extensión cargada manualmente. Los ajustes de la 1.4.0 pueden quedar en otro perfil de extensión.
+- El componente nativo procesa una solicitud por puerto. El protocolo 1 transmite los bytes en bloques de 192 KiB y coteja la huella completa. El protocolo 2 consulta el estado o solicita una actualización. Rechaza rutas, opciones del motor, direcciones de red y campos inesperados. La extensión conserva su política de contenido sin conexiones externas.
+- El motor se instala en la cuenta del usuario con comprobación de huellas. FreshClam utiliza una configuración privada. La conexión de actualización puede usar el proxy HTTPS del entorno. La base diaria debe tener como máximo siete días. Tras actualizar, el conector exige una prueba de lectura con el motor y guarda huellas locales de main, daily y bytecode. Una actualización de las bases no sustituye al motor.
+- Se probaron las bases oficiales main 63, daily 28219 y bytecode 339 en Linux x86_64 con ClamAV 1.4.7. Se verificaron la descarga inicial con FreshClam y la actualización del conjunto desde el conector. Pasaron el control inocuo y EICAR, directos y dentro de ZIP. También se verificaron la ausencia de bases, la detección de truncamiento, la exclusión mutua, la conservación de registros ajenos, la revocación, la reinstalación y el rechazo de orígenes distintos.
+- Las pruebas de Node con los CSV externos pasaron 97 casos, Go pasó 12 funciones de prueba con el detector de carreras y Python pasó 7 casos del conector legado. En Chrome Headless Shell 151 se probó el revisor ES/EN y se conectó a un host real mediante un adaptador de prueba para los permisos y el puerto. El entorno bloqueó el arranque del perfil completo de Chrome por la restricción de sockets. Falta probar la comunicación nativa propia del navegador y ejecutar la aplicación en macOS.
+- En la app universal se verifican las dos arquitecturas, las rutas de las bibliotecas, las huellas de los recursos y las páginas de código. La firma ad hoc no acredita al editor ni equivale a notarización. No se cambian las protecciones de macOS.
+
+### Repetir el ensayo de instalación en Linux
+
+Desde la raíz del proyecto, indica la carpeta extraída que contiene Iniciar Centinela. El ejemplo crea un perfil temporal y no toca el del navegador personal.
+
+~~~sh
+python3 pruebas/instalacion_integrada.py /ruta/al/paquete
+~~~
+
+Añade `--actualizar` para solicitar las bases oficiales a través de FreshClam y ensayar los ZIP. Puedes añadir `--base-inicial /ruta/a/las/bases` para partir de una copia de las bases que ya descargaste. Con `--perfil-temporal /ruta/nueva` se conserva el perfil para la prueba de interfaz. Con Node, Playwright y Chrome Headless Shell, usa los siguientes comandos. Elimina únicamente el perfil de pruebas cuando termines.
+
+~~~sh
+export HOME="/ruta/nueva/Perfil con espacios"
+export XDG_CONFIG_HOME="$HOME/.config"
+export CENTINELA_HOST="$XDG_CONFIG_HOME/Centinela/Integrado/1.5.0/centinela"
+export CENTINELA_CHROMIUM="/ruta/a/chrome-headless-shell"
+node pruebas/e2e/integrado.js
+~~~

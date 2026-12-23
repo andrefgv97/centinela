@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const A = globalThis.CentinelaArchivo, F = globalThis.CentinelaFirmas;
-  const HOST = "com.centinela.clamav";
+  const HOST = "com.centinela.integrado";
   const PERMISO = { permissions: ["nativeMessaging"] };
   const BLOQUE = 192 * 1024;
   const ZIP = new Set(["zip", "docx", "xlsx", "pptx", "ooxml", "odf", "epub", "apk", "jar"]);
@@ -118,12 +118,71 @@
     });
   }
 
+  // La petición se ejecuta en el gesto del usuario. Si el permiso ya existe,
+  // el navegador lo conserva sin volver a mostrar el aviso.
+  async function autorizar(signal) {
+    if (signal?.aborted) return "cancelado";
+    try {
+      const ok = await chrome.permissions.request(PERMISO);
+      return signal?.aborted ? "cancelado" : ok ? null : "denegado";
+    } catch { return "noDisponible"; }
+  }
+
   async function escanear(archivo, huella, signal) {
     if (!archivo.size || archivo.size > A.LIMITE || !/^[a-f0-9]{64}$/.test(huella || "")) return { estado: "incompleto" };
-    try {
-      if (!(await chrome.permissions.request(PERMISO))) return { estado: "denegado" };
-    } catch { return { estado: "noDisponible" }; }
+    const estado = await autorizar(signal);
+    if (estado) return { estado };
     return consultar(archivo, huella, signal);
   }
-  globalThis.CentinelaAntivirus = Object.freeze({ revisar, combinar, escanear });
+
+  function leerEstado(m) {
+    if (!m || typeof m !== "object" || Array.isArray(m) || m.version !== 2
+      || !["vigente", "actualizar", "ausente", "ocupado", "error", "agotado", "falloActualizacion"].includes(m.estado)
+      || Object.keys(m).some(k => !["version", "estado", "motor", "firmas", "fecha"].includes(k))
+      || (m.motor !== undefined && (typeof m.motor !== "string" || !/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(m.motor)))
+      || (m.firmas !== undefined && (!Number.isSafeInteger(m.firmas) || m.firmas < 1 || m.firmas > 0xffffffff))
+      || (m.fecha !== undefined && (!Number.isSafeInteger(m.fecha) || m.fecha < 1 || m.fecha > 253402300799))) {
+      return { estado: "error" };
+    }
+    const r = { estado: m.estado, motor: m.motor, firmas: m.firmas, fecha: m.fecha };
+    if (r.estado === "vigente") {
+      if (!r.fecha || !r.motor || !r.firmas) return { estado: "error" };
+      const edad = Date.now() / 1000 - r.fecha;
+      if (edad > 7 * 86400 || edad < -3600) r.estado = "actualizar";
+    }
+    return r;
+  }
+
+  // Puerto independiente del análisis. Estas acciones no aceptan archivos,
+  // rutas, direcciones de descarga ni parámetros adicionales.
+  async function gestionar(accion, signal) {
+    if (accion !== "estado" && accion !== "actualizar") return { estado: "error" };
+    const estado = await autorizar(signal);
+    if (estado) return { estado };
+    return new Promise(resolve => {
+      let puerto, fin = false;
+      const cancelar = () => cerrar({ estado: "cancelado" });
+      const reloj = setTimeout(() => cerrar({ estado: "agotado" }), accion === "actualizar" ? 610000 : 20000);
+      function cerrar(resultado) {
+        if (fin) return;
+        fin = true;
+        clearTimeout(reloj);
+        signal?.removeEventListener("abort", cancelar);
+        try { puerto?.disconnect(); } catch { /* ya cerrado */ }
+        resolve(resultado);
+      }
+      if (signal?.aborted) return cancelar();
+      signal?.addEventListener("abort", cancelar, { once: true });
+      try {
+        puerto = chrome.runtime.connectNative(HOST);
+        puerto.onDisconnect.addListener(() => {
+          void chrome.runtime.lastError;
+          cerrar({ estado: "noDisponible" });
+        });
+        puerto.onMessage.addListener(m => cerrar(leerEstado(m)));
+        puerto.postMessage({ version: 2, accion });
+      } catch { cerrar({ estado: "noDisponible" }); }
+    });
+  }
+  globalThis.CentinelaAntivirus = Object.freeze({ revisar, combinar, escanear, gestionar });
 })();

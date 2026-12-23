@@ -34,10 +34,23 @@
       <h2 data-t="av.titulo"></h2>
       <strong id="base-av"></strong>
       <p data-t="av.resumen"></p>
-      <details>
+      <section class="motor" aria-labelledby="motor-titulo">
+        <h3 id="motor-titulo" translate="no">ClamAV</h3>
+        <div role="status" aria-atomic="true" class="estado-motor">
+          <p id="motor-estado"></p>
+          <p id="motor-datos" class="menor" hidden></p>
+        </div>
+        <progress id="motor-progreso" aria-labelledby="motor-estado" hidden></progress>
+        <p class="menor" id="motor-red" data-t="av.gestion.red"></p>
+        <div class="acciones-motor">
+          <button type="button" id="ver-motor" class="boton" data-t="av.gestion.ver"></button>
+          <button type="button" id="actualizar-motor" class="boton lleno" aria-describedby="motor-red" data-t="av.gestion.descarga"></button>
+          <button type="button" id="cancelar-motor" class="boton" data-t="av.gestion.cancelar" hidden></button>
+        </div>
+      </section>
+      <details id="ayuda-motor">
         <summary data-t="av.ayuda"></summary>
         <p data-t="av.pasos"></p>
-        <code id="id-extension" translate="no"></code>
         <button id="revocar" type="button" class="enlace" data-t="av.quitar" hidden></button>
       </details>
     </div>

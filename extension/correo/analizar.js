@@ -11,6 +11,7 @@
   const AV = globalThis.CentinelaAntivirus, F = globalThis.CentinelaFirmas;
   let ultimo = null;
   let operacion;
+  let gestion = null, motor = { estado: "inicio" };
   let turno = 0;
   let aviso = null;    // qué dice el centinela: null (espera), "leyendo", "listo" o "error"
   let encima = false;  // hay un archivo en el aire, a punto de soltarse
@@ -84,8 +85,9 @@
 
   function pintar(nuevo) {
     $("modulo").textContent = L.nombre;
-    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.idioma), fecha: F.fecha }) : L.t("av.error");
-    $("id-extension").textContent = globalThis.chrome?.runtime?.id || "";
+    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.idioma),
+      fecha: new Date(F.fecha).toLocaleDateString(L.idioma, { dateStyle: "medium", timeZone: "UTC" }) }) : L.t("av.error");
+    pintarMotor();
     $("elegir").textContent = L.t(ultimo ? "archivo.otro" : "archivo.elegir");
     zona.classList.toggle("compacta", !!ultimo);
     pintarEjemplos();
@@ -106,9 +108,12 @@
         av.revisados ? h("p", { class: "menor", text: L.t(av.revisados === 1 ? "av.uno" : "av.dentro", { n: av.revisados }) }) : null,
         av.incompleto && av.estado !== "error" ? h("p", { text: L.t("av.incompleto") }) : null,
         h("div", { class: "clam" },
-          h("p", { id: "clam-estado", class: clam.estado === "detectado" ? "alerta" : "", text: L.t("av.clam." + clam.estado) }),
+          h("p", { id: "clam-estado", class: clam.estado === "detectado" ? "alerta" : "", text: textoAnalisis(clam) }),
           !["omitido", "detectado", "prueba", "sinCoincidencia"].includes(clam.estado)
-            ? h("button", { id: "clam", type: "button", class: "boton", text: L.t(clam.estado === "leyendo" ? "av.cancelar" : "av.boton"), onclick: conClam }) : null)),
+            ? h("button", { id: "clam", type: "button", class: "boton", disabled: !!gestion,
+              text: L.t(clam.estado === "leyendo" ? "av.cancelar" : "av.boton"), onclick: conClam }) : null),
+        ["actualizar", "noDisponible", "error"].includes(clam.estado)
+          ? h("button", { type: "button", class: "enlace", text: L.t("av.gestion.ir"), onclick: irAlMotor }) : null),
       h("dl", { class: "datos" },
         h("dt", { text: L.t("archivo.tam") }), h("dd", { text: tamano(r.tam) }),
         h("dt", { text: L.t("archivo.huella") }),
@@ -177,25 +182,87 @@
     }
   }
 
+  // Consultar la base local y actualizarla son acciones distintas. Ninguna
+  // usa el archivo seleccionado ni vuelve a analizarlo en segundo plano.
+  const verMotor = $("ver-motor"), actualizarMotor = $("actualizar-motor"), cancelarMotor = $("cancelar-motor");
+  function textoAnalisis(clam) {
+    const reintentar = motor.estado === "vigente" && ["noDisponible", "actualizar", "denegado"].includes(clam.estado);
+    return L.t("av.clam." + (reintentar ? "reintentar" : clam.estado));
+  }
+  function irAlMotor() {
+    const destino = gestion ? cancelarMotor : verMotor;
+    destino.focus({ preventScroll: true });
+    destino.closest(".motor").scrollIntoView({ block: "center" });
+  }
+  function pintarMotor() {
+    const { estado, motor: version, firmas, fecha } = motor;
+    const tono = estado === "vigente" ? "ok" : estado === "inicio" ? "inactivo"
+      : gestion || ["actualizar", "ausente", "ocupado", "cancelado"].includes(estado) ? "aviso" : "fallo";
+    verMotor.closest(".motor").dataset.tono = tono;
+    const texto = L.t("av.gestion." + estado);
+    if ($("motor-estado").textContent !== texto) $("motor-estado").textContent = texto;
+    const datos = [];
+    if (version) datos.push("ClamAV " + version);
+    if (firmas) datos.push(L.t("av.gestion.base", { n: firmas }));
+    if (fecha) datos.push(new Intl.DateTimeFormat(L.idioma, { dateStyle: "medium", timeStyle: "short" }).format(fecha * 1000));
+    const meta = $("motor-datos");
+    if (meta.textContent !== datos.join(" · ")) meta.textContent = datos.join(" · ");
+    meta.hidden = !datos.length;
+    $("motor-progreso").hidden = cancelarMotor.hidden = !gestion;
+    verMotor.disabled = actualizarMotor.disabled = !!gestion || ultimo?.clam.estado === "leyendo";
+    if ($("clam")) $("clam").disabled = !!gestion;
+    if (ultimo && $("clam-estado")) $("clam-estado").textContent = textoAnalisis(ultimo.clam);
+  }
+  async function gestionar(accion, boton) {
+    if (gestion || ultimo?.clam.estado === "leyendo") return;
+    const devolverFoco = boton === document.activeElement;
+    const solicitud = gestion = new AbortController();
+    const respuesta = AV.gestionar(accion, solicitud.signal);
+    motor = { estado: accion === "estado" ? "consultando" : "descargando" };
+    pintarMotor();
+    if (devolverFoco) cancelarMotor.focus({ preventScroll: true });
+    const r = await respuesta;
+    if (gestion !== solicitud) return;
+    const alFinal = cancelarMotor === document.activeElement;
+    gestion = null;
+    motor = r;
+    pintarMotor();
+    if (alFinal) boton.focus({ preventScroll: true });
+    verPermiso();
+  }
+  verMotor.addEventListener("click", () => gestionar("estado", verMotor));
+  actualizarMotor.addEventListener("click", () => gestionar("actualizar", actualizarMotor));
+  cancelarMotor.addEventListener("click", () => gestion?.abort());
+
   const permiso = { permissions: ["nativeMessaging"] };
   async function verPermiso() {
     try { $("revocar").hidden = !(await chrome.permissions.contains(permiso)); }
     catch { $("revocar").hidden = true; }
   }
-  $("revocar").addEventListener("click", async () => {
+  function cerrarMotor() {
     if (ultimo?.clam.estado === "leyendo") operacion.abort();
+    gestion?.abort();
+    gestion = null;
+    motor = { estado: "inicio" };
+    pintarMotor();
+  }
+  $("revocar").addEventListener("click", async () => {
+    cerrarMotor();
     try {
       const ok = await chrome.permissions.remove(permiso);
       T.avisar(L.t(ok ? "av.retirado" : "av.falloPermiso"));
     } catch { T.avisar(L.t("av.falloPermiso")); }
     verPermiso();
   });
-  globalThis.chrome?.permissions?.onRemoved?.addListener(verPermiso);
+  globalThis.chrome?.permissions?.onRemoved?.addListener(cambio => {
+    if (cambio.permissions?.includes("nativeMessaging")) cerrarMotor();
+    verPermiso();
+  });
   verPermiso();
 
   async function conClam() {
     const actual = ultimo;
-    if (!actual) return;
+    if (!actual || gestion) return;
     if (actual.clam.estado === "leyendo") { operacion.abort(); return; }
     operacion = new AbortController();
     const promesa = AV.escanear(actual.archivo, actual.av.huella, operacion.signal);
@@ -209,6 +276,9 @@
     verPermiso();
     if (ultimo !== actual) return;
     actual.clam = respuesta;
+    if (["actualizar", "noDisponible", "denegado"].includes(respuesta.estado)) {
+      motor = { estado: respuesta.estado };
+    }
     actual.r = AV.combinar(actual.base, actual.av, respuesta);
     pintar(true);
     T.avisar(L.t("av.clam." + respuesta.estado));
@@ -222,6 +292,7 @@
     const signal = operacion.signal;
     ultimo = null;
     resultado.replaceChildren();
+    pintarMotor();
     decir("leyendo");
     try {
       // Hasta 64 MB se lee entero; de los más grandes, solo el principio.

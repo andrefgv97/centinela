@@ -134,7 +134,7 @@ function canal(responder, permitido = true) {
   let recibir, cerrar, desconectado = false;
   const permisos = { request: async ({ permissions }) => permissions.join() === "nativeMessaging" && permitido };
   const av = motor(F, { permissions: permisos, runtime: { connectNative(host) {
-    assert.equal(host, "com.centinela.clamav");
+    assert.equal(host, "com.centinela.integrado");
     return { onMessage: { addListener: f => { recibir = f; } }, onDisconnect: { addListener: f => { cerrar = f; } },
       disconnect: () => { desconectado = true; },
       postMessage: m => { mensajes.push(m); queueMicrotask(() => responder(m, recibir, cerrar)); } };
@@ -191,4 +191,74 @@ test("solo el revisor carga el antivirus y el permiso nativo es opcional", () =>
   for (const ruta of ["comun.js", "fondo.js", "panel.html", "correo/demo.html", "correo/correo.js"]) {
     assert.doesNotMatch(fs.readFileSync(require.resolve("../extension/" + ruta), "utf8"), /antivirus\.js|firmas\.js|connectNative/);
   }
+});
+
+test("gestión v2 en puerto separado sin nombre, archivo ni huella, incluso durante una actualización", async () => {
+  const fecha = Math.floor(Date.now() / 1000);
+  for (const accion of ["estado", "actualizar"]) {
+    const c = canal((m, responder) => {
+      responder({ version: 2, estado: "vigente", motor: "1.4.7", fecha, firmas: 28941 });
+      responder({ version: 2, estado: "error" });
+    });
+    const r = await c.av.gestionar(accion);
+    assert.deepEqual(JSON.parse(JSON.stringify(r)), { estado: "vigente", motor: "1.4.7", fecha, firmas: 28941 });
+    assert.deepEqual(JSON.parse(JSON.stringify(c.mensajes)), [{ version: 2, accion }]);
+    assert.ok(c.desconectado());
+  }
+});
+
+test("el estado de firmas valida el protocolo, la fecha, las versiones y las respuestas incompletas", async () => {
+  const v = { estado: "vigente", version: 2, motor: "1.4.7", firmas: 28941, fecha: Math.floor(Date.now() / 1000) };
+  for (const dato of [null, [], 1, {}, { estado: "vigente" }, { version: 2, estado: "vigente" },
+    { ...v, motor: undefined }, { ...v, fecha: undefined }, { ...v, firmas: undefined }, { ...v, version: 1 }, { ...v, estado: "sinCoincidencia" },
+    { ...v, firma: "Control" }, { ...v, motor: "1.5.0 extra" }, { ...v, motor: 123 },
+    { ...v, fecha: 1.5 }, { ...v, fecha: 2 ** 51 }, { ...v, fecha: "ayer" },
+    { ...v, firmas: 0 }, { ...v, firmas: -1 }, { ...v, firmas: "28941" }]) {
+    const c = canal((_, responder) => responder(dato));
+    assert.equal((await c.av.gestionar("estado")).estado, "error");
+    assert.ok(c.desconectado());
+  }
+  for (const fecha of [v.fecha - 604900, v.fecha + 7200]) {
+    const c = canal((_, responder) => responder({ ...v, fecha }));
+    assert.equal((await c.av.gestionar("estado")).estado, "actualizar");
+  }
+  for (const estado of ["actualizar", "ausente", "ocupado", "error", "agotado", "falloActualizacion"]) {
+    const c = canal((_, responder) => responder({ version: 2, estado }));
+    assert.equal((await c.av.gestionar("actualizar")).estado, estado);
+    for (const idioma of ["es", "en"]) {
+      const clave = "av.gestion." + estado;
+      assert.notEqual(globalThis.CentinelaTextos.crear(idioma).t(clave), clave);
+    }
+  }
+});
+
+test("gestión v2 sin permisos, sin host o interrumpida nunca se presenta como actualización completada", async () => {
+  const no = canal(() => {}, false);
+  assert.equal((await no.av.gestionar("actualizar")).estado, "denegado");
+  assert.equal(no.mensajes.length, 0);
+  const invalido = canal(() => {});
+  for (const accion of ["", "estado ", "reiniciar", { accion: "actualizar" }, null]) {
+    assert.equal((await invalido.av.gestionar(accion)).estado, "error");
+  }
+  assert.equal(invalido.mensajes.length, 0);
+  const falta = canal((_, responder, cerrar) => cerrar());
+  assert.equal((await falta.av.gestionar("estado")).estado, "noDisponible");
+  assert.ok(falta.desconectado());
+  const control = new AbortController();
+  const c = canal((_, responder) => {
+    control.abort();
+    responder({ version: 2, estado: "vigente" });
+  });
+  assert.equal((await c.av.gestionar("actualizar", control.signal)).estado, "cancelado");
+  assert.ok(c.desconectado());
+  assert.equal((await c.av.gestionar("estado", control.signal)).estado, "cancelado");
+  assert.equal(c.mensajes.length, 1);
+});
+
+test("una cancelación mientras se concede permiso no abre un canal ni inicia una descarga", async () => {
+  const c = canal(() => {}), controlador = new AbortController();
+  const solicitud = c.av.gestionar("actualizar", controlador.signal);
+  controlador.abort();
+  assert.equal((await solicitud).estado, "cancelado");
+  assert.deepEqual(c.mensajes, []);
 });

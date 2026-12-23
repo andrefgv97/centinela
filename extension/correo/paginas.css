@@ -15,14 +15,27 @@ body.pagina { padding: clamp(1rem, 2.6vw, 2rem) max(clamp(1rem, 4vw, 3.5rem), en
 .revisor .portada { position: sticky; top: 1.5rem; }
 .honesto { display: grid; gap: .35rem; margin-top: .6rem; padding: .9rem 1.1rem; border-left: 5px solid var(--ambar); color: var(--suave); max-width: 34rem; }
 .honesto h2 { color: var(--tinta); font-size: 1.4rem; }
-.honesto summary { color: var(--azul); cursor: pointer; line-height: 44px; font-weight: 600; }
-.honesto code { display: block; margin-top: .5rem; font: 500 .9375rem/1.5 var(--f-maquina); overflow-wrap: anywhere; }
+.honesto summary { color: var(--azul); cursor: pointer; min-height: 44px; padding-block: .65rem; line-height: 1.4; font-weight: 600; }
+.revisor .portada:has(#ayuda-motor[open]) { position: static; }
+.motor { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-top: .4rem; padding-top: .8rem; border-top: 1px dashed var(--linea); }
+.motor h3 { color: var(--tinta); display: flex; align-items: center; gap: .55rem; }
+.motor h3::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; box-shadow: var(--hundido); border: 1px solid var(--linea); background: radial-gradient(circle at 33% 26%, #fff9 2%, transparent 46%), var(--indicador, var(--velo)); }
+.motor[data-tono="ok"] { --indicador: var(--verde); }
+.motor[data-tono="aviso"] { --indicador: var(--luz); }
+.motor[data-tono="fallo"] { --indicador: var(--rojo); }
+.motor[data-tono="fallo"] #motor-estado { color: var(--rojo-letra); }
+.estado-motor { color: var(--tinta); font-weight: 500; line-height: 1.35; }
+#motor-datos { margin-top: .2rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+#motor-progreso { width: 100%; height: .5rem; accent-color: var(--azul); }
+.acciones-motor { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .25rem; }
+.acciones-motor .boton { padding-inline: .75rem; }
+.revisor .boton:disabled { cursor: wait; opacity: .65; transform: none; }
 .av-informe { display: grid; gap: .35rem; background: var(--velo); border: 1px solid var(--linea); border-radius: 5px; padding: .85rem 1rem; }
 .av-informe p { overflow-wrap: anywhere; }
 .av-informe .clam { display: flex; gap: .5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: .65rem; margin-top: .35rem; border-top: 1px dashed var(--linea); }
 .av-informe .clam p { flex: 1 1 12rem; }
 .av-informe .alerta { color: var(--rojo-letra); font-weight: 700; }
-@media (max-height: 780px) { .revisor .portada { position: static; } }
+@media (max-height: 970px), (max-width: 1140px) { .revisor .portada { position: static; } }
 
 /* La mesa de luz: un marco oscuro con el cristal encendido por debajo. */
 .zona { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem clamp(1rem, 2.4vw, 2rem); align-items: center; min-height: 21rem;

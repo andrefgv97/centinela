@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Centinela",
-  "version": "1.4.0",
+  "version": "1.5.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwmRdHgO7dt8fHzirfnsoKnWDTwUlQaJ8/NJHG1bIayoPMEV0sRIIYq1gPgD4vQWFPdScGbMTMvjXH6D4B4bxWGZtP0/Op6SGlIB85HD6Ls4U1o1u8c1IODPeDtZ9jXaicQD8TYMqg8QYD+p9r0QapvnH2oTDAfgtUXNfD8CL3FR2zKb3l3ob9vrUjlJEVg3hOI8BK9htfDRt+C3bOq3dDQXdyetKd68jnJrEu0EMFyLYJ9gjenj/HMZ7DTkgaSf/toONWLdpsBl3lMWxJN6IwVF9AhKpRii9V68XjQhucG5nNOVAgaUDo2zgNNTaoKfjKWLoMHw6gEWFZOp+T0OyTQIDAQAB",
   "description": "__MSG_descripcion__",
   "default_locale": "en",
   "minimum_chrome_version": "120",

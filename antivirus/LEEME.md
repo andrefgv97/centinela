@@ -1,4 +1,4 @@
-# Antivirus local de Centinela 1.4.0
+# Antivirus local de Centinela 1.5.0
 
 ## La revisión incluida
 
@@ -9,50 +9,34 @@ Abre **Correo seguro → Revisar un archivo** y selecciona un adjunto descargado
 - Las firmas incluidas corresponden al 15 de diciembre de 2026. Se renuevan al actualizar la extensión. El catálogo procede de los ficheros de muestras de investigaciones públicas de ESET y cubre una selección de amenazas. La licencia BSD de dos cláusulas se conserva en la extensión.
 - En Gmail y Outlook se analizan los mensajes visibles y los nombres de los adjuntos. El contenido de cada archivo se analiza únicamente cuando lo eliges. Centinela no vigila el disco ni descarga, abre, ejecuta, elimina o pone archivos en cuarentena.
 
-## ClamAV opcional en macOS y Linux
+## ClamAV integrado
 
-Para añadir una segunda opinión con una base de firmas que puedes actualizar por separado, instala ClamAV y el conector. La instalación se hace una vez por navegador y usuario. El conector requiere Python 3.9 o posterior en una ruta estable. No instala programas ni modifica configuraciones de ClamAV.
+El ZIP para Mac o Linux incluye ClamAV 1.4.7 LTS, FreshClam y el componente local. Los navegadores Chromium requieren registrar el componente por usuario. Centinela prepara los tres en una sola activación. Solo instala en tu perfil y no reemplaza una instalación global existente. No requiere Python, Homebrew ni sudo. Elige Chrome, Microsoft Edge, Brave o Chromium instalado de forma nativa. Otros navegadores, perfiles empresariales y versiones aisladas como Snap o Flatpak pueden impedir el acceso.
 
-### 1. Prepara ClamAV
+### Primera vez
 
-En macOS con Homebrew, si aún no lo tienes, instala [ClamAV](https://formulae.brew.sh/formula/clamav). Para la primera configuración, crea el archivo de FreshClam a partir del ejemplo solo si falta. El comando conserva cualquier configuración existente.
+1. Descomprime el ZIP completo. En **macOS 14.8 o posterior** abre **Iniciar Centinela**, elige tu navegador y pulsa **Activar**. En **Linux x86_64** con glibc 2.34 o posterior y libgcc_s.so.1 ejecuta `"./Iniciar Centinela" chrome` desde la carpeta extraída. Puedes sustituir chrome por edge, brave o chromium.
+2. Desactiva la versión anterior si la usabas. El identificador de esta edición es estable y puede diferir del anterior. Los ajustes y remitentes de confianza no se transfieren automáticamente. No hace falta copiar ningún ID.
+3. Abre la página de extensiones del navegador, por ejemplo `chrome://extensions`, `edge://extensions` o `brave://extensions`. Activa el modo de desarrollador, pulsa **Cargar descomprimida** y selecciona la carpeta **extension** señalada por el instalador. En Mac se abre Finder. El navegador necesita que esa carpeta permanezca en su sitio.
+4. En **Correo seguro → Revisar un archivo**, pulsa **Actualizar firmas** y concede el permiso de comunicación local si se solicita. FreshClam contacta con la infraestructura de ClamAV para descargar y comprobar las bases. El servidor recibe datos de conexión como la dirección IP. Nunca se le envía el archivo elegido. La primera descarga fue de unos 113 MB en las pruebas y puede variar. Mantén la pestaña abierta hasta ver **Firmas vigentes**.
+5. Elige un archivo y pulsa **Analizar con ClamAV**. El primer cotejo de Centinela sigue funcionando aunque todavía no se hayan descargado las firmas de ClamAV.
 
-~~~sh
-brew install clamav
-dir="$(brew --prefix)/etc/clamav"
-if [ ! -e "$dir/freshclam.conf" ] && [ -s "$dir/freshclam.conf.sample" ]; then
-  sed '/^Example$/d' "$dir/freshclam.conf.sample" > "$dir/freshclam.conf"
-fi
-freshclam
-clamscan --version
-~~~
+Esta compilación de Mac tiene firma de desarrollo ad hoc, sin Developer ID ni notarización. macOS podría bloquear su apertura. No desactives las protecciones del sistema. El motor y el instalador se probaron en Linux. En Mac se verificaron las dos arquitecturas y las huellas, sin ejecutar la aplicación.
 
-En Linux instala los paquetes de ClamAV y FreshClam de tu distribución. Por ejemplo, en Debian o Ubuntu se llaman clamav y clamav-freshclam. Si ya funciona un servicio de actualizaciones, deja que termine y comprueba la versión. Puedes consultar las [instrucciones oficiales](https://docs.clamav.net/manual/Usage/SignatureManagement.html).
+### Funcionamiento y límites
 
-La instalación y la actualización de las firmas de ClamAV usan Internet. El análisis de tus archivos se hace localmente. Comprueba que la salida de clamscan --version incluya una versión y una fecha de firmas. El conector solicita actualizar si falta esa fecha, si tiene más de siete días o si está más de una hora en el futuro. Mantén actualizado también el motor.
+- **Ver estado** consulta el motor local, la versión de la base diaria y su fecha. **Actualizar firmas** es la única acción que inicia una descarga. Pulsa el botón con frecuencia, preferiblemente a diario. La actualización de firmas no sustituye a las nuevas versiones del motor.
+- Las bases se conservan en la carpeta privada firmas. Al terminar la actualización se prueba el motor y se guardan las huellas de las tres bases. La revisión se bloquea si faltan, si cambia su huella o si la base diaria supera siete días o tiene más de una hora de adelanto. Un fallo de red puede dejar disponibles las bases anteriores si siguen intactas y vigentes. Ante un error de actualización, comprueba la conexión y el espacio disponible, espera y vuelve a consultar el estado.
+- Cada análisis requiere una acción explícita. Se comprueba la huella del archivo completo y se envían al proceso local los bytes sin ruta ni nombre. ClamAV puede usar archivos temporales. No se abre un servicio de escucha ni se registran los contenidos. Hay un límite de 64 MiB por archivo, 128 MiB de análisis acumulado, 5 000 objetos y 16 niveles. El proceso de escaneo tiene un plazo de 75 segundos. El módulo UnRAR no está incluido. Un archivo cifrado o un formato no admitido puede impedir la inspección del contenido.
+- El análisis se puede cancelar. Las detecciones de ClamAV se suman a las alertas estructurales y de firmas. Una revisión sin coincidencias no garantiza que un archivo sea inocuo. Si hay un aviso o dudas sobre el remitente, confirma el envío por otro canal antes de abrirlo.
 
-### 2. Vincula tu navegador
+### Desvincular o retirar
 
-Carga la carpeta **extension**. En **Revisar un archivo → Configurar ClamAV** copia el identificador de 32 letras que muestra tu instalación. Abre Terminal en la carpeta que contiene **extension** y **antivirus**. Sustituye ID_DE_CENTINELA por ese identificador.
+**Activación y permisos → Retirar permiso local** revoca la autorización de la extensión. Para retirar el registro vuelve a abrir Iniciar Centinela y elige tu navegador y **Desvincular**. En Linux ejecuta `"./Iniciar Centinela" chrome --quitar` con el navegador correspondiente. Repite el paso para cada navegador vinculado.
 
-~~~sh
-python3 antivirus/instalar.py edge ID_DE_CENTINELA
-~~~
+Para retirar todos los archivos, elimina también la extensión en los navegadores donde la cargaste. Cuando ya no uses esta edición en ninguno, puedes borrar la carpeta Integrado indicada abajo. Se eliminarán sus bases descargadas. No borres la carpeta de una instalación externa de ClamAV.
 
-Usa edge, chrome, chromium o brave según el navegador. Ejecuta el instalador desde tu cuenta, sin sudo. Se crea un registro de mensajería nativa que permite solo ese identificador y una copia privada del conector con la ruta de clamscan. Si cambias la ruta de la extensión y cambia el ID, retira el registro anterior antes de vincular el nuevo. Si actualizas Python o mueves clamscan, vuelve a ejecutar el instalador.
+- Mac · `~/Library/Application Support/Centinela/Integrado`
+- Linux · `${XDG_CONFIG_HOME:-$HOME/.config}/Centinela/Integrado`
 
-### 3. Analiza un archivo
-
-Elige el archivo, pulsa **Analizar con ClamAV** y concede el permiso de comunicación con aplicaciones nativas. Cada análisis requiere un clic, incluso cuando el navegador conserva el permiso. Puedes cancelar o elegir otro archivo. El conector comprueba el tamaño y la huella y pasa solo los bytes al motor, sin nombre ni ruta. ClamAV puede usar archivos temporales en una carpeta privada durante el análisis.
-
-**Si hay una detección**, no abras el archivo. Confirma el envío por otro canal. Si ves una revisión incompleta, comprueba la instalación, la vigencia de las firmas y los límites de tamaño o cifrado. Una detección EICAR se identifica como prueba. El resultado de ClamAV nunca rebaja otras alertas.
-
-### Retirar el conector
-
-Pulsa **Configurar ClamAV → Retirar permiso local**. Para quitar también el registro y la copia del conector, usa el mismo navegador e identificador.
-
-~~~sh
-python3 antivirus/instalar.py edge ID_DE_CENTINELA --quitar
-~~~
-
-ClamAV y su base permanecen instalados. En Windows y otros sistemas puedes usar el cotejo incluido y la revisión estructural. Este instalador es para macOS y Linux.
+El conector Python de la versión 1.4.0, si lo instalaste, queda separado. Conserva su propio método de retirada. Los archivos Python de esa versión se mantienen únicamente en las fuentes.

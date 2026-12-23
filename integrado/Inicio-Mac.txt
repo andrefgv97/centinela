@@ -1,0 +1,29 @@
+CENTINELA 1.5.0  /  MAC UNIVERSAL
+ClamAV 1.4.7 incluido · Apple Silicon e Intel · macOS 14.8 o posterior
+
+1. Abre Iniciar Centinela, elige Chrome, Edge, Brave o Chromium y pulsa Activar.
+   La aplicación prepara la extensión y el motor para tu usuario. No necesitas
+   Homebrew, Python, una instalación global de ClamAV ni permisos de administrador.
+
+2. Desactiva la versión anterior de Centinela si la tenías. En la página de
+   extensiones de tu navegador activa el modo de desarrollador, pulsa
+   Cargar descomprimida y elige la carpeta extension que se señala en Finder.
+   Puedes arrastrarla al selector de carpetas. También puedes pegar este camino
+   en el selector con Mayúsculas + Comando + G.
+
+   ~/Library/Application Support/Centinela/Integrado/1.5.0/extension
+
+3. En Centinela abre Correo seguro → Revisar un archivo → Actualizar firmas.
+   Acepta el permiso de comunicación local y espera a ver «Firmas vigentes».
+   La primera descarga de las bases oficiales ronda los 113 MB. Mantén abierta
+   la pestaña. Puedes volver a pulsar Actualizar firmas en días posteriores.
+
+4. Elige un archivo y pulsa Analizar con ClamAV. El análisis es local.
+   No abras un adjunto solo porque no haya alertas.
+
+Es una compilación privada con firma de desarrollo ad hoc. No tiene Developer ID
+ni notarización de Apple y no se ha ejecutado en macOS. Si macOS bloquea la app,
+no desactives sus protecciones. El navegador necesita el componente local.
+
+Consulta Guia-del-antivirus.md para comprobar los permisos y desvincular.
+Las licencias y el origen del motor aparecen en Licencias/AVISOS.md.
