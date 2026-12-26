@@ -93,7 +93,7 @@ const CASOS = {
 (async () => {
   await Promise.all(Object.entries(CASOS).map(async ([nombre, caso], i) => {
     const p = await puesto(i + 1, { carpeta: path.join(vieja, "extension") });
-    try { await caso(p); } catch (e) { comprobar(false, `${nombre}: ${(e.stderr || e.message).trim().split("\n")[0]}`); } finally { await p.cerrar(); }
+    try { await caso(p); } catch (e) { comprobar(false, `${nombre}: ${(e.stderr || e.message).trim().split("\n")[0]}`); await p.fallo(); } finally { await p.cerrar(); }
   }));
   cerrar();
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -60,6 +60,16 @@ jobs:
       - name: Preparar el navegador
         run: sh pruebas/e2e/preparar.sh
       - run: node pruebas/e2e/${{ matrix.prueba }}.js
+        env:
+          CENTINELA_FALLOS: ${{ runner.temp }}/fallos
+      - name: Guardar lo que se veía al fallar
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7, de GitHub
+        with:
+          name: fallos-${{ matrix.prueba }}
+          path: ${{ runner.temp }}/fallos
+          if-no-files-found: ignore
+          retention-days: 3
 
   # El Chrome más antiguo que admite el manifiesto.
   antiguo:

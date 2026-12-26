@@ -50,7 +50,7 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
   // en su primer medio segundo. El foco está en «Denegar» y le sigue «Permitir».
   async function contestar(...teclas) {
     await manos("oscuro", "espera:0.7");
-    if (capturas) await ejecutar("import", ["-window", "root", path.join(capturas, `permiso-${nombre}-${++foto}.png`)], enPantalla);
+    if (capturas) await manos("foto:" + path.join(capturas, `permiso-${nombre}-${++foto}.png`));
     await manos(...teclas, "claro");
     await espera(300);
   }
@@ -66,6 +66,9 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
       await pagina.bringToFront();
       await pagina.waitForLoadState();   // a medio cargar, un interruptor no responde
       await pagina.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), selector);
+      // Una pestaña que se cargó detrás de otra aún no se ha pintado, y hasta
+      // entonces Chrome no hace caso de los clics.
+      await pagina.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       await apuntar(() => pagina.evaluate(centro, selector));
     },
     permitir: () => contestar("Tab", "Return"),
@@ -105,6 +108,16 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
         };
       })));
       return e;
+    },
+    // Lo que se veía cuando algo falló, si CENTINELA_FALLOS dice dónde guardarlo.
+    async fallo() {
+      const carpeta = process.env.CENTINELA_FALLOS;
+      if (!carpeta) return;
+      fs.mkdirSync(carpeta, { recursive: true });
+      const ruta = path.join(carpeta, `${path.basename(process.argv[1], ".js")}-${nombre}`);
+      await manos(`foto:${ruta}.png`);
+      const paginas = await Promise.all(ctx.pages().map((x) => x.evaluate(() => [location.href, document.visibilityState, document.hasFocus(), document.activeElement?.id]).catch((e) => e.message)));
+      fs.writeFileSync(`${ruta}.json`, JSON.stringify({ paginas, guardado: await fondo.evaluate(() => chrome.storage.local.get()), estado: await p.estado() }, null, 1));
     },
     async cerrar() { await ctx.close(); await web.cerrar(); xvfb.kill(); },
   };
