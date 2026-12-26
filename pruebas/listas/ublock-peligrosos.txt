@@ -1,0 +1,4 @@
+! Lista inventada para las pruebas.
+||peligrosa.test^$all
+||estafa.test^$doc
+||descarga.test/virus/$all

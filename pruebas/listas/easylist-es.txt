@@ -1,0 +1,4 @@
+[Adblock Plus 2.0]
+! Lista inventada para las pruebas.
+||anuncios-es.test^
+propio.test##.anuncio-es

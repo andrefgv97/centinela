@@ -1,0 +1,7 @@
+! Lista inventada para las pruebas, con la sintaxis de AdGuard.
+||anuncios-pt.test^$third-party
+blog.test#%#window.anuncios = false;
+blog.test$$script[tag-content="anuncio"]
+[$path=/portada]propio.test##.anuncio-ruta
+estilo.test#$#.anuncio-guardia { display: none !important; }
+estilo.test#$?#.tarjeta:has-text(Anuncio) { remove: true; }

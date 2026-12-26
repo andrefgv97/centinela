@@ -1,0 +1,5 @@
+[Adblock Plus 2.0]
+! Lista inventada para las pruebas.
+||rastreador.test^
+||mide.test^$ping,xmlhttprequest
+||mide-propio.test/pixel.gif$~third-party

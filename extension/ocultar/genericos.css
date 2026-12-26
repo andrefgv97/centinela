@@ -145,10 +145,21 @@
 #Player_Playoncontent{display:none!important}
 #Player_Playoncontent_footer{display:none!important}
 #PromotionAdBox{display:none!important}
+#PubMiddle1{display:none!important}
+#PubMiddle2{display:none!important}
+#PubRight{display:none!important}
+#PubTop1{display:none!important}
+#PubTop2{display:none!important}
+#Publi300600x{display:none!important}
+#PubliFixedLeft{display:none!important}
+#PublicidadCentro{display:none!important}
+#PublicidadSuperior{display:none!important}
+#Publicidade{display:none!important}
 #RightAd{display:none!important}
 #RightAdBlock{display:none!important}
 #RightAdSpace{display:none!important}
 #RightAdvertisement{display:none!important}
+#RobaPagina{display:none!important}
 #SidebarAd{display:none!important}
 #SidebarAdContainer{display:none!important}
 #SitenavAdslot{display:none!important}
@@ -197,6 +208,7 @@
 #ad-160x600{display:none!important}
 #ad-2{display:none!important}
 #ad-2-160x600{display:none!important}
+#ad-230x100-1{display:none!important}
 #ad-250{display:none!important}
 #ad-250x300{display:none!important}
 #ad-3{display:none!important}
@@ -218,10 +230,12 @@
 #ad-300x250_mid{display:none!important}
 #ad-300x250_mobile{display:none!important}
 #ad-300x250_top{display:none!important}
+#ad-300x40-5{display:none!important}
 #ad-300x600_top{display:none!important}
 #ad-4{display:none!important}
 #ad-5{display:none!important}
 #ad-6{display:none!important}
+#ad-635x40-1{display:none!important}
 #ad-7{display:none!important}
 #ad-728{display:none!important}
 #ad-728-90{display:none!important}
@@ -251,8 +265,6 @@
 #ad-banner-btf{display:none!important}
 #ad-banner-desktop{display:none!important}
 #ad-banner-image{display:none!important}
-#ad-banner-placement{display:none!important}
-#ad-banner-top{display:none!important}
 #ad-banner-wrap{display:none!important}
 #ad-banner_atf-label{display:none!important}
 #ad-bar{display:none!important}
@@ -268,7 +280,6 @@
 #ad-billboard-bottom{display:none!important}
 #ad-billboard01{display:none!important}
 #ad-blade{display:none!important}
-#ad-block{display:none!important}
 #ad-block-125{display:none!important}
 #ad-block-aa{display:none!important}
 #ad-block-bottom{display:none!important}
@@ -279,7 +290,6 @@
 #ad-bottom-fixed{display:none!important}
 #ad-bottom-right-container{display:none!important}
 #ad-bottom-wrapper{display:none!important}
-#ad-box{display:none!important}
 #ad-box-1{display:none!important}
 #ad-box-2{display:none!important}
 #ad-box-bottom{display:none!important}
@@ -297,7 +307,6 @@
 #ad-btm{display:none!important}
 #ad-buttons{display:none!important}
 #ad-campaign{display:none!important}
-#ad-carousel{display:none!important}
 #ad-case{display:none!important}
 #ad-center{display:none!important}
 #ad-chips{display:none!important}
@@ -446,7 +455,6 @@
 #ad-right-top{display:none!important}
 #ad-right2{display:none!important}
 #ad-right3{display:none!important}
-#ad-rotator{display:none!important}
 #ad-row{display:none!important}
 #ad-section{display:none!important}
 #ad-separator{display:none!important}
@@ -500,7 +508,6 @@
 #ad-teaser{display:none!important}
 #ad-text{display:none!important}
 #ad-three{display:none!important}
-#ad-top{display:none!important}
 #ad-top-250{display:none!important}
 #ad-top-300x250{display:none!important}
 #ad-top-728{display:none!important}
@@ -525,7 +532,6 @@
 #ad-wide-leaderboard{display:none!important}
 #ad-wrap{display:none!important}
 #ad-wrap2{display:none!important}
-#ad-wrapper{display:none!important}
 #ad-wrapper-728x90{display:none!important}
 #ad-wrapper-footer-1{display:none!important}
 #ad-wrapper-main-1{display:none!important}
@@ -542,6 +548,7 @@
 #ad300_250{display:none!important}
 #ad336{display:none!important}
 #ad336x280{display:none!important}
+#ad4{display:none!important}
 #ad468{display:none!important}
 #ad468x60{display:none!important}
 #ad480x60{display:none!important}
@@ -601,7 +608,6 @@
 #adColumn{display:none!important}
 #adColumn3{display:none!important}
 #adComponentWrapper{display:none!important}
-#adContainer{display:none!important}
 #adContainer_1{display:none!important}
 #adContainer_2{display:none!important}
 #adContainer_3{display:none!important}
@@ -621,6 +627,7 @@
 #adFot{display:none!important}
 #adFrame{display:none!important}
 #adGallery{display:none!important}
+#adGgV160{display:none!important}
 #adGoogleText{display:none!important}
 #adHeader{display:none!important}
 #adHeaderTop{display:none!important}
@@ -665,7 +672,6 @@
 #adMeld{display:none!important}
 #adMessage{display:none!important}
 #adMid2{display:none!important}
-#adModal{display:none!important}
 #adMpu{display:none!important}
 #adMpuBottom{display:none!important}
 #adOuter{display:none!important}
@@ -748,24 +754,20 @@
 #adUnit{display:none!important}
 #adWideSkyscraper{display:none!important}
 #adWrap{display:none!important}
-#adWrapper{display:none!important}
 #adWrapperSky{display:none!important}
-#ad_1{display:none!important}
 #ad_160{display:none!important}
 #ad_160_600{display:none!important}
 #ad_160_600_2{display:none!important}
 #ad_160x160{display:none!important}
 #ad_160x600{display:none!important}
-#ad_2{display:none!important}
 #ad_250{display:none!important}
 #ad_250x250{display:none!important}
-#ad_3{display:none!important}
+#ad_250x300{display:none!important}
 #ad_300{display:none!important}
 #ad_300_250{display:none!important}
 #ad_300_250_1{display:none!important}
 #ad_300x250{display:none!important}
 #ad_336{display:none!important}
-#ad_4{display:none!important}
 #ad_468_60{display:none!important}
 #ad_468x60{display:none!important}
 #ad_5{display:none!important}
@@ -797,7 +799,6 @@
 #ad_article2_2{display:none!important}
 #ad_article3_1{display:none!important}
 #ad_article3_2{display:none!important}
-#ad_banner{display:none!important}
 #ad_banner_1{display:none!important}
 #ad_banner_468x60{display:none!important}
 #ad_banner_728x90{display:none!important}
@@ -918,7 +919,6 @@
 #ad_left_skyscraper{display:none!important}
 #ad_left_top{display:none!important}
 #ad_leftslot{display:none!important}
-#ad_link{display:none!important}
 #ad_links{display:none!important}
 #ad_links_footer{display:none!important}
 #ad_lnk{display:none!important}
@@ -1032,7 +1032,6 @@
 #ad_takeover{display:none!important}
 #ad_tall{display:none!important}
 #ad_tbl{display:none!important}
-#ad_top{display:none!important}
 #ad_topBanner{display:none!important}
 #ad_topScroller{display:none!important}
 #ad_top_728x90{display:none!important}
@@ -1078,7 +1077,6 @@
 #adbannerleft{display:none!important}
 #adbannerright{display:none!important}
 #adbannerwidget{display:none!important}
-#adbar{display:none!important}
 #adbig{display:none!important}
 #adblade{display:none!important}
 #adblade_ad{display:none!important}
@@ -1093,7 +1091,6 @@
 #adbottom{display:none!important}
 #adbottomleft{display:none!important}
 #adbottomright{display:none!important}
-#adbox{display:none!important}
 #adbox--hot_news_ad{display:none!important}
 #adbox--page_bottom_ad{display:none!important}
 #adbox--page_top_ad{display:none!important}
@@ -1115,8 +1112,6 @@
 #adclose{display:none!important}
 #adcolContent{display:none!important}
 #adcolumn{display:none!important}
-#adcontainer{display:none!important}
-#adcontainer1{display:none!important}
 #adcontainer2{display:none!important}
 #adcontainer3{display:none!important}
 #adcontainer5{display:none!important}
@@ -1138,7 +1133,6 @@
 #adhalfpage{display:none!important}
 #adhead{display:none!important}
 #adheader{display:none!important}
-#adhesion{display:none!important}
 #adhesionAdSlot{display:none!important}
 #adhesionUnit{display:none!important}
 #adhide{display:none!important}
@@ -1232,7 +1226,6 @@
 #ads-bot{display:none!important}
 #ads-bottom{display:none!important}
 #ads-col{display:none!important}
-#ads-container{display:none!important}
 #ads-container-2{display:none!important}
 #ads-container-anchor{display:none!important}
 #ads-container-single{display:none!important}
@@ -1243,7 +1236,6 @@
 #ads-footer-inner{display:none!important}
 #ads-footer-wrap{display:none!important}
 #ads-google{display:none!important}
-#ads-header{display:none!important}
 #ads-header-728{display:none!important}
 #ads-home-468{display:none!important}
 #ads-horizontal{display:none!important}
@@ -1252,7 +1244,6 @@
 #ads-leader{display:none!important}
 #ads-leaderboard{display:none!important}
 #ads-leaderboard1{display:none!important}
-#ads-left{display:none!important}
 #ads-left-top{display:none!important}
 #ads-lrec{display:none!important}
 #ads-main{display:none!important}
@@ -1278,12 +1269,10 @@
 #ads-vertical{display:none!important}
 #ads-vertical-wrapper{display:none!important}
 #ads-wrap{display:none!important}
-#ads-wrapper{display:none!important}
 #ads1{display:none!important}
 #ads120{display:none!important}
 #ads125{display:none!important}
 #ads1_box{display:none!important}
-#ads2{display:none!important}
 #ads2_block{display:none!important}
 #ads2_box{display:none!important}
 #ads2_container{display:none!important}
@@ -1306,7 +1295,6 @@
 #ads728x90top{display:none!important}
 #adsBar{display:none!important}
 #adsBottom{display:none!important}
-#adsContainer{display:none!important}
 #adsContent{display:none!important}
 #adsDisplay{display:none!important}
 #adsHeader{display:none!important}
@@ -1314,6 +1302,7 @@
 #adsLREC{display:none!important}
 #adsLeft{display:none!important}
 #adsLinkFooter{display:none!important}
+#adsMiddle{display:none!important}
 #adsMobileFixed{display:none!important}
 #adsMpu{display:none!important}
 #adsPanel{display:none!important}
@@ -1400,6 +1389,7 @@
 #ads_right{display:none!important}
 #ads_right_sidebar{display:none!important}
 #ads_right_top{display:none!important}
+#ads_singles_bottom{display:none!important}
 #ads_slide_div{display:none!important}
 #ads_space{display:none!important}
 #ads_space_header{display:none!important}
@@ -1410,6 +1400,7 @@
 #ads_text{display:none!important}
 #ads_textlinks{display:none!important}
 #ads_title{display:none!important}
+#ads_top{display:none!important}
 #ads_top2{display:none!important}
 #ads_top:not(a){display:none!important}
 #ads_top_banner{display:none!important}
@@ -1451,6 +1442,7 @@
 #adsense-wrap{display:none!important}
 #adsense1{display:none!important}
 #adsense2{display:none!important}
+#adsense2pos{display:none!important}
 #adsense468{display:none!important}
 #adsense6{display:none!important}
 #adsense728{display:none!important}
@@ -1458,6 +1450,7 @@
 #adsenseContainer{display:none!important}
 #adsenseHeader{display:none!important}
 #adsenseLeft{display:none!important}
+#adsensePreCuerpo{display:none!important}
 #adsenseWrap{display:none!important}
 #adsense_banner_top{display:none!important}
 #adsense_block{display:none!important}
@@ -1475,11 +1468,13 @@
 #adsenseheader{display:none!important}
 #adsensehorizontal{display:none!important}
 #adsensempu{display:none!important}
+#adsensepo{display:none!important}
 #adsenseskyscraper{display:none!important}
 #adsensetext{display:none!important}
 #adsensetop{display:none!important}
-#adsensewide{display:none!important}
 #adserv{display:none!important}
+#adsforsearchGrid{display:none!important}
+#adsforsearch_content{display:none!important}
 #adsframe_2{display:none!important}
 #adside{display:none!important}
 #adsimage{display:none!important}
@@ -1556,7 +1551,6 @@
 #adstrip{display:none!important}
 #adtab{display:none!important}
 #adtext{display:none!important}
-#adtop{display:none!important}
 #adtxt{display:none!important}
 #adunit{display:none!important}
 #adunit-article-bottom{display:none!important}
@@ -1594,9 +1588,7 @@
 #adv-scrollable{display:none!important}
 #adv-sticky-1{display:none!important}
 #adv-sticky-2{display:none!important}
-#adv-text{display:none!important}
 #adv-title{display:none!important}
-#adv-top{display:none!important}
 #adv-top-skin{display:none!important}
 #adv300x250{display:none!important}
 #adv300x250container{display:none!important}
@@ -1624,24 +1616,31 @@
 #adv_Skin{display:none!important}
 #adv_bootom{display:none!important}
 #adv_border{display:none!important}
+#adv_bottom_1{display:none!important}
 #adv_center{display:none!important}
-#adv_config{display:none!important}
 #adv_contents{display:none!important}
 #adv_footer{display:none!important}
 #adv_holder{display:none!important}
 #adv_leaderboard{display:none!important}
+#adv_left_1{display:none!important}
+#adv_middle{display:none!important}
+#adv_middle_2{display:none!important}
 #adv_mob{display:none!important}
 #adv_mpu1{display:none!important}
 #adv_mpu2{display:none!important}
 #adv_network{display:none!important}
 #adv_overlay{display:none!important}
 #adv_overlay_content{display:none!important}
+#adv_position_1{display:none!important}
+#adv_position_4{display:none!important}
 #adv_r{display:none!important}
 #adv_right{display:none!important}
 #adv_skin{display:none!important}
 #adv_sky{display:none!important}
 #adv_textlink{display:none!important}
 #adv_top{display:none!important}
+#adv_top_1{display:none!important}
+#adv_top_right{display:none!important}
 #adv_wallpaper{display:none!important}
 #adv_wallpaper2{display:none!important}
 #advads_ad_widget-18{display:none!important}
@@ -1721,7 +1720,6 @@
 #adverticum_r_above{display:none!important}
 #adverticum_r_above_container{display:none!important}
 #adverticum_r_side_container{display:none!important}
-#advertise{display:none!important}
 #advertise-block{display:none!important}
 #advertise-here{display:none!important}
 #advertise-sidebar{display:none!important}
@@ -1853,6 +1851,8 @@
 #afc-container{display:none!important}
 #affiliate_2{display:none!important}
 #affiliate_ad{display:none!important}
+#afsposicion1{display:none!important}
+#afsposicion2{display:none!important}
 #after-dfp-ad-mid1{display:none!important}
 #after-dfp-ad-mid2{display:none!important}
 #after-dfp-ad-mid3{display:none!important}
@@ -1872,6 +1872,7 @@
 #anchorAd{display:none!important}
 #aniview--player{display:none!important}
 #aniview-ads{display:none!important}
+#anunciosGoogle{display:none!important}
 #aom-ad-right_side_1{display:none!important}
 #aom-ad-right_side_2{display:none!important}
 #aom-ad-top{display:none!important}
@@ -1898,7 +1899,6 @@
 #articleLeftAdColumn{display:none!important}
 #articleSideAd{display:none!important}
 #articleTop-ads{display:none!important}
-#article_ad{display:none!important}
 #article_ad_1{display:none!important}
 #article_ad_3{display:none!important}
 #article_ad_bottom{display:none!important}
@@ -1920,6 +1920,8 @@
 #aside_ad{display:none!important}
 #asideads{display:none!important}
 #asinglead{display:none!important}
+#audimaAdDesktop{display:none!important}
+#avazu_ads_slide{display:none!important}
 #ax-billboard{display:none!important}
 #ax-billboard-bottom{display:none!important}
 #ax-billboard-sub{display:none!important}
@@ -1933,10 +1935,11 @@
 #backgroundadvert{display:none!important}
 #banADbanner{display:none!important}
 #banner-300x250{display:none!important}
+#banner-300x600-area{display:none!important}
 #banner-468x60{display:none!important}
 #banner-728{display:none!important}
 #banner-728x90{display:none!important}
-#banner-ad{display:none!important}
+#banner-728x90-area{display:none!important}
 #banner-ad-container{display:none!important}
 #banner-ad-large{display:none!important}
 #banner-ads{display:none!important}
@@ -1973,6 +1976,7 @@
 #banner_pos2_ddb_0{display:none!important}
 #banner_pos3_ddb_0{display:none!important}
 #banner_pos4_ddb_0{display:none!important}
+#banner_publi{display:none!important}
 #banner_sedo{display:none!important}
 #banner_slot{display:none!important}
 #banner_spacer{display:none!important}
@@ -1988,6 +1992,7 @@
 #banneradvert3{display:none!important}
 #banneradvertise{display:none!important}
 #bannerplayer-wrap{display:none!important}
+#barraPublicidade{display:none!important}
 #baseboard-ad{display:none!important}
 #baseboard-ad-wrapper{display:none!important}
 #bbContentAds{display:none!important}
@@ -2076,6 +2081,10 @@
 #blogad{display:none!important}
 #blogad-wrapper{display:none!important}
 #blogads{display:none!important}
+#bloque-publicidad-1{display:none!important}
+#bloque-publicidad-2{display:none!important}
+#bloque-publicidad-9{display:none!important}
+#bloque-publicidad-campania{display:none!important}
 #bm-HeaderAd{display:none!important}
 #bn_ad{display:none!important}
 #bnr-300x250{display:none!important}
@@ -2212,7 +2221,6 @@
 #cellAd{display:none!important}
 #center-ad{display:none!important}
 #center-ad-group{display:none!important}
-#centerads{display:none!important}
 #ch-ad-outer-right{display:none!important}
 #ch-ads{display:none!important}
 #channel_ad{display:none!important}
@@ -2248,9 +2256,11 @@
 #connatix_placeholder_desktop{display:none!important}
 #container-ad{display:none!important}
 #container_ad{display:none!important}
+#contenedor_pub_superior{display:none!important}
 #content-ad{display:none!important}
 #content-ad-side{display:none!important}
 #content-ads{display:none!important}
+#content-ads-top{display:none!important}
 #content-adver{display:none!important}
 #content-contentad{display:none!important}
 #content-header-ad{display:none!important}
@@ -2281,6 +2291,7 @@
 #cornerad{display:none!important}
 #coverads{display:none!important}
 #criteoAd{display:none!important}
+#ctl00_PublicidadSuperior{display:none!important}
 #cubeAd{display:none!important}
 #cube_ad{display:none!important}
 #cube_ads{display:none!important}
@@ -2289,6 +2300,8 @@
 #customad{display:none!important}
 #cxense-recs-in-article{display:none!important}
 #ddb_fluid_native_ddb_0{display:none!important}
+#deadblocker_dialog{display:none!important}
+#derpub{display:none!important}
 #desktop-ad-top{display:none!important}
 #desktop-sidebar-ad{display:none!important}
 #desktop_middle_ad_fixed{display:none!important}
@@ -2459,6 +2472,9 @@
 #em_ad_superbanner{display:none!important}
 #embedAD{display:none!important}
 #embedADS{display:none!important}
+#eplAdDivlateralder{display:none!important}
+#eplAdDivlateralizq{display:none!important}
+#eplAdDivtopbanner{display:none!important}
 #event_ads{display:none!important}
 #events-adv-side1{display:none!important}
 #events-adv-side2{display:none!important}
@@ -2481,6 +2497,7 @@
 #first-ads{display:none!important}
 #first_ad{display:none!important}
 #firstad{display:none!important}
+#fix_publicidad_inferior{display:none!important}
 #fixed-ad{display:none!important}
 #fixedAd{display:none!important}
 #fixedban{display:none!important}
@@ -2502,7 +2519,6 @@
 #footAdArea{display:none!important}
 #footAds{display:none!important}
 #footad{display:none!important}
-#footer-ad{display:none!important}
 #footer-ad-728{display:none!important}
 #footer-ad-block{display:none!important}
 #footer-ad-box{display:none!important}
@@ -2512,7 +2528,6 @@
 #footer-ad-slot{display:none!important}
 #footer-ad-unit{display:none!important}
 #footer-ad-wrapper{display:none!important}
-#footer-ads{display:none!important}
 #footer-adspace{display:none!important}
 #footer-adv{display:none!important}
 #footer-advert{display:none!important}
@@ -2538,7 +2553,6 @@
 #footerAdverts{display:none!important}
 #footerGoogleAd{display:none!important}
 #footer_AdArea{display:none!important}
-#footer_ad{display:none!important}
 #footer_ad_block{display:none!important}
 #footer_ad_container{display:none!important}
 #footer_ad_frame{display:none!important}
@@ -2571,10 +2585,10 @@
 #ft-ads{display:none!important}
 #full_banner_ad{display:none!important}
 #fwAdBox{display:none!important}
-#fwdevpDiv0{display:none!important}
 #fwdevpDiv1{display:none!important}
 #fwdevpDiv2{display:none!important}
 #g-outbrain{display:none!important}
+#gAddTop{display:none!important}
 #gAds{display:none!important}
 #gStickyAd{display:none!important}
 #g_ad{display:none!important}
@@ -2621,7 +2635,7 @@
 #goads{display:none!important}
 #gooadtop{display:none!important}
 #google-ad{display:none!important}
-#google-ads{display:none!important}
+#google-ad2{display:none!important}
 #google-ads-bottom{display:none!important}
 #google-ads-bottom-container{display:none!important}
 #google-ads-container{display:none!important}
@@ -2665,6 +2679,7 @@
 #googleadleft{display:none!important}
 #googleads{display:none!important}
 #googleads1{display:none!important}
+#googleads_dr{display:none!important}
 #googleadsense{display:none!important}
 #googleadstop{display:none!important}
 #googlebanner{display:none!important}
@@ -2705,7 +2720,6 @@
 #head_advert{display:none!important}
 #headad{display:none!important}
 #headadvert{display:none!important}
-#header-ad{display:none!important}
 #header-ad-background{display:none!important}
 #header-ad-block{display:none!important}
 #header-ad-bottom{display:none!important}
@@ -2738,7 +2752,6 @@
 #header-banner-ad-wrapper{display:none!important}
 #header-block-ads{display:none!important}
 #header-box-ads{display:none!important}
-#headerAd{display:none!important}
 #headerAdBackground{display:none!important}
 #headerAdContainer{display:none!important}
 #headerAdSpace{display:none!important}
@@ -2749,7 +2762,6 @@
 #headerAdv{display:none!important}
 #headerAdvert{display:none!important}
 #headerTopAd{display:none!important}
-#header_ad{display:none!important}
 #header_ad_728{display:none!important}
 #header_ad_728_90{display:none!important}
 #header_ad_banner{display:none!important}
@@ -3058,7 +3070,6 @@
 #left_side_ads{display:none!important}
 #left_sidebar_ads{display:none!important}
 #left_top_ad{display:none!important}
-#leftad{display:none!important}
 #leftadg{display:none!important}
 #leftads{display:none!important}
 #leftcolAd{display:none!important}
@@ -3066,6 +3077,8 @@
 #leftforumad{display:none!important}
 #leftrail_dynamic_ad_wrapper{display:none!important}
 #lg-banner-ad{display:none!important}
+#liBannerDireita{display:none!important}
+#liPublicidadeAdsense{display:none!important}
 #ligatus{display:none!important}
 #ligatus_adv{display:none!important}
 #ligatusdiv{display:none!important}
@@ -3198,7 +3211,6 @@
 #module_ad{display:none!important}
 #module_box_ad{display:none!important}
 #monsterAd{display:none!important}
-#mplayer-embed{display:none!important}
 #mpu-ad{display:none!important}
 #mpu-advert{display:none!important}
 #mpu-cont{display:none!important}
@@ -3257,8 +3269,15 @@
 #ng-ad-lbl{display:none!important}
 #ni-ad-row{display:none!important}
 #nk_ad_top{display:none!important}
+#noticias-publicidad-1{display:none!important}
+#noticias-publicidad-2{display:none!important}
+#noticias-publicidad-3{display:none!important}
+#noticias-publicidad-4{display:none!important}
+#noticias-publicidad-5{display:none!important}
+#noticias-publicidad-6{display:none!important}
 #notify_ad{display:none!important}
 #ntvads{display:none!important}
+#oasTOP{display:none!important}
 #openx-text-ad{display:none!important}
 #openx-widget{display:none!important}
 #original_taboola{display:none!important}
@@ -3269,7 +3288,6 @@
 #outbrain1{display:none!important}
 #outbrainAdWrapper{display:none!important}
 #outbrainWidget{display:none!important}
-#outbrain_widget_0{display:none!important}
 #outstream_connatix_container{display:none!important}
 #overlay-ad-bg{display:none!important}
 #overlay_ad{display:none!important}
@@ -3295,7 +3313,6 @@
 #pageMiddleAdWrapper{display:none!important}
 #pageRightAd{display:none!important}
 #page__outside-advertsing{display:none!important}
-#page_ad{display:none!important}
 #page_ad_top{display:none!important}
 #page_top_ad{display:none!important}
 #pageads_top{display:none!important}
@@ -3313,6 +3330,7 @@
 #pause-ads{display:none!important}
 #pauseAd{display:none!important}
 #pc-div-gpt-ad_728-3{display:none!important}
+#pch-social-share-container{display:none!important}
 #pd-footer-ad{display:none!important}
 #pencil-ad{display:none!important}
 #pencil-ad-container{display:none!important}
@@ -3334,6 +3352,7 @@
 #player_middle_ad{display:none!important}
 #player_top_ad{display:none!important}
 #playerad{display:none!important}
+#pmocntr2{display:none!important}
 #pop.div_pop{display:none!important}
 #pop_ad{display:none!important}
 #popadwrap{display:none!important}
@@ -3343,6 +3362,7 @@
 #popupBottomAd{display:none!important}
 #popup_ad_wrapper{display:none!important}
 #popupadunit{display:none!important}
+#posicion-publicidad-superior{display:none!important}
 #possible_taboola{display:none!important}
 #post-ad{display:none!important}
 #post-ads{display:none!important}
@@ -3372,7 +3392,6 @@
 #premium_ddb_0{display:none!important}
 #premiumad{display:none!important}
 #premiumads{display:none!important}
-#prerollAd{display:none!important}
 #preroll_ads{display:none!important}
 #primis-container{display:none!important}
 #primis-holder{display:none!important}
@@ -3387,9 +3406,37 @@
 #promo_ads{display:none!important}
 #pub468x60{display:none!important}
 #pub728x90{display:none!important}
+#pub_superior_left{display:none!important}
 #pubexchange_below_content{display:none!important}
-#publicidad{display:none!important}
+#pubinf{display:none!important}
+#publiEspecial{display:none!important}
+#publiLink{display:none!important}
+#publicidad-02{display:none!important}
+#publicidad-contextual{display:none!important}
+#publicidad-top{display:none!important}
+#publicidadMovil{display:none!important}
+#publicidadTablet{display:none!important}
+#publicidadTop{display:none!important}
+#publicidad_button_home{display:none!important}
+#publicidad_header{display:none!important}
+#publicidad_inferior{display:none!important}
+#publicidad_lateral_inferior{display:none!important}
+#publicidad_lateral_medio{display:none!important}
+#publicidad_lateral_superior{display:none!important}
+#publicidad_subir{display:none!important}
+#publicidad_superior{display:none!important}
+#publicidade-topo{display:none!important}
+#publicidadeIsland{display:none!important}
 #publicidadeLREC{display:none!important}
+#publicidade_not{display:none!important}
+#publicidades_top{display:none!important}
+#publicidadhead{display:none!important}
+#publicidadheadernota{display:none!important}
+#publicidadsky{display:none!important}
+#publicidadtop_content{display:none!important}
+#publicolumna{display:none!important}
+#publiheader{display:none!important}
+#publitop{display:none!important}
 #pushAd{display:none!important}
 #pushDownAd{display:none!important}
 #pushdownAd{display:none!important}
@@ -3400,6 +3447,7 @@
 #quads-ad1_widget{display:none!important}
 #quads-ad2_widget{display:none!important}
 #quads-admin-ads-js{display:none!important}
+#queTooltip{display:none!important}
 #r89-desktop-top-ad{display:none!important}
 #radio-ad-container{display:none!important}
 #rail-ad-wrap{display:none!important}
@@ -3431,7 +3479,6 @@
 #reklama_right_up{display:none!important}
 #related-ads{display:none!important}
 #related_ad{display:none!important}
-#related_ads{display:none!important}
 #related_ads_box{display:none!important}
 #removeAdsSidebar{display:none!important}
 #removeadlink{display:none!important}
@@ -3477,7 +3524,6 @@
 #rightAdUnit{display:none!important}
 #rightAd_rdr{display:none!important}
 #rightAds{display:none!important}
-#rightAdsDiv{display:none!important}
 #rightBlockAd{display:none!important}
 #rightBottomAd{display:none!important}
 #rightColAd{display:none!important}
@@ -3493,7 +3539,6 @@
 #right_ad_container{display:none!important}
 #right_ad_top{display:none!important}
 #right_ad_wrapper{display:none!important}
-#right_ads{display:none!important}
 #right_ads_box{display:none!important}
 #right_adsense{display:none!important}
 #right_advert{display:none!important}
@@ -3512,7 +3557,6 @@
 #right_sidebar_ads{display:none!important}
 #right_top_ad{display:none!important}
 #right_top_gad{display:none!important}
-#rightad{display:none!important}
 #rightad1{display:none!important}
 #rightadBorder{display:none!important}
 #rightadBorder1{display:none!important}
@@ -3569,7 +3613,6 @@
 #show_ads{display:none!important}
 #showads{display:none!important}
 #showcaseAd{display:none!important}
-#side-ad{display:none!important}
 #side-ad-container{display:none!important}
 #side-ads{display:none!important}
 #side-ads-box{display:none!important}
@@ -3606,7 +3649,6 @@
 #sideadscol{display:none!important}
 #sideadvert{display:none!important}
 #sideadzone{display:none!important}
-#sidebar-ad{display:none!important}
 #sidebar-ad-1{display:none!important}
 #sidebar-ad-2{display:none!important}
 #sidebar-ad-block{display:none!important}
@@ -3726,6 +3768,7 @@
 #slidead{display:none!important}
 #slideboxad{display:none!important}
 #slider-ad{display:none!important}
+#slider-oferplan{display:none!important}
 #sliderAdHolder{display:none!important}
 #slider_ad{display:none!important}
 #sm-banner-ad{display:none!important}
@@ -3736,6 +3779,7 @@
 #smallads{display:none!important}
 #smallerAd{display:none!important}
 #sp-adv-banner-top{display:none!important}
+#sp-top-ads{display:none!important}
 #specialAd{display:none!important}
 #special_ads{display:none!important}
 #specialadfeatures{display:none!important}
@@ -3786,6 +3830,7 @@
 #sponsor_posts{display:none!important}
 #sponsor_right{display:none!important}
 #sponsored-ads{display:none!important}
+#sponsored-container{display:none!important}
 #sponsored-footer{display:none!important}
 #sponsored-inline{display:none!important}
 #sponsored-links{display:none!important}
@@ -3876,7 +3921,6 @@
 #stickySkyAd{display:none!important}
 #sticky_sidebar_ads{display:none!important}
 #stickyad{display:none!important}
-#stickyads{display:none!important}
 #stickyleftad{display:none!important}
 #stickyrightad{display:none!important}
 #stopAdv{display:none!important}
@@ -3902,7 +3946,6 @@
 #taboola-ad{display:none!important}
 #taboola-adverts{display:none!important}
 #taboola-below{display:none!important}
-#taboola-below-article-1{display:none!important}
 #taboola-below-article-thumbnails{display:none!important}
 #taboola-below-article-thumbnails-2{display:none!important}
 #taboola-below-article-thumbnails-express{display:none!important}
@@ -3967,9 +4010,11 @@
 #textad{display:none!important}
 #textad3{display:none!important}
 #textlink-advertisement{display:none!important}
+#texto_publicidad{display:none!important}
 #textsponsor{display:none!important}
 #tile-ad{display:none!important}
 #tileAds{display:none!important}
+#titulo-publicidad{display:none!important}
 #tmInfiniteAd{display:none!important}
 #toaster_ad{display:none!important}
 #top-ad{display:none!important}
@@ -4014,7 +4059,6 @@
 #top-sponsor-ad{display:none!important}
 #top-story-ad{display:none!important}
 #topAD{display:none!important}
-#topAd{display:none!important}
 #topAd728x90{display:none!important}
 #topAdArea{display:none!important}
 #topAdBanner{display:none!important}
@@ -4117,7 +4161,6 @@
 #topadzone{display:none!important}
 #topbanner_ad{display:none!important}
 #topbanner_sponsor{display:none!important}
-#topbannerad{display:none!important}
 #topbanneradtitle{display:none!important}
 #topbar-ad{display:none!important}
 #topbarAd{display:none!important}
@@ -4128,6 +4171,7 @@
 #topleaderAd{display:none!important}
 #topleaderboardad{display:none!important}
 #topnavad{display:none!important}
+#topopublicidade{display:none!important}
 #toppannonse{display:none!important}
 #topright-ad{display:none!important}
 #toprightAdvert{display:none!important}
@@ -4322,7 +4366,6 @@
 .AdProduct{display:none!important}
 .AdRight1{display:none!important}
 .AdRight2{display:none!important}
-.AdSense{display:none!important}
 .AdSenseLeft{display:none!important}
 .AdSlot{display:none!important}
 .AdSpace{display:none!important}
@@ -4337,6 +4380,8 @@
 .Ad_Label{display:none!important}
 .Ad_Right{display:none!important}
 .Ad_container{display:none!important}
+.Adboost300x250{display:none!important}
+.Adboost300x600{display:none!important}
 .Ads--center{display:none!important}
 .Ads-768x90{display:none!important}
 .Ads-background{display:none!important}
@@ -4348,11 +4393,11 @@
 .AdsBoxSection{display:none!important}
 .AdsBoxTop{display:none!important}
 .AdsLayout__top-container{display:none!important}
+.AdsPot{display:none!important}
 .AdsRectangleWrapper{display:none!important}
 .AdsSlot{display:none!important}
 .Ads__wrapper{display:none!important}
 .Ads_header{display:none!important}
-.Adsense{display:none!important}
 .AdsenseBox{display:none!important}
 .Adsterra{display:none!important}
 .Adtext{display:none!important}
@@ -4492,6 +4537,12 @@
 .PrimisMidArticleAdUnit_desktop__dq_iB{display:none!important}
 .PrimisResponsiveStyle{display:none!important}
 .PrintAd-Slider{display:none!important}
+.PubliDereFlo{display:none!important}
+.PubliIzquiFlo{display:none!important}
+.PublicidadArriba{display:none!important}
+.PublicidadCabecera{display:none!important}
+.Publicidade{display:none!important}
+.PublicidadeSidebarSuperior{display:none!important}
 .PushdownAd{display:none!important}
 .RC-AD{display:none!important}
 .RC-AD-BOX-BOTTOM{display:none!important}
@@ -4514,6 +4565,7 @@
 .RightRailPanelAd_noPanelSmall__7yQ1M{display:none!important}
 .RightRailTrendingAd_nativeAdWrapper__dxc78{display:none!important}
 .RightTowerAd{display:none!important}
+.RobaPagina{display:none!important}
 .STR_AdBlock{display:none!important}
 .SecondaryAd{display:none!important}
 .SecondaryAdLink{display:none!important}
@@ -4572,6 +4624,7 @@
 .VerticalAd{display:none!important}
 .Video-Ad{display:none!important}
 .VideoAd{display:none!important}
+.WIDGET-Publicidad{display:none!important}
 .WPBannerizeWidget{display:none!important}
 .WP_Widget_Ad_manager{display:none!important}
 .WideAdTile{display:none!important}
@@ -4591,6 +4644,9 @@
 ._bottom_ad_wrapper{display:none!important}
 ._fullsquaread{display:none!important}
 ._has-ads{display:none!important}
+._mo_recs{display:none!important}
+._mo_recs_cti{display:none!important}
+._mo_recs_vi{display:none!important}
 ._popIn_recommend_article_ad{display:none!important}
 ._popIn_recommend_article_ad_reserved{display:none!important}
 ._table_ad_div_wide{display:none!important}
@@ -4601,6 +4657,7 @@
 .a-dserver{display:none!important}
 .a-dserver_text{display:none!important}
 .a-sponsor{display:none!important}
+.a_pub{display:none!important}
 .ab-ad_placement-article{display:none!important}
 .ablock300{display:none!important}
 .ablock468{display:none!important}
@@ -4612,7 +4669,6 @@
 .ac-lre-desktop{display:none!important}
 .ac-lre-player-ph{display:none!important}
 .ac-lre-wrapper{display:none!important}
-.ac-widget-placeholder{display:none!important}
 .ac_adbox{display:none!important}
 .acm-ad-tag-unit{display:none!important}
 .ad--300{display:none!important}
@@ -4717,7 +4773,6 @@
 .ad--wallpaper{display:none!important}
 .ad--widget{display:none!important}
 .ad--wrapper{display:none!important}
-.ad-1{display:none!important}
 .ad-120-60{display:none!important}
 .ad-120x60{display:none!important}
 .ad-120x600{display:none!important}
@@ -4728,7 +4783,6 @@
 .ad-14{display:none!important}
 .ad-160{display:none!important}
 .ad-160-160{display:none!important}
-.ad-160-600{display:none!important}
 .ad-160x600{display:none!important}
 .ad-2{display:none!important}
 .ad-200{display:none!important}
@@ -4752,6 +4806,7 @@
 .ad-300x100{display:none!important}
 .ad-300x200{display:none!important}
 .ad-300x250{display:none!important}
+.ad-300x250-solo{display:none!important}
 .ad-300x600{display:none!important}
 .ad-336{display:none!important}
 .ad-336x280{display:none!important}
@@ -4830,7 +4885,6 @@
 .ad-aps-wide{display:none!important}
 .ad-area--pd{display:none!important}
 .ad-area-small{display:none!important}
-.ad-area:not(.text-ad){display:none!important}
 .ad-article-breaker{display:none!important}
 .ad-article-inline{display:none!important}
 .ad-article-teaser{display:none!important}
@@ -4885,7 +4939,6 @@
 .ad-bigsize{display:none!important}
 .ad-billboard{display:none!important}
 .ad-bline{display:none!important}
-.ad-block{display:none!important}
 .ad-block--300{display:none!important}
 .ad-block--leader{display:none!important}
 .ad-block-300{display:none!important}
@@ -4913,7 +4966,6 @@
 .ad-bordered{display:none!important}
 .ad-borderless{display:none!important}
 .ad-bot{display:none!important}
-.ad-bottom{display:none!important}
 .ad-bottom-container{display:none!important}
 .ad-bottom-right-container{display:none!important}
 .ad-bottom728x90{display:none!important}
@@ -4932,7 +4984,6 @@
 .ad-box1{display:none!important}
 .ad-box2{display:none!important}
 .ad-box3{display:none!important}
-.ad-box:not(#ad-banner):not(:empty){display:none!important}
 .ad-box_h{display:none!important}
 .ad-boxamp-wrapper{display:none!important}
 .ad-boxbottom{display:none!important}
@@ -4950,9 +5001,9 @@
 .ad-btn-heading{display:none!important}
 .ad-bug-300w{display:none!important}
 .ad-burnside{display:none!important}
-.ad-button{display:none!important}
 .ad-buttons{display:none!important}
 .ad-c-label{display:none!important}
+.ad-cabecera{display:none!important}
 .ad-cad{display:none!important}
 .ad-calendar{display:none!important}
 .ad-call-300x250{display:none!important}
@@ -4968,20 +5019,17 @@
 .ad-cen{display:none!important}
 .ad-cen2{display:none!important}
 .ad-cen3{display:none!important}
-.ad-center{display:none!important}
 .ad-centered{display:none!important}
 .ad-centering{display:none!important}
 .ad-chartbeatwidget{display:none!important}
 .ad-choices{display:none!important}
 .ad-circ{display:none!important}
-.ad-click{display:none!important}
 .ad-close-button{display:none!important}
 .ad-cls{display:none!important}
 .ad-cls-fix{display:none!important}
 .ad-cnt{display:none!important}
 .ad-code{display:none!important}
 .ad-codes{display:none!important}
-.ad-col{display:none!important}
 .ad-col-02{display:none!important}
 .ad-colour{display:none!important}
 .ad-column{display:none!important}
@@ -5017,6 +5065,7 @@
 .ad-container-leaderboard{display:none!important}
 .ad-container-left{display:none!important}
 .ad-container-m{display:none!important}
+.ad-container-m1{display:none!important}
 .ad-container-medium-rectangle{display:none!important}
 .ad-container-middle{display:none!important}
 .ad-container-multiple{display:none!important}
@@ -5036,22 +5085,18 @@
 .ad-container__leaderboard{display:none!important}
 .ad-container__sticky-wrapper{display:none!important}
 .ad-container_row{display:none!important}
-.ad-content{display:none!important}
 .ad-content-area{display:none!important}
 .ad-content-rectangle{display:none!important}
 .ad-content-slot{display:none!important}
 .ad-content-wrapper{display:none!important}
 .ad-context{display:none!important}
-.ad-cover{display:none!important}
 .ad-critical{display:none!important}
 .ad-cta{display:none!important}
-.ad-current{display:none!important}
 .ad-curtain{display:none!important}
 .ad-custom-size{display:none!important}
 .ad-d{display:none!important}
 .ad-decoration{display:none!important}
 .ad-defer{display:none!important}
-.ad-desktop{display:none!important}
 .ad-desktop-in-content{display:none!important}
 .ad-desktop-legacy{display:none!important}
 .ad-desktop-native-1{display:none!important}
@@ -5074,7 +5119,6 @@
 .ad-dt{display:none!important}
 .ad-dx_wrp{display:none!important}
 .ad-e{display:none!important}
-.ad-enabled{display:none!important}
 .ad-engage{display:none!important}
 .ad-entity-container{display:none!important}
 .ad-entry-wrapper{display:none!important}
@@ -5111,7 +5155,6 @@
 .ad-forum{display:none!important}
 .ad-frame{display:none!important}
 .ad-frame-container{display:none!important}
-.ad-full{display:none!important}
 .ad-full-width{display:none!important}
 .ad-fullbanner{display:none!important}
 .ad-fullbanner-btf-container{display:none!important}
@@ -5150,21 +5193,17 @@
 .ad-height-280{display:none!important}
 .ad-height-600{display:none!important}
 .ad-here{display:none!important}
-.ad-hero{display:none!important}
 .ad-hide-mobile{display:none!important}
 .ad-hideable{display:none!important}
-.ad-hint{display:none!important}
 .ad-hldr-tmc{display:none!important}
 .ad-ho{display:none!important}
 .ad-hold{display:none!important}
-.ad-holder{display:none!important}
 .ad-holder-center{display:none!important}
 .ad-holder-mob-300{display:none!important}
 .ad-home-bottom{display:none!important}
 .ad-home-leaderboard-placeholder{display:none!important}
 .ad-home-right{display:none!important}
 .ad-homeleaderboard{display:none!important}
-.ad-homepage{display:none!important}
 .ad-homepage-1{display:none!important}
 .ad-homepage-2{display:none!important}
 .ad-homepage-one{display:none!important}
@@ -5175,7 +5214,6 @@
 .ad-horizontal-top-wrapper{display:none!important}
 .ad-hoverable{display:none!important}
 .ad-hpto{display:none!important}
-.ad-icon{display:none!important}
 .ad-identifier{display:none!important}
 .ad-iframe{display:none!important}
 .ad-iframe-container{display:none!important}
@@ -5205,16 +5243,13 @@
 .ad-interruptor{display:none!important}
 .ad-interstitial{display:none!important}
 .ad-island{display:none!important}
-.ad-item{display:none!important}
 .ad-item-related{display:none!important}
-.ad-label{display:none!important}
 .ad-lable{display:none!important}
 .ad-landscape{display:none!important}
 .ad-large-1{display:none!important}
 .ad-large-game{display:none!important}
 .ad-last{display:none!important}
 .ad-lat{display:none!important}
-.ad-lat2{display:none!important}
 .ad-layer{display:none!important}
 .ad-lazy{display:none!important}
 .ad-lb{display:none!important}
@@ -5253,10 +5288,8 @@
 .ad-link-label{display:none!important}
 .ad-link-left{display:none!important}
 .ad-link-right{display:none!important}
-.ad-links{display:none!important}
 .ad-links-text{display:none!important}
 .ad-list-desktop{display:none!important}
-.ad-list-item{display:none!important}
 .ad-loaded{display:none!important}
 .ad-loader{display:none!important}
 .ad-location{display:none!important}
@@ -5298,7 +5331,6 @@
 .ad-messaging{display:none!important}
 .ad-microsites{display:none!important}
 .ad-midleader{display:none!important}
-.ad-mobile{display:none!important}
 .ad-mobile--sticky{display:none!important}
 .ad-mobile-300x150{display:none!important}
 .ad-mobile-300x250{display:none!important}
@@ -5343,11 +5375,9 @@
 .ad-noBorderAndMargin{display:none!important}
 .ad-noline{display:none!important}
 .ad-note{display:none!important}
-.ad-notice{display:none!important}
 .ad-notice-small{display:none!important}
 .ad-observer{display:none!important}
 .ad-oms{display:none!important}
-.ad-on{display:none!important}
 .ad-on-top{display:none!important}
 .ad-one{display:none!important}
 .ad-other{display:none!important}
@@ -5356,15 +5386,12 @@
 .ad-outline{display:none!important}
 .ad-output-middle{display:none!important}
 .ad-output-wrapper{display:none!important}
-.ad-outside{display:none!important}
 .ad-overlay{display:none!important}
 .ad-packs{display:none!important}
-.ad-padding{display:none!important}
 .ad-page-leader{display:none!important}
 .ad-page-medium{display:none!important}
 .ad-page-setting{display:none!important}
 .ad-pagehead{display:none!important}
-.ad-panel{display:none!important}
 .ad-panel-wrap{display:none!important}
 .ad-panel__container{display:none!important}
 .ad-panel__container--styled{display:none!important}
@@ -5386,7 +5413,6 @@
 .ad-placeholder-leaderboard{display:none!important}
 .ad-placeholder-wrapper{display:none!important}
 .ad-placeholder-wrapper-dynamic{display:none!important}
-.ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox){display:none!important}
 .ad-placeholder__inner{display:none!important}
 .ad-placement-left{display:none!important}
 .ad-placement-right{display:none!important}
@@ -5394,8 +5420,6 @@
 .ad-plea{display:none!important}
 .ad-poc{display:none!important}
 .ad-poc-admin{display:none!important}
-.ad-point{display:none!important}
-.ad-popup{display:none!important}
 .ad-popup-content{display:none!important}
 .ad-pos{display:none!important}
 .ad-pos-0{display:none!important}
@@ -5471,7 +5495,6 @@
 .ad-right3{display:none!important}
 .ad-risingstar-container{display:none!important}
 .ad-roadblock{display:none!important}
-.ad-root{display:none!important}
 .ad-rotation{display:none!important}
 .ad-rotator{display:none!important}
 .ad-row{display:none!important}
@@ -5487,7 +5510,6 @@
 .ad-scrollpane{display:none!important}
 .ad-search-grid{display:none!important}
 .ad-secondary-desktop{display:none!important}
-.ad-section{display:none!important}
 .ad-section-body{display:none!important}
 .ad-section-one{display:none!important}
 .ad-section-three{display:none!important}
@@ -5503,7 +5525,6 @@
 .ad-side-one{display:none!important}
 .ad-side-top{display:none!important}
 .ad-side-wrapper{display:none!important}
-.ad-sidebar{display:none!important}
 .ad-sidebar-mrec{display:none!important}
 .ad-sidebar-skyscraper{display:none!important}
 .ad-siderail{display:none!important}
@@ -5529,7 +5550,6 @@
 .ad-skyscraper2{display:none!important}
 .ad-skyscraper3{display:none!important}
 .ad-slider{display:none!important}
-.ad-slot{display:none!important}
 .ad-slot--container{display:none!important}
 .ad-slot--inline{display:none!important}
 .ad-slot--mostpop{display:none!important}
@@ -5582,9 +5602,7 @@
 .ad-small-1{display:none!important}
 .ad-small-2{display:none!important}
 .ad-smallBP{display:none!important}
-.ad-source{display:none!important}
 .ad-sp{display:none!important}
-.ad-space{display:none!important}
 .ad-space-mpu-box{display:none!important}
 .ad-space-topbanner{display:none!important}
 .ad-spacing{display:none!important}
@@ -5617,9 +5635,6 @@
 .ad-sticky-container{display:none!important}
 .ad-sticky-slot{display:none!important}
 .ad-sticky-wrapper{display:none!important}
-.ad-stickyhero{display:none!important}
-.ad-stickyhero--standard{display:none!important}
-.ad-stickyhero-enable-mobile{display:none!important}
 .ad-story-inject{display:none!important}
 .ad-story-top{display:none!important}
 .ad-strategic{display:none!important}
@@ -5651,8 +5666,8 @@
 .ad-textlink{display:none!important}
 .ad-ticker{display:none!important}
 .ad-tile{display:none!important}
-.ad-title{display:none!important}
 .ad-tl1{display:none!important}
+.ad-tl2b{display:none!important}
 .ad-top{display:none!important}
 .ad-top-300x250{display:none!important}
 .ad-top-728{display:none!important}
@@ -5694,7 +5709,6 @@
 .ad-type-branding{display:none!important}
 .ad-type-cube{display:none!important}
 .ad-type-flex-leaderboard{display:none!important}
-.ad-unit{display:none!important}
 .ad-unit--leaderboard{display:none!important}
 .ad-unit-2{display:none!important}
 .ad-unit-300{display:none!important}
@@ -5729,7 +5743,6 @@
 .ad-wide{display:none!important}
 .ad-wide-bottom{display:none!important}
 .ad-wide-wrap{display:none!important}
-.ad-widget{display:none!important}
 .ad-widget-area{display:none!important}
 .ad-widget-box{display:none!important}
 .ad-widget-list{display:none!important}
@@ -5749,10 +5762,8 @@
 .ad-wppr-container{display:none!important}
 .ad-wrap-leaderboard{display:none!important}
 .ad-wrap-transparent{display:none!important}
-.ad-wrap:not(#google_ads_iframe_checktag){display:none!important}
 .ad-wrap_wallpaper{display:none!important}
 .ad-wrapp{display:none!important}
-.ad-wrapper{display:none!important}
 .ad-wrapper--ad-unit-wrap{display:none!important}
 .ad-wrapper--articletop{display:none!important}
 .ad-wrapper--lg{display:none!important}
@@ -5770,8 +5781,8 @@
 .ad-wrapper-with-text{display:none!important}
 .ad-wrapper__ad-slug{display:none!important}
 .ad-xs-title{display:none!important}
+.ad-zocalo__container{display:none!important}
 .ad-zone-ajax{display:none!important}
-.ad-zone-container{display:none!important}
 .ad.addon{display:none!important}
 .ad.bottomrect{display:none!important}
 .ad.box{display:none!important}
@@ -5921,7 +5932,6 @@
 .ad315{display:none!important}
 .ad320x250{display:none!important}
 .ad320x50{display:none!important}
-.ad336{display:none!important}
 .ad336_b{display:none!important}
 .ad336x250{display:none!important}
 .ad336x280{display:none!important}
@@ -5969,14 +5979,12 @@
 .ad728cont{display:none!important}
 .ad728h{display:none!important}
 .ad728top{display:none!important}
-.ad728x90{display:none!important}
 .ad728x90-1{display:none!important}
 .ad728x90-2{display:none!important}
 .ad728x90box{display:none!important}
 .ad728x90btf{display:none!important}
 .ad970{display:none!important}
 .ad970_250{display:none!important}
-.adActive{display:none!important}
 .adAlert{display:none!important}
 .adArea{display:none!important}
 .adAreaLC{display:none!important}
@@ -6024,7 +6032,6 @@
 .adCentertile{display:none!important}
 .adChoice{display:none!important}
 .adChoiceLogo{display:none!important}
-.adChoicesLogo{display:none!important}
 .adChrome{display:none!important}
 .adClose{display:none!important}
 .adColumn{display:none!important}
@@ -6075,7 +6082,6 @@
 .adHeight280{display:none!important}
 .adHeight313{display:none!important}
 .adHeight600{display:none!important}
-.adHolder{display:none!important}
 .adHolder2{display:none!important}
 .adHolderStory{display:none!important}
 .adHoldert{display:none!important}
@@ -6089,7 +6095,6 @@
 .adIDiv{display:none!important}
 .adIframe{display:none!important}
 .adIframeCount{display:none!important}
-.adImg{display:none!important}
 .adImgIM{display:none!important}
 .adInArticle{display:none!important}
 .adInContent{display:none!important}
@@ -6115,7 +6120,6 @@
 .adLeaderboardAdContainer{display:none!important}
 .adLeft{display:none!important}
 .adLine{display:none!important}
-.adLink{display:none!important}
 .adLinkCnt{display:none!important}
 .adListB{display:none!important}
 .adLoader{display:none!important}
@@ -6134,7 +6138,6 @@
 .adMediaMiddle{display:none!important}
 .adMediumRectangle{display:none!important}
 .adMessage{display:none!important}
-.adMiddle{display:none!important}
 .adMinHeight280{display:none!important}
 .adMinHeight313{display:none!important}
 .adMiniTower{display:none!important}
@@ -6181,7 +6184,6 @@
 .adRenderer{display:none!important}
 .adRendererInfinite{display:none!important}
 .adResponsive{display:none!important}
-.adResult{display:none!important}
 .adResults{display:none!important}
 .adRight{display:none!important}
 .adRightSide{display:none!important}
@@ -6193,7 +6195,6 @@
 .adSKY{display:none!important}
 .adSection{display:none!important}
 .adSenceImagePush{display:none!important}
-.adSense{display:none!important}
 .adSense-header{display:none!important}
 .adSepDiv{display:none!important}
 .adServer{display:none!important}
@@ -6249,7 +6250,6 @@
 .adTag-wrap{display:none!important}
 .adTagThree{display:none!important}
 .adTagTwo{display:none!important}
-.adText{display:none!important}
 .adTextDownload{display:none!important}
 .adTextPmpt{display:none!important}
 .adTextStreaming{display:none!important}
@@ -6292,7 +6292,6 @@
 .adWizard-ad{display:none!important}
 .adWord{display:none!important}
 .adWords-bg{display:none!important}
-.adWrap{display:none!important}
 .adWrapLg{display:none!important}
 .adWrapper{display:none!important}
 .adWrapper1{display:none!important}
@@ -6330,7 +6329,6 @@
 .ad_300_600{display:none!important}
 .ad_300by250{display:none!important}
 .ad_300x100{display:none!important}
-.ad_300x250{display:none!important}
 .ad_300x250_container{display:none!important}
 .ad_300x600{display:none!important}
 .ad_320x250_async{display:none!important}
@@ -6349,6 +6347,7 @@
 .ad_728Home{display:none!important}
 .ad_728_90{display:none!important}
 .ad_728_90_1{display:none!important}
+.ad_728_90_page{display:none!important}
 .ad_728_90b{display:none!important}
 .ad_728_top{display:none!important}
 .ad_728x90{display:none!important}
@@ -6377,7 +6376,6 @@
 .ad__image{display:none!important}
 .ad__in_article{display:none!important}
 .ad__inline{display:none!important}
-.ad__item{display:none!important}
 .ad__label{display:none!important}
 .ad__leaderboard{display:none!important}
 .ad__mobi{display:none!important}
@@ -6401,7 +6399,6 @@
 .ad_background{display:none!important}
 .ad_background_1{display:none!important}
 .ad_background_true{display:none!important}
-.ad_banner{display:none!important}
 .ad_banner2{display:none!important}
 .ad_banner_2{display:none!important}
 .ad_banner_250x250{display:none!important}
@@ -6413,20 +6410,16 @@
 .ad_bar{display:none!important}
 .ad_below_content{display:none!important}
 .ad_belowfirstpost_frame{display:none!important}
-.ad_bg{display:none!important}
 .ad_bgskin{display:none!important}
 .ad_big_banner{display:none!important}
 .ad_bigbox{display:none!important}
 .ad_billboard{display:none!important}
 .ad_blk{display:none!important}
-.ad_block{display:none!important}
 .ad_block_1{display:none!important}
 .ad_block_2{display:none!important}
 .ad_block_widget{display:none!important}
-.ad_body{display:none!important}
 .ad_border{display:none!important}
 .ad_botbanner{display:none!important}
-.ad_bottom{display:none!important}
 .ad_bottom_728{display:none!important}
 .ad_bottom_leaderboard{display:none!important}
 .ad_bottom_left{display:none!important}
@@ -6434,7 +6427,6 @@
 .ad_bottom_space{display:none!important}
 .ad_box1{display:none!important}
 .ad_box2{display:none!important}
-.ad_box:not(.text-ad){display:none!important}
 .ad_box_2{display:none!important}
 .ad_box_6{display:none!important}
 .ad_box_9{display:none!important}
@@ -6447,13 +6439,11 @@
 .ad_break2_container{display:none!important}
 .ad_break_container{display:none!important}
 .ad_btf{display:none!important}
-.ad_btn{display:none!important}
 .ad_btn-white{display:none!important}
 .ad_btn1{display:none!important}
 .ad_btn2{display:none!important}
 .ad_by{display:none!important}
 .ad_callout{display:none!important}
-.ad_caption{display:none!important}
 .ad_center{display:none!important}
 .ad_center_bottom{display:none!important}
 .ad_centered{display:none!important}
@@ -6472,10 +6462,8 @@
 .ad_cont{display:none!important}
 .ad_cont_footer{display:none!important}
 .ad_contain{display:none!important}
-.ad_container{display:none!important}
 .ad_container_body{display:none!important}
 .ad_container_bottom{display:none!important}
-.ad_content{display:none!important}
 .ad_content_below{display:none!important}
 .ad_content_bottom{display:none!important}
 .ad_content_wide{display:none!important}
@@ -6488,8 +6476,8 @@
 .ad_default{display:none!important}
 .ad_description{display:none!important}
 .ad_desktop{display:none!important}
+.ad_dfp_estandar{display:none!important}
 .ad_disclaimer{display:none!important}
-.ad_div{display:none!important}
 .ad_div_banner{display:none!important}
 .ad_div_box{display:none!important}
 .ad_div_box2{display:none!important}
@@ -6501,11 +6489,9 @@
 .ad_fluid{display:none!important}
 .ad_footer{display:none!important}
 .ad_footer_super_banner{display:none!important}
-.ad_frame{display:none!important}
 .ad_frame_around{display:none!important}
 .ad_fullwidth{display:none!important}
 .ad_gam{display:none!important}
-.ad_global_header{display:none!important}
 .ad_google{display:none!important}
 .ad_gpt{display:none!important}
 .ad_grein_botn{display:none!important}
@@ -6536,7 +6522,6 @@
 .ad_inner{display:none!important}
 .ad_inset{display:none!important}
 .ad_island{display:none!important}
-.ad_item{display:none!important}
 .ad_label{display:none!important}
 .ad_large{display:none!important}
 .ad_lb{display:none!important}
@@ -6548,7 +6533,6 @@
 .ad_leaderboard_master{display:none!important}
 .ad_leaderboard_top{display:none!important}
 .ad_leaderboard_wrap{display:none!important}
-.ad_left{display:none!important}
 .ad_left_cell{display:none!important}
 .ad_left_column{display:none!important}
 .ad_lft{display:none!important}
@@ -6561,7 +6545,6 @@
 .ad_lrec{display:none!important}
 .ad_lrgsky{display:none!important}
 .ad_lt{display:none!important}
-.ad_main{display:none!important}
 .ad_maintopad{display:none!important}
 .ad_margin{display:none!important}
 .ad_marker{display:none!important}
@@ -6573,7 +6556,6 @@
 .ad_megabanner{display:none!important}
 .ad_message{display:none!important}
 .ad_mid_post_body{display:none!important}
-.ad_middle{display:none!important}
 .ad_middle_banner{display:none!important}
 .ad_mobile{display:none!important}
 .ad_mod{display:none!important}
@@ -6672,7 +6654,6 @@
 .ad_sponsor{display:none!important}
 .ad_sponsor_fp{display:none!important}
 .ad_sponsoredsection{display:none!important}
-.ad_spot{display:none!important}
 .ad_spot_b{display:none!important}
 .ad_spot_c{display:none!important}
 .ad_spotlight{display:none!important}
@@ -6699,11 +6680,9 @@
 .ad_textlink1{display:none!important}
 .ad_textlink_box{display:none!important}
 .ad_thumbnail_header{display:none!important}
-.ad_title{display:none!important}
 .ad_title_small{display:none!important}
 .ad_tlb{display:none!important}
 .ad_to_list{display:none!important}
-.ad_top{display:none!important}
 .ad_top1{display:none!important}
 .ad_top_1{display:none!important}
 .ad_top_2{display:none!important}
@@ -6730,7 +6709,6 @@
 .ad_type_dfp{display:none!important}
 .ad_under{display:none!important}
 .ad_under_royal_slider{display:none!important}
-.ad_unit{display:none!important}
 .ad_unit_300{display:none!important}
 .ad_unit_300_x_250{display:none!important}
 .ad_unit_600{display:none!important}
@@ -6759,7 +6737,6 @@
 .ad_widget_title{display:none!important}
 .ad_word{display:none!important}
 .ad_wrap{display:none!important}
-.ad_wrapper{display:none!important}
 .ad_wrapper_300{display:none!important}
 .ad_wrapper_970x90{display:none!important}
 .ad_wrapper_box{display:none!important}
@@ -6779,12 +6756,10 @@
 .adalert-overlayer{display:none!important}
 .adalert-toplayer{display:none!important}
 .adamazon{display:none!important}
-.adarea{display:none!important}
 .adarea-long{display:none!important}
 .adarticle{display:none!important}
 .adb-top{display:none!important}
 .adback{display:none!important}
-.adban{display:none!important}
 .adband{display:none!important}
 .adbanner-300-250{display:none!important}
 .adbanner-bottom{display:none!important}
@@ -6812,6 +6787,7 @@
 .adblock-wide{display:none!important}
 .adblock300250{display:none!important}
 .adblock728x90{display:none!important}
+.adblockInfo{display:none!important}
 .adblock__banner{display:none!important}
 .adblock_noborder{display:none!important}
 .adblock_primary{display:none!important}
@@ -6885,16 +6861,12 @@
 .adbutler-inline-ad{display:none!important}
 .adbutler-top-banner{display:none!important}
 .adbutler_top_banner{display:none!important}
-.adbutton{display:none!important}
 .adbutton-block{display:none!important}
 .adbuttons{display:none!important}
-.adcard{display:none!important}
 .adcasing{display:none!important}
-.adcenter{display:none!important}
 .adchange{display:none!important}
 .adchoices{display:none!important}
 .adchoices-link{display:none!important}
-.adclass{display:none!important}
 .adcode-widget{display:none!important}
 .adcode300x250{display:none!important}
 .adcode728x90{display:none!important}
@@ -6909,6 +6881,7 @@
 .adcont{display:none!important}
 .adcontainer-Leaderboard{display:none!important}
 .adcontainer-Rectangle{display:none!important}
+.adcontainer-portlet{display:none!important}
 .adcontainer2{display:none!important}
 .adcontainer_big{display:none!important}
 .adcontainer_footer{display:none!important}
@@ -6973,12 +6946,10 @@
 .adherebox{display:none!important}
 .adhesion-block{display:none!important}
 .adhesion-header{display:none!important}
-.adhesion:not(body){display:none!important}
 .adhesiveAdWrapper{display:none!important}
 .adhesiveWrapper{display:none!important}
 .adhesive_holder{display:none!important}
 .adhi{display:none!important}
-.adhide{display:none!important}
 .adhint{display:none!important}
 .adholder{display:none!important}
 .adholder-300{display:none!important}
@@ -7019,7 +6990,6 @@
 .adleftph{display:none!important}
 .adlgbox{display:none!important}
 .adline{display:none!important}
-.adlink{display:none!important}
 .adlinkdiv{display:none!important}
 .adlinks{display:none!important}
 .adlinks-class{display:none!important}
@@ -7067,7 +7037,6 @@
 .adpic{display:none!important}
 .adplace{display:none!important}
 .adplace_center{display:none!important}
-.adplaceholder{display:none!important}
 .adplaceholder-top{display:none!important}
 .adplacement{display:none!important}
 .adplate-background{display:none!important}
@@ -7080,7 +7049,6 @@
 .adproxy{display:none!important}
 .adrec{display:none!important}
 .adrechts{display:none!important}
-.adrect{display:none!important}
 .adrectangle{display:none!important}
 .adrectwrapper{display:none!important}
 .adrevtising-buttom{display:none!important}
@@ -7098,7 +7066,6 @@
 .adrotate_widget{display:none!important}
 .adrotate_widgets{display:none!important}
 .adrotatediv{display:none!important}
-.adrow{display:none!important}
 .adrule{display:none!important}
 .ads--bottom-spacing{display:none!important}
 .ads--desktop{display:none!important}
@@ -7138,7 +7105,6 @@
 .ads-article-right{display:none!important}
 .ads-articlebottom{display:none!important}
 .ads-aside{display:none!important}
-.ads-banner{display:none!important}
 .ads-banner-bottom{display:none!important}
 .ads-banner-js{display:none!important}
 .ads-banner-middle{display:none!important}
@@ -7156,22 +7122,18 @@
 .ads-bilboards{display:none!important}
 .ads-bing-bottom{display:none!important}
 .ads-bing-top{display:none!important}
-.ads-block{display:none!important}
 .ads-block-bottom-wrap{display:none!important}
 .ads-block-link-text{display:none!important}
 .ads-block-panel-tipo-1{display:none!important}
 .ads-block-rightside{display:none!important}
 .ads-block-top{display:none!important}
 .ads-block-top-right{display:none!important}
-.ads-border{display:none!important}
 .ads-bottom{display:none!important}
 .ads-bottom-block{display:none!important}
 .ads-bottom-center{display:none!important}
 .ads-bottom-content{display:none!important}
 .ads-bottom-left{display:none!important}
 .ads-bottom-right{display:none!important}
-.ads-box{display:none!important}
-.ads-box-border{display:none!important}
 .ads-box-cont{display:none!important}
 .ads-bt{display:none!important}
 .ads-btm{display:none!important}
@@ -7189,11 +7151,8 @@
 .ads-cont{display:none!important}
 .ads-container-250{display:none!important}
 .ads-content{display:none!important}
-.ads-core-placer{display:none!important}
 .ads-custom{display:none!important}
 .ads-decorator{display:none!important}
-.ads-desktop{display:none!important}
-.ads-div{display:none!important}
 .ads-el{display:none!important}
 .ads-end-content{display:none!important}
 .ads-favicon{display:none!important}
@@ -7208,7 +7167,6 @@
 .ads-google-top{display:none!important}
 .ads-grp{display:none!important}
 .ads-half{display:none!important}
-.ads-header{display:none!important}
 .ads-header-desktop{display:none!important}
 .ads-header-left{display:none!important}
 .ads-header-right{display:none!important}
@@ -7219,9 +7177,7 @@
 .ads-homepage-2{display:none!important}
 .ads-horizontal{display:none!important}
 .ads-horizontal-banner{display:none!important}
-.ads-image{display:none!important}
 .ads-inarticle{display:none!important}
-.ads-inline{display:none!important}
 .ads-inner{display:none!important}
 .ads-instance{display:none!important}
 .ads-internal{display:none!important}
@@ -7233,10 +7189,8 @@
 .ads-leaderboard-border{display:none!important}
 .ads-leaderboard-panel{display:none!important}
 .ads-leaderbord{display:none!important}
-.ads-left{display:none!important}
 .ads-line{display:none!important}
 .ads-list{display:none!important}
-.ads-loaded{display:none!important}
 .ads-long{display:none!important}
 .ads-main{display:none!important}
 .ads-margin{display:none!important}
@@ -7247,7 +7201,6 @@
 .ads-minheight{display:none!important}
 .ads-mini{display:none!important}
 .ads-mini-3rows{display:none!important}
-.ads-mobile{display:none!important}
 .ads-module{display:none!important}
 .ads-module-alignment{display:none!important}
 .ads-movie{display:none!important}
@@ -7278,7 +7231,6 @@
 .ads-right{display:none!important}
 .ads-right-min{display:none!important}
 .ads-rotate{display:none!important}
-.ads-row{display:none!important}
 .ads-scroller-box{display:none!important}
 .ads-section{display:none!important}
 .ads-side{display:none!important}
@@ -7318,9 +7270,7 @@
 .ads-superbanner{display:none!important}
 .ads-system{display:none!important}
 .ads-text{display:none!important}
-.ads-title{display:none!important}
 .ads-to-hide{display:none!important}
-.ads-top{display:none!important}
 .ads-top-728{display:none!important}
 .ads-top-center{display:none!important}
 .ads-top-content{display:none!important}
@@ -7353,9 +7303,7 @@
 .ads.grid-layout{display:none!important}
 .ads.square{display:none!important}
 .ads.top{display:none!important}
-.ads.widget{display:none!important}
 .ads01{display:none!important}
-.ads1{display:none!important}
 .ads10{display:none!important}
 .ads11{display:none!important}
 .ads120{display:none!important}
@@ -7396,9 +7344,7 @@
 .ads970{display:none!important}
 .adsAdvert{display:none!important}
 .adsArea{display:none!important}
-.adsBanner{display:none!important}
 .adsBannerLink{display:none!important}
-.adsBlock{display:none!important}
 .adsBlockContainerHorizontal{display:none!important}
 .adsBot{display:none!important}
 .adsBottom{display:none!important}
@@ -7406,6 +7352,7 @@
 .adsCap{display:none!important}
 .adsCell{display:none!important}
 .adsColumn{display:none!important}
+.adsCon{display:none!important}
 .adsConfig{display:none!important}
 .adsCont{display:none!important}
 .adsDef{display:none!important}
@@ -7413,6 +7360,8 @@
 .adsDetailsPage{display:none!important}
 .adsDisclaimer{display:none!important}
 .adsDiv{display:none!important}
+.adsEpi{display:none!important}
+.adsEpiItem{display:none!important}
 .adsFirst{display:none!important}
 .adsFixed{display:none!important}
 .adsFull{display:none!important}
@@ -7422,11 +7371,11 @@
 .adsHeight720x90{display:none!important}
 .adsHome-full{display:none!important}
 .adsImages{display:none!important}
+.adsIndex{display:none!important}
 .adsInner{display:none!important}
 .adsLabel{display:none!important}
 .adsLibrary{display:none!important}
 .adsLine{display:none!important}
-.adsList{display:none!important}
 .adsMPU{display:none!important}
 .adsMag{display:none!important}
 .adsMarker{display:none!important}
@@ -7443,10 +7392,10 @@
 .adsRow{display:none!important}
 .adsSecond{display:none!important}
 .adsSectionRL{display:none!important}
+.adsSide{display:none!important}
 .adsSpacing{display:none!important}
 .adsSticky{display:none!important}
 .adsTag{display:none!important}
-.adsText{display:none!important}
 .adsTop{display:none!important}
 .adsTopBanner{display:none!important}
 .adsTopCont{display:none!important}
@@ -7456,6 +7405,7 @@
 .adsWidget{display:none!important}
 .adsWrap{display:none!important}
 .ads_160{display:none!important}
+.ads_160x600{display:none!important}
 .ads_180{display:none!important}
 .ads_2{display:none!important}
 .ads_3{display:none!important}
@@ -7469,6 +7419,7 @@
 .ads_720x90{display:none!important}
 .ads_728{display:none!important}
 .ads_728x90{display:none!important}
+.ads_960x90{display:none!important}
 .ads_Header{display:none!important}
 .ads__article__header{display:none!important}
 .ads__aside{display:none!important}
@@ -7487,7 +7438,6 @@
 .ads__right-rail-ad{display:none!important}
 .ads__sidebar{display:none!important}
 .ads__top{display:none!important}
-.ads_ad_box{display:none!important}
 .ads_after{display:none!important}
 .ads_after_more{display:none!important}
 .ads_amazon{display:none!important}
@@ -7502,7 +7452,6 @@
 .ads_big{display:none!important}
 .ads_block{display:none!important}
 .ads_border{display:none!important}
-.ads_box{display:none!important}
 .ads_box_headline{display:none!important}
 .ads_box_type1{display:none!important}
 .ads_center{display:none!important}
@@ -7556,7 +7505,6 @@
 .ads_prtext{display:none!important}
 .ads_rectangle{display:none!important}
 .ads_remove{display:none!important}
-.ads_right{display:none!important}
 .ads_rightbar_top{display:none!important}
 .ads_side{display:none!important}
 .ads_sideba{display:none!important}
@@ -7595,7 +7543,6 @@
 .ads_widget{display:none!important}
 .ads_wrap{display:none!important}
 .ads_wrap-para{display:none!important}
-.ads_wrapper{display:none!important}
 .adsafp{display:none!important}
 .adsanity-alignnone{display:none!important}
 .adsanity-group{display:none!important}
@@ -7615,7 +7562,6 @@
 .adsborder{display:none!important}
 .adsboth{display:none!important}
 .adsbottom{display:none!important}
-.adsbottombox{display:none!important}
 .adsbox--masthead{display:none!important}
 .adsbox-square{display:none!important}
 .adsbox970x90{display:none!important}
@@ -7629,7 +7575,6 @@
 .adsbyexoclick-wrapper{display:none!important}
 .adsbygalaksion{display:none!important}
 .adsbygoogle-box{display:none!important}
-.adsbygoogle-noablate{display:none!important}
 .adsbygoogle-wrapper{display:none!important}
 .adsbygoogle2{display:none!important}
 .adsbypublift{display:none!important}
@@ -7641,12 +7586,12 @@
 .adscenter{display:none!important}
 .adscentertext{display:none!important}
 .adsclick{display:none!important}
-.adscontainer{display:none!important}
 .adscontent250{display:none!important}
 .adscontentcenter{display:none!important}
 .adscontntad{display:none!important}
 .adscreen{display:none!important}
 .adsdelivery{display:none!important}
+.adsderecha{display:none!important}
 .adsdesktop{display:none!important}
 .adsdiv{display:none!important}
 .adsection_a2{display:none!important}
@@ -7734,7 +7679,6 @@
 .adsense_top{display:none!important}
 .adsense_top_ad{display:none!important}
 .adsense_unit{display:none!important}
-.adsense_wrapper{display:none!important}
 .adsensebig{display:none!important}
 .adsensefloat{display:none!important}
 .adsenseformat{display:none!important}
@@ -7751,12 +7695,13 @@
 .adset{display:none!important}
 .adsfloat{display:none!important}
 .adsfloatpanel{display:none!important}
+.adsforsearchGrid{display:none!important}
+.adsforsearch_roba{display:none!important}
 .adsforums{display:none!important}
 .adsghori{display:none!important}
 .adsgrd{display:none!important}
 .adsgvert{display:none!important}
 .adsheight-250{display:none!important}
-.adshome{display:none!important}
 .adshowbig{display:none!important}
 .adshowcase{display:none!important}
 .adshp{display:none!important}
@@ -7781,7 +7726,6 @@
 .adsleaderboard{display:none!important}
 .adsleaderboardbox{display:none!important}
 .adsleff{display:none!important}
-.adsleft{display:none!important}
 .adsleftblock{display:none!important}
 .adslibraryArticle{display:none!important}
 .adslider{display:none!important}
@@ -7793,7 +7737,6 @@
 .adsload{display:none!important}
 .adsloading{display:none!important}
 .adslogan{display:none!important}
-.adslot{display:none!important}
 .adslot--leaderboard{display:none!important}
 .adslot-area{display:none!important}
 .adslot-banner{display:none!important}
@@ -7838,7 +7781,7 @@
 .adsmedrectright{display:none!important}
 .adsmessage{display:none!important}
 .adsmobile{display:none!important}
-.adsninja-ad-zone{display:none!important}
+.adsmovie{display:none!important}
 .adsninja-ad-zone-container-with-set-height{display:none!important}
 .adsninja-rail-zone{display:none!important}
 .adsnippet_widget{display:none!important}
@@ -7903,7 +7846,6 @@
 .adstextpad{display:none!important}
 .adstipt{display:none!important}
 .adstitle{display:none!important}
-.adstop{display:none!important}
 .adstory{display:none!important}
 .adstrip{display:none!important}
 .adstyle{display:none!important}
@@ -7916,8 +7858,6 @@
 .adswordatas{display:none!important}
 .adsystem_ad{display:none!important}
 .adszone{display:none!important}
-.adtable{display:none!important}
-.adtag{display:none!important}
 .adtc{display:none!important}
 .adtech{display:none!important}
 .adtech-ad-widget{display:none!important}
@@ -7937,9 +7877,7 @@
 .adtext_white{display:none!important}
 .adtextleft{display:none!important}
 .adtextright{display:none!important}
-.adthrive{display:none!important}
 .adthrive-ad{display:none!important}
-.adthrive-content{display:none!important}
 .adthrive-header{display:none!important}
 .adthrive-header-container{display:none!important}
 .adthrive-placeholder-content{display:none!important}
@@ -7947,14 +7885,11 @@
 .adthrive-placeholder-static-sidebar{display:none!important}
 .adthrive-placeholder-video{display:none!important}
 .adthrive-sidebar{display:none!important}
-.adthrive-video-player{display:none!important}
 .adthrive_custom_ad{display:none!important}
 .adtile{display:none!important}
 .adtips{display:none!important}
 .adtips1{display:none!important}
-.adtitle{display:none!important}
 .adtoggle{display:none!important}
-.adtop{display:none!important}
 .adtop-border{display:none!important}
 .adtops{display:none!important}
 .adtower{display:none!important}
@@ -7964,7 +7899,6 @@
 .adtxtlinks{display:none!important}
 .adult-adv{display:none!important}
 .adun{display:none!important}
-.adunit{display:none!important}
 .adunit-300-250{display:none!important}
 .adunit-active{display:none!important}
 .adunit-adbridg{display:none!important}
@@ -8015,13 +7949,11 @@
 .adv-ad{display:none!important}
 .adv-aside{display:none!important}
 .adv-background{display:none!important}
-.adv-banner{display:none!important}
 .adv-bar{display:none!important}
 .adv-block{display:none!important}
 .adv-block-container{display:none!important}
 .adv-border{display:none!important}
 .adv-bottom{display:none!important}
-.adv-box{display:none!important}
 .adv-box-holder{display:none!important}
 .adv-box-wrapper{display:none!important}
 .adv-carousel{display:none!important}
@@ -8092,7 +8024,6 @@
 .adv728x90{display:none!important}
 .advBottom{display:none!important}
 .advBottomHome{display:none!important}
-.advBox{display:none!important}
 .advLeaderboard{display:none!important}
 .advRightBig{display:none!important}
 .advSquare{display:none!important}
@@ -8150,7 +8081,6 @@
 .advads-parallax-container{display:none!important}
 .advads-sticky{display:none!important}
 .advads-target{display:none!important}
-.advads-widget{display:none!important}
 .advads_ad_widget-11{display:none!important}
 .advads_ad_widget-18{display:none!important}
 .advads_ad_widget-2{display:none!important}
@@ -8217,10 +8147,8 @@
 .advert-col{display:none!important}
 .advert-col-center{display:none!important}
 .advert-competitions{display:none!important}
-.advert-container{display:none!important}
 .advert-content{display:none!important}
 .advert-content-item{display:none!important}
-.advert-detail{display:none!important}
 .advert-dfp{display:none!important}
 .advert-featured{display:none!important}
 .advert-footer{display:none!important}
@@ -8281,7 +8209,6 @@
 .advert1{display:none!important}
 .advert120{display:none!important}
 .advert1Banner{display:none!important}
-.advert2{display:none!important}
 .advert300{display:none!important}
 .advert4{display:none!important}
 .advert5{display:none!important}
@@ -8309,7 +8236,6 @@
 .advertRight{display:none!important}
 .advertSideBar{display:none!important}
 .advertSign{display:none!important}
-.advertSlider{display:none!important}
 .advertSlot{display:none!important}
 .advertSuperBanner{display:none!important}
 .advertText{display:none!important}
@@ -8324,7 +8250,6 @@
 .advert__mpu{display:none!important}
 .advert__sidebar{display:none!important}
 .advert__tagline{display:none!important}
-.advert_area{display:none!important}
 .advert_banner{display:none!important}
 .advert_banners{display:none!important}
 .advert_block{display:none!important}
@@ -8340,7 +8265,6 @@
 .advert_label{display:none!important}
 .advert_leaderboard{display:none!important}
 .advert_line{display:none!important}
-.advert_list{display:none!important}
 .advert_main{display:none!important}
 .advert_main_bottom{display:none!important}
 .advert_mpu{display:none!important}
@@ -8401,7 +8325,6 @@
 .advertisement-300{display:none!important}
 .advertisement-300x250{display:none!important}
 .advertisement-background{display:none!important}
-.advertisement-block{display:none!important}
 .advertisement-bottom{display:none!important}
 .advertisement-box{display:none!important}
 .advertisement-card{display:none!important}
@@ -8477,7 +8400,6 @@
 .advertisements-sidebar{display:none!important}
 .advertisements_heading{display:none!important}
 .advertisementwrap{display:none!important}
-.advertiser{display:none!important}
 .advertiser-links{display:none!important}
 .advertising--row{display:none!important}
 .advertising--top{display:none!important}
@@ -8518,6 +8440,7 @@
 .advertisingBanner{display:none!important}
 .advertisingBlock{display:none!important}
 .advertisingLabel{display:none!important}
+.advertisingLeft{display:none!important}
 .advertisingLegend{display:none!important}
 .advertisingLrec{display:none!important}
 .advertisingMob{display:none!important}
@@ -8539,7 +8462,6 @@
 .advertisingarea{display:none!important}
 .advertisingarea-homepage{display:none!important}
 .advertisingimage{display:none!important}
-.advertisment{display:none!important}
 .advertisment-banner{display:none!important}
 .advertisment-label{display:none!important}
 .advertisment-left-panal{display:none!important}
@@ -8563,7 +8485,6 @@
 .advertlink{display:none!important}
 .advertnotice{display:none!important}
 .advertop{display:none!important}
-.advertorial{display:none!important}
 .advertorial-2{display:none!important}
 .advertorial-block{display:none!important}
 .advertorial-image{display:none!important}
@@ -8579,7 +8500,6 @@
 .advertorialwidget{display:none!important}
 .advertouter{display:none!important}
 .advertplay{display:none!important}
-.adverts{display:none!important}
 .adverts--banner{display:none!important}
 .adverts-125{display:none!important}
 .adverts-inline{display:none!important}
@@ -8590,7 +8510,6 @@
 .adverts_header_advert{display:none!important}
 .adverts_side_advert{display:none!important}
 .advertspace{display:none!important}
-.adverttext{display:none!important}
 .adverttop{display:none!important}
 .advfrm{display:none!important}
 .advg468{display:none!important}
@@ -8632,7 +8551,6 @@
 .adwhitespace{display:none!important}
 .adwide{display:none!important}
 .adwideskyright{display:none!important}
-.adwidget{display:none!important}
 .adwithspace{display:none!important}
 .adwobs{display:none!important}
 .adwolf-holder{display:none!important}
@@ -8642,7 +8560,6 @@
 .adword-title{display:none!important}
 .adword1{display:none!important}
 .adwordListings{display:none!important}
-.adwords{display:none!important}
 .adwords-container{display:none!important}
 .adwordsHeader{display:none!important}
 .adworks{display:none!important}
@@ -8691,7 +8608,6 @@
 .affiliate_header_ads{display:none!important}
 .after-content-ad{display:none!important}
 .after-intro-ad{display:none!important}
-.after-post-ad{display:none!important}
 .after-post-ads{display:none!important}
 .after-story-ad-wrapper{display:none!important}
 .after_ad{display:none!important}
@@ -8746,7 +8662,6 @@
 .anchored-ad-widget{display:none!important}
 .aniview-inline-player{display:none!important}
 .annonstext{display:none!important}
-.anyClipWrapper{display:none!important}
 .anyad{display:none!important}
 .anzeige_banner{display:none!important}
 .aoa_overlay{display:none!important}
@@ -8756,6 +8671,7 @@
 .apiAds{display:none!important}
 .aplvideo{display:none!important}
 .app-ad{display:none!important}
+.app-container > .questions-container-banner{display:none!important}
 .app_ad_unit{display:none!important}
 .app_advertising_skyscraper{display:none!important}
 .app_nexus_banners_common{display:none!important}
@@ -8773,6 +8689,7 @@
 .area_ad07{display:none!important}
 .area_ad09{display:none!important}
 .area_ad2{display:none!important}
+.arriba-publicidad{display:none!important}
 .art-text-ad{display:none!important}
 .artAd{display:none!important}
 .artAdInner{display:none!important}
@@ -8799,7 +8716,6 @@
 .article-ad-row-inner{display:none!important}
 .article-ad-section{display:none!important}
 .article-ads{display:none!important}
-.article-advert{display:none!important}
 .article-advert--text{display:none!important}
 .article-advert-container{display:none!important}
 .article-advert-dfp{display:none!important}
@@ -8841,7 +8757,6 @@
 .article__adblock{display:none!important}
 .article__adhesion{display:none!important}
 .article__adv{display:none!important}
-.article_ad{display:none!important}
 .article_ad_1{display:none!important}
 .article_ad_2{display:none!important}
 .article_ad_text{display:none!important}
@@ -8929,7 +8844,6 @@
 .banner-ad-below{display:none!important}
 .banner-ad-block{display:none!important}
 .banner-ad-bottom-fixed{display:none!important}
-.banner-ad-container{display:none!important}
 .banner-ad-contianer{display:none!important}
 .banner-ad-footer{display:none!important}
 .banner-ad-image{display:none!important}
@@ -8955,6 +8869,7 @@
 .banner-asd__title{display:none!important}
 .banner-buysellads{display:none!important}
 .banner-img > .pbl{display:none!important}
+.banner-publicidad{display:none!important}
 .banner-sponsorship{display:none!important}
 .banner-top-ads{display:none!important}
 .banner120x600{display:none!important}
@@ -9028,6 +8943,9 @@
 .baseboard-ad{display:none!important}
 .bb-ad{display:none!important}
 .bb-ad-mrec{display:none!important}
+.bb-lt-adv{display:none!important}
+.bb-pub-120_600{display:none!important}
+.bb-pub-300_250{display:none!important}
 .bbccom-advert{display:none!important}
 .bbccom_advert{display:none!important}
 .bcom_ad{display:none!important}
@@ -9042,6 +8960,8 @@
 .below_nav_ad_wrap{display:none!important}
 .below_player_ad{display:none!important}
 .bg-ad-gray{display:none!important}
+.bg-ad-left{display:none!important}
+.bg-ad-right{display:none!important}
 .bg-ads{display:none!important}
 .bg-ads-space{display:none!important}
 .bg-grey-ad{display:none!important}
@@ -9091,12 +9011,12 @@
 .billboard_ad_wrap{display:none!important}
 .billboard_adwrap{display:none!important}
 .bing-ads-wrapper{display:none!important}
+.bl_publi_top{display:none!important}
 .block--ad{display:none!important}
 .block--ads{display:none!important}
 .block--dfp{display:none!important}
 .block--doubleclick{display:none!important}
 .block--simpleads{display:none!important}
-.block-ad{display:none!important}
 .block-ad-entity{display:none!important}
 .block-ad-header{display:none!important}
 .block-ad-leaderboard{display:none!important}
@@ -9126,6 +9046,8 @@
 .block-dfp{display:none!important}
 .block-dfp-ad{display:none!important}
 .block-dfp-blocks{display:none!important}
+.block-dfp-midcentral_home{display:none!important}
+.block-dfp-roba_pagina_top_home{display:none!important}
 .block-doubleclick_ads{display:none!important}
 .block-fusion-ads{display:none!important}
 .block-google-admanager{display:none!important}
@@ -9135,7 +9057,6 @@
 .block-reklama{display:none!important}
 .block-simpleads{display:none!important}
 .block-skyscraper-ad{display:none!important}
-.block-sponsor{display:none!important}
 .block-sponsored-links{display:none!important}
 .block-the-dfp{display:none!important}
 .block-wrap-ad{display:none!important}
@@ -9157,24 +9078,29 @@
 .block_article_ad{display:none!important}
 .blockad{display:none!important}
 .blocked-ads{display:none!important}
+.bloco-anuncios{display:none!important}
+.bloco-anuncios__banner{display:none!important}
+.bloco-anuncios__publicidade{display:none!important}
 .blog-ad{display:none!important}
 .blog-ad-image{display:none!important}
 .blog-ads{display:none!important}
 .blog-advertisement{display:none!important}
+.blog-publi{display:none!important}
 .blogAd{display:none!important}
 .blogAdvertisement{display:none!important}
 .blog_ad{display:none!important}
 .blogads{display:none!important}
+.bloquepubli{display:none!important}
 .bmd_advert{display:none!important}
 .bn_ads{display:none!important}
 .bnr_ad{display:none!important}
 .body-ad{display:none!important}
 .body-ads{display:none!important}
-.body-top-ads{display:none!important}
 .bodyAd{display:none!important}
 .body_ad{display:none!important}
 .bodyads{display:none!important}
 .bodyads2{display:none!important}
+.borde_publi{display:none!important}
 .bordered-ad{display:none!important}
 .botAd{display:none!important}
 .bot_ad{display:none!important}
@@ -9206,14 +9132,11 @@
 .bottom-post-ads{display:none!important}
 .bottom-right-advert{display:none!important}
 .bottom-side-advertisement{display:none!important}
-.bottomAd{display:none!important}
 .bottomAdBlock{display:none!important}
 .bottomAdContainer{display:none!important}
 .bottomAds{display:none!important}
 .bottomAdvert{display:none!important}
 .bottomAdvertisement{display:none!important}
-.bottom_ad{display:none!important}
-.bottom_ad_block{display:none!important}
 .bottom_ad_placeholder{display:none!important}
 .bottom_ad_responsive{display:none!important}
 .bottom_ads{display:none!important}
@@ -9239,7 +9162,6 @@
 .box-adsense-top{display:none!important}
 .box-advert{display:none!important}
 .box-advertisement{display:none!important}
-.box-advertising{display:none!important}
 .box-adverts{display:none!important}
 .box-bannerads{display:none!important}
 .box-bannerads-leaderboard-fallback{display:none!important}
@@ -9249,7 +9171,6 @@
 .box-outbrain{display:none!important}
 .boxAd{display:none!important}
 .boxAdContainer{display:none!important}
-.boxAds{display:none!important}
 .boxAds2{display:none!important}
 .boxAdvertisement{display:none!important}
 .boxOverContent__banner{display:none!important}
@@ -9260,7 +9181,6 @@
 .box_ad_horizontal{display:none!important}
 .box_ad_spacer{display:none!important}
 .box_ad_wrap{display:none!important}
-.box_ads{display:none!important}
 .box_adv{display:none!important}
 .box_adv_728{display:none!important}
 .box_advert{display:none!important}
@@ -9320,7 +9240,6 @@
 .c-Ad{display:none!important}
 .c-Adhesion{display:none!important}
 .c-ArticleAds{display:none!important}
-.c-ad{display:none!important}
 .c-ad--adStickyContainer{display:none!important}
 .c-ad--bigbox{display:none!important}
 .c-ad--header{display:none!important}
@@ -9337,7 +9256,6 @@
 .c-adbutler-ad{display:none!important}
 .c-adbutler-ad__wrapper{display:none!important}
 .c-adcontainer{display:none!important}
-.c-ads{display:none!important}
 .c-adunit{display:none!important}
 .c-adunit--billboard{display:none!important}
 .c-adunit--first{display:none!important}
@@ -9365,11 +9283,13 @@
 .c-sitenav-adslot{display:none!important}
 .c-sitenavPlaceholder__ad{display:none!important}
 .c2_outbrain{display:none!important}
+.c_anun_pub{display:none!important}
 .c_nt_ad{display:none!important}
 .cableads{display:none!important}
 .cactus-ads{display:none!important}
 .cactus-header-ads{display:none!important}
 .caja_ad{display:none!important}
+.caja_cuponisimo_slider200{display:none!important}
 .california-ad{display:none!important}
 .california-sidebar-ad{display:none!important}
 .calloutAd{display:none!important}
@@ -9440,8 +9360,10 @@
 .cn-advertising{display:none!important}
 .cnbcHeaderAd{display:none!important}
 .cnc-ads{display:none!important}
+.cnt-pub{display:none!important}
+.cnt-publi{display:none!important}
+.cnt-publicidad{display:none!important}
 .cnx-player{display:none!important}
-.cnx-player-wrapper{display:none!important}
 .coinzilla-ad{display:none!important}
 .coinzilla-ad--mobile{display:none!important}
 .col-ad{display:none!important}
@@ -9456,7 +9378,6 @@
 .colads{display:none!important}
 .collapsed-ad{display:none!important}
 .colombiaAd{display:none!important}
-.column-ad{display:none!important}
 .columnAd{display:none!important}
 .columnAdvert{display:none!important}
 .columnBoxAd{display:none!important}
@@ -9482,10 +9403,11 @@
 .connatix-hodler{display:none!important}
 .connatix-holder{display:none!important}
 .connatix-main-container{display:none!important}
-.connatix-wrapper{display:none!important}
 .connatix-wysiwyg-container{display:none!important}
 .consoleAd{display:none!important}
 .cont-ad{display:none!important}
+.cont_mer_publicidades{display:none!important}
+.cont_publicidad{display:none!important}
 .container--ad{display:none!important}
 .container--ads{display:none!important}
 .container--ads-leaderboard-atf{display:none!important}
@@ -9495,7 +9417,6 @@
 .container-ad-left{display:none!important}
 .container-adds{display:none!important}
 .container-adrotate{display:none!important}
-.container-ads{display:none!important}
 .container-adwords{display:none!important}
 .container-banner-ads{display:none!important}
 .container-bottom-ad{display:none!important}
@@ -9505,6 +9426,7 @@
 .container-rectangle-ad{display:none!important}
 .container-top-adv{display:none!important}
 .containerAdsense{display:none!important}
+.containerOas{display:none!important}
 .containerSqAd{display:none!important}
 .container__ad{display:none!important}
 .container__box--ads{display:none!important}
@@ -9513,6 +9435,9 @@
 .containerads{display:none!important}
 .contains-ad{display:none!important}
 .contains-advertisment{display:none!important}
+.contenedorAdcentrado{display:none!important}
+.contenedor_publicidad{display:none!important}
+.contenedor_superior_publi{display:none!important}
 .content--right-ads{display:none!important}
 .content-ad-article{display:none!important}
 .content-ad-box{display:none!important}
@@ -9546,7 +9471,6 @@
 .contentAdContainer{display:none!important}
 .contentAdFoot{display:none!important}
 .contentAdIndex{display:none!important}
-.contentAds{display:none!important}
 .contentAdsCommon{display:none!important}
 .contentAdsWrapper{display:none!important}
 .contentAdvertisement{display:none!important}
@@ -9558,13 +9482,14 @@
 .content_ad_728{display:none!important}
 .content_ad_head{display:none!important}
 .content_ad_side{display:none!important}
-.content_ads{display:none!important}
 .content_adsense{display:none!important}
 .content_adsq{display:none!important}
 .content_advert{display:none!important}
 .content_advertising{display:none!important}
 .content_advt{display:none!important}
 .content_bottom_adsense{display:none!important}
+.content_gpt_caja1_ads{display:none!important}
+.content_gpt_caja2_ads{display:none!important}
 .content_gpt_top_ads{display:none!important}
 .content_inner_ad{display:none!important}
 .content_left_advert{display:none!important}
@@ -9584,6 +9509,7 @@
 .context-ads{display:none!important}
 .contextualAds{display:none!important}
 .contextual_ad_unit{display:none!important}
+.contpubliSuper{display:none!important}
 .cornerad{display:none!important}
 .cpmstarHeadline{display:none!important}
 .cpmstarText{display:none!important}
@@ -9600,10 +9526,10 @@
 .ct_ad{display:none!important}
 .ct_ampad{display:none!important}
 .cta-ad{display:none!important}
+.ctn-advertising{display:none!important}
 .cube-ad{display:none!important}
 .cube_ad{display:none!important}
 .cube_ads{display:none!important}
-.custom-ad{display:none!important}
 .custom-ad-area{display:none!important}
 .custom-ad-container{display:none!important}
 .custom-ads{display:none!important}
@@ -9645,10 +9571,13 @@
 .dcmads{display:none!important}
 .dd-ad{display:none!important}
 .dd-ad-container{display:none!important}
+.dd-dialog-wrapper .response__promoted{display:none!important}
+.deadblocker-header-bar{display:none!important}
 .deckAd{display:none!important}
 .deckads{display:none!important}
 .default_rc_theme{display:none!important}
 .demand-supply{display:none!important}
+.des-adv{display:none!important}
 .desktop-ad{display:none!important}
 .desktop-ad-banner{display:none!important}
 .desktop-ad-container{display:none!important}
@@ -9694,7 +9623,6 @@
 .dfp-ad-region-2{display:none!important}
 .dfp-ad-tags{display:none!important}
 .dfp-ad-top-wrapper{display:none!important}
-.dfp-ad-unit{display:none!important}
 .dfp-ad-widget{display:none!important}
 .dfp-ads-ad-article-middle{display:none!important}
 .dfp-ads-embedded{display:none!important}
@@ -9719,11 +9647,12 @@
 .dfp-panel{display:none!important}
 .dfp-plugin-advert{display:none!important}
 .dfp-position{display:none!important}
+.dfp-queue{display:none!important}
 .dfp-slot{display:none!important}
 .dfp-slot-wallpaper{display:none!important}
 .dfp-space{display:none!important}
 .dfp-super-leaderboard{display:none!important}
-.dfp-tag-wrapper{display:none!important}
+.dfp-tag-wrapper-container{display:none!important}
 .dfp-top{display:none!important}
 .dfp-top1{display:none!important}
 .dfp-top1-container{display:none!important}
@@ -9755,6 +9684,7 @@
 .dfp_unit--interscroller{display:none!important}
 .dfp_unit-ad_container{display:none!important}
 .dfpad{display:none!important}
+.dfpbanners{display:none!important}
 .dfrads{display:none!important}
 .dfx-ad{display:none!important}
 .dfx-adBlock1Wrapper{display:none!important}
@@ -9764,10 +9694,10 @@
 .dianomi-embed{display:none!important}
 .dianomiScriptContainer{display:none!important}
 .dianomi_context{display:none!important}
+.digo_ads{display:none!important}
 .dikr-responsive-ads-slot{display:none!important}
 .discourse-adplugin{display:none!important}
 .discourse-google-dfp{display:none!important}
-.display-ad{display:none!important}
 .display-ad-block{display:none!important}
 .display-adhorizontal{display:none!important}
 .display-ads-block{display:none!important}
@@ -9777,7 +9707,6 @@
 .displayAdSlot{display:none!important}
 .displayAdUnit{display:none!important}
 .displayAds{display:none!important}
-.display_ad{display:none!important}
 .display_ads_right{display:none!important}
 .div-gpt-ad-adhesion-leaderboard-wrap{display:none!important}
 .div-insticator-ad{display:none!important}
@@ -9795,6 +9724,8 @@
 .divTopADBannerWapper{display:none!important}
 .divTopArticleAd{display:none!important}
 .div_advertisement{display:none!important}
+.div_publicidad{display:none!important}
+.div_publicidades{display:none!important}
 .divad1{display:none!important}
 .divad2{display:none!important}
 .divad3{display:none!important}
@@ -9861,6 +9792,7 @@
 .ecommerce-ad{display:none!important}
 .ecosia-ads{display:none!important}
 .eddy-adunit{display:none!important}
+.edi-advertising{display:none!important}
 .editor_ad{display:none!important}
 .eg-ad{display:none!important}
 .eg-custom-ad{display:none!important}
@@ -9893,6 +9825,10 @@
 .entryAd{display:none!important}
 .entry_ad{display:none!important}
 .entryad{display:none!important}
+.envoltorio_publi{display:none!important}
+.ep-pub{display:none!important}
+.esp_publicidad{display:none!important}
+.espacioPublicitario{display:none!important}
 .etn-ad-text{display:none!important}
 .eu-advertisment1{display:none!important}
 .evo-ads-widget{display:none!important}
@@ -9903,7 +9839,6 @@
 .external-ad{display:none!important}
 .external-add{display:none!important}
 .ez-sidebar-wall-ad{display:none!important}
-.ez-video-wrap{display:none!important}
 .ezAdsWidget{display:none!important}
 .ezmob-footer{display:none!important}
 .ezmob-footer-desktop{display:none!important}
@@ -9939,6 +9874,7 @@
 .fh_ad_microbuttons{display:none!important}
 .field-59-companion-ad{display:none!important}
 .fig-ad-content{display:none!important}
+.find_bar_publicidades{display:none!important}
 .first-article-ad-block{display:none!important}
 .first-banner-ad{display:none!important}
 .first-leaderbord-adv{display:none!important}
@@ -9961,7 +9897,6 @@
 .fixedAds{display:none!important}
 .fixedLeftAd{display:none!important}
 .fixedRightAd{display:none!important}
-.fixed_ad{display:none!important}
 .fixed_adslot{display:none!important}
 .fixed_advert_banner{display:none!important}
 .fjs-ad-hide-empty{display:none!important}
@@ -9976,6 +9911,7 @@
 .flexAd{display:none!important}
 .flexAds{display:none!important}
 .flexContentAd{display:none!important}
+.flex__publi{display:none!important}
 .flexad{display:none!important}
 .flexadvert{display:none!important}
 .flexiad{display:none!important}
@@ -9995,14 +9931,12 @@
 .fold-ads{display:none!important}
 .follower-ad-bottom{display:none!important}
 .following-ad{display:none!important}
-.following-ad-container{display:none!important}
 .foot-ad{display:none!important}
 .foot-ads{display:none!important}
 .foot-advertisement{display:none!important}
 .foot_adsense{display:none!important}
 .footad{display:none!important}
 .footer-300-ad{display:none!important}
-.footer-ad{display:none!important}
 .footer-ad-full-wrapper{display:none!important}
 .footer-ad-labeling{display:none!important}
 .footer-ad-row{display:none!important}
@@ -10045,10 +9979,8 @@
 .footerTextAd{display:none!important}
 .footer__ads--content{display:none!important}
 .footer__advert{display:none!important}
-.footer_ad{display:none!important}
 .footer_ad336{display:none!important}
 .footer_ad_container{display:none!important}
-.footer_ads{display:none!important}
 .footer_adv{display:none!important}
 .footer_advertisement{display:none!important}
 .footer_block_ad{display:none!important}
@@ -10098,7 +10030,6 @@
 .fs_ads{display:none!important}
 .fsrads{display:none!important}
 .ft-ad{display:none!important}
-.full-ad{display:none!important}
 .full-ad-wrapper{display:none!important}
 .full-ads{display:none!important}
 .full-adv{display:none!important}
@@ -10169,7 +10100,6 @@
 .gads_container{display:none!important}
 .gadsense{display:none!important}
 .gadsense-ad{display:none!important}
-.gallery-ad{display:none!important}
 .gallery-ad-container{display:none!important}
 .gallery-ad-counter{display:none!important}
 .gallery-ad-holder{display:none!important}
@@ -10226,7 +10156,6 @@
 .goads{display:none!important}
 .googads{display:none!important}
 .google-2ad-m{display:none!important}
-.google-ad{display:none!important}
 .google-ad-160-600{display:none!important}
 .google-ad-468-60{display:none!important}
 .google-ad-728-90{display:none!important}
@@ -10240,7 +10169,6 @@
 .google-ad-sidebar{display:none!important}
 .google-ad-space{display:none!important}
 .google-ad-widget{display:none!important}
-.google-ads{display:none!important}
 .google-ads-billboard{display:none!important}
 .google-ads-bottom{display:none!important}
 .google-ads-container{display:none!important}
@@ -10249,8 +10177,10 @@
 .google-ads-in_article{display:none!important}
 .google-ads-leaderboard{display:none!important}
 .google-ads-long{display:none!important}
+.google-ads-obj{display:none!important}
 .google-ads-responsive{display:none!important}
 .google-ads-right{display:none!important}
+.google-ads-rodape{display:none!important}
 .google-ads-sidebar{display:none!important}
 .google-ads-widget{display:none!important}
 .google-ads-wrapper{display:none!important}
@@ -10269,6 +10199,7 @@
 .googleAd{display:none!important}
 .googleAdBox{display:none!important}
 .googleAdContainer{display:none!important}
+.googleAdFoot{display:none!important}
 .googleAdSearch{display:none!important}
 .googleAdSense{display:none!important}
 .googleAdWrapper{display:none!important}
@@ -10328,7 +10259,6 @@
 .grey-ad{display:none!important}
 .grey-ad-line{display:none!important}
 .grey-ad-notice{display:none!important}
-.greyAd{display:none!important}
 .greyad{display:none!important}
 .grid > .container > #aside-promotion{display:none!important}
 .grid-ad{display:none!important}
@@ -10363,7 +10293,6 @@
 .h-top-ad{display:none!important}
 .h11-ad-top{display:none!important}
 .h_Ads{display:none!important}
-.h_ad{display:none!important}
 .half-ad{display:none!important}
 .half-page-ad{display:none!important}
 .half-page-ad-1{display:none!important}
@@ -10375,9 +10304,7 @@
 .halfpage_ad_container{display:none!important}
 .happy-inline-ad{display:none!important}
 .happy-under-player{display:none!important}
-.has-ad{display:none!important}
 .has-adslot{display:none!important}
-.has-fixed-bottom-ad{display:none!important}
 .hasAD{display:none!important}
 .hdr-ad{display:none!important}
 .hdr-ads{display:none!important}
@@ -10404,7 +10331,6 @@
 .header-ad-frame{display:none!important}
 .header-ad-holder{display:none!important}
 .header-ad-region{display:none!important}
-.header-ad-row{display:none!important}
 .header-ad-space{display:none!important}
 .header-ad-top{display:none!important}
 .header-ad-widget{display:none!important}
@@ -10414,6 +10340,7 @@
 .header-adbanner{display:none!important}
 .header-adbox{display:none!important}
 .header-adcode{display:none!important}
+.header-adds{display:none!important}
 .header-adplace{display:none!important}
 .header-ads{display:none!important}
 .header-ads-area{display:none!important}
@@ -10458,7 +10385,6 @@
 .header__ads{display:none!important}
 .header__ads-wrapper{display:none!important}
 .header__advertisement{display:none!important}
-.header_ad{display:none!important}
 .header_ad1{display:none!important}
 .header_ad_center{display:none!important}
 .header_ad_div{display:none!important}
@@ -10495,7 +10421,6 @@
 .hm-ad{display:none!important}
 .holder-ad{display:none!important}
 .holder-ads{display:none!important}
-.home-ad{display:none!important}
 .home-ad-bigbox{display:none!important}
 .home-ad-container{display:none!important}
 .home-ad-inline{display:none!important}
@@ -10574,6 +10499,7 @@
 .hoverad{display:none!important}
 .hp-ad-container{display:none!important}
 .hp-adsection{display:none!important}
+.hpPublicidadTop{display:none!important}
 .htl-ad{display:none!important}
 .htl-ad-placeholder{display:none!important}
 .htl-inarticle-container{display:none!important}
@@ -10639,7 +10565,6 @@
 .inhousead{display:none!important}
 .injected-ad{display:none!important}
 .injectedAd{display:none!important}
-.inline-ad{display:none!important}
 .inline-ad-card{display:none!important}
 .inline-ad-container{display:none!important}
 .inline-ad-desktop{display:none!important}
@@ -10722,7 +10647,6 @@
 .iqadlinebottom{display:none!important}
 .iqadmarker{display:none!important}
 .iqadtile_wrapper{display:none!important}
-.is-ad{display:none!important}
 .is-carbon-ad{display:none!important}
 .is-desktop-ads{display:none!important}
 .is-mpu{display:none!important}
@@ -10824,7 +10748,6 @@
 .kumpulads-post{display:none!important}
 .kumpulads-side{display:none!important}
 .kwizly-psb-ad{display:none!important}
-.l-ad{display:none!important}
 .l-ad-top{display:none!important}
 .l-ads{display:none!important}
 .l-adsense{display:none!important}
@@ -10835,7 +10758,6 @@
 .l1-ads-wrapper{display:none!important}
 .label-ad{display:none!important}
 .labelads{display:none!important}
-.large-advert{display:none!important}
 .largeAd{display:none!important}
 .largeRectangleAd{display:none!important}
 .largeUnitAd{display:none!important}
@@ -10912,7 +10834,6 @@
 .leftAd{display:none!important}
 .leftAdColumn{display:none!important}
 .leftAdContainer{display:none!important}
-.leftAds{display:none!important}
 .leftAdsEnabled{display:none!important}
 .leftAdvert{display:none!important}
 .leftCol_advert{display:none!important}
@@ -10973,11 +10894,11 @@
 .localad{display:none!important}
 .location-ad{display:none!important}
 .log_ads{display:none!important}
-.logo-ad{display:none!important}
 .logoAds{display:none!important}
 .logoad{display:none!important}
 .logoutAd{display:none!important}
 .logoutAdContainer{display:none!important}
+.lomadee-wp-related-offers{display:none!important}
 .long-ads{display:none!important}
 .longAd{display:none!important}
 .longAdBox{display:none!important}
@@ -10992,6 +10913,7 @@
 .lower_ad{display:none!important}
 .lrec-container{display:none!important}
 .lst_ads{display:none!important}
+.lv24hpublicidad{display:none!important}
 .m-ContentAd{display:none!important}
 .m-ad{display:none!important}
 .m-ad-brick{display:none!important}
@@ -11037,7 +10959,6 @@
 .main-header-ad{display:none!important}
 .main-header__ad-wrapper{display:none!important}
 .main-right-ads{display:none!important}
-.mainAd{display:none!important}
 .mainAdContainer{display:none!important}
 .mainAds{display:none!important}
 .mainLeftAd{display:none!important}
@@ -11071,6 +10992,7 @@
 .mc-column-Taboola{display:none!important}
 .mc_floating_ad{display:none!important}
 .mc_text_ads_box{display:none!important}
+.mclics{display:none!important}
 .md-advertisement{display:none!important}
 .medRect{display:none!important}
 .mediaAd{display:none!important}
@@ -11132,7 +11054,6 @@
 .middle_ad{display:none!important}
 .middle_ad_responsive{display:none!important}
 .middle_ads{display:none!important}
-.middlead{display:none!important}
 .middleadouter{display:none!important}
 .midpost-ad{display:none!important}
 .min-height-ad{display:none!important}
@@ -11160,7 +11081,6 @@
 .mntl-jwplayer-broad.article__broad-video--jw{display:none!important}
 .mntl-jwplayer-broad.article__broad-video-jw{display:none!important}
 .mntl-leaderboard-header{display:none!important}
-.mntl-leaderboard-spacer{display:none!important}
 .mntl-outbrain{display:none!important}
 .mntl-sc-block-adslot{display:none!important}
 .moads-top-banner{display:none!important}
@@ -11195,8 +11115,10 @@
 .mod-ads{display:none!important}
 .mod-google-ads{display:none!important}
 .mod-horizontal-ad{display:none!important}
+.mod-roba{display:none!important}
 .mod-sponsored-links{display:none!important}
 .mod-vertical-ad{display:none!important}
+.modPublicidad{display:none!important}
 .mod_ad{display:none!important}
 .mod_ad_container{display:none!important}
 .mod_ad_text{display:none!important}
@@ -11227,7 +11149,6 @@
 .moduleAdvertContent{display:none!important}
 .moduleBannerAd{display:none!important}
 .module__ad-wide{display:none!important}
-.module_ad{display:none!important}
 .module_box_ad{display:none!important}
 .module_home_ads{display:none!important}
 .module_single_ads{display:none!important}
@@ -11307,12 +11228,13 @@
 .myAds{display:none!important}
 .myAdsGroup{display:none!important}
 .my__container__ad{display:none!important}
+.myml-menu-navigation > .container-banner{display:none!important}
+.myml-menu-navigation > .purchases-banner{display:none!important}
 .n1ad-center-300{display:none!important}
 .narrow_ad_unit{display:none!important}
 .narrow_ads{display:none!important}
 .national_ad{display:none!important}
 .nationalad{display:none!important}
-.native-ad{display:none!important}
 .native-ad-article{display:none!important}
 .native-ad-container{display:none!important}
 .native-ad-item{display:none!important}
@@ -11328,12 +11250,10 @@
 .native_ad_inline{display:none!important}
 .native_ad_wrap{display:none!important}
 .native_ads{display:none!important}
-.nativead{display:none!important}
 .nav-ad{display:none!important}
 .nav-ad-gpt-container{display:none!important}
 .nav-ad-plus-leader{display:none!important}
 .nav-adWrapper{display:none!important}
-.nav_ad{display:none!important}
 .navbar-ad-section{display:none!important}
 .navbar-ads{display:none!important}
 .navbar-header-ad{display:none!important}
@@ -11374,7 +11294,6 @@
 .ng-ad-insert{display:none!important}
 .nm-ad{display:none!important}
 .nn_mobile_mpu_wrapper{display:none!important}
-.node-ad{display:none!important}
 .node_ad_wrapper{display:none!important}
 .normalAds{display:none!important}
 .normal_ads{display:none!important}
@@ -11430,6 +11349,7 @@
 .ob_container .item-container-obpd{display:none!important}
 .ob_dual_right > .ob_ads_header ~ .odb_div{display:none!important}
 .offads{display:none!important}
+.offer-add{display:none!important}
 .oi-add-block{display:none!important}
 .oi-header-ad{display:none!important}
 .oio-banner-zone{display:none!important}
@@ -11479,12 +11399,10 @@
 .outsider-ad{display:none!important}
 .ov-ad-slot{display:none!important}
 .overflow-ad{display:none!important}
-.overlay-ad{display:none!important}
 .overlay-ad-container{display:none!important}
 .overlay-ads{display:none!important}
 .overlay-box-ad{display:none!important}
 .overlay_ad{display:none!important}
-.p-ad{display:none!important}
 .p-ad-block{display:none!important}
 .p-ad-dfp-banner{display:none!important}
 .p-ad-dfp-middle-rec{display:none!important}
@@ -11523,12 +11441,13 @@
 .pageHeaderAds{display:none!important}
 .pageTopAd{display:none!important}
 .page__top-ad-wrapper{display:none!important}
-.page_ad{display:none!important}
 .pagead{display:none!important}
 .pagepusheradATF{display:none!important}
 .pages__ad{display:none!important}
 .pane-ad-pane{display:none!important}
 .pane-ads{display:none!important}
+.pane-publicidad{display:none!important}
+.pane-publicidades{display:none!important}
 .pane-sasia-ad{display:none!important}
 .pane-site-ads{display:none!important}
 .pane-sponsored-links{display:none!important}
@@ -11552,6 +11471,7 @@
 .partner_ads{display:none!important}
 .partnerad_container{display:none!important}
 .partnersTextLinks{display:none!important}
+.patrocinio{display:none!important}
 .pauseAdPlacement{display:none!important}
 .pb-slot-container{display:none!important}
 .pc-ad{display:none!important}
@@ -11562,7 +11482,6 @@
 .penci-ad-image{display:none!important}
 .penci-ad_box{display:none!important}
 .penci-adsense-below-slider{display:none!important}
-.penci-google-adsense{display:none!important}
 .penci-google-adsense-1{display:none!important}
 .penci-promo-link{display:none!important}
 .penci_list_bannner_widget{display:none!important}
@@ -11678,27 +11597,25 @@
 .primis-player__container{display:none!important}
 .primis-video{display:none!important}
 .primis-video-player{display:none!important}
-.primis-wrapper{display:none!important}
 .primis_1{display:none!important}
 .print-ad-wrapper{display:none!important}
 .print-adslot{display:none!important}
 .printAds{display:none!important}
-.product-ad{display:none!important}
-.product-ads{display:none!important}
 .product-inlist-ad{display:none!important}
+.producto-doble-publi{display:none!important}
 .profile-ad-container{display:none!important}
 .profile-ads-container{display:none!important}
 .profile__ad-wrapper{display:none!important}
 .profile_ad_bottom{display:none!important}
 .profile_ad_top{display:none!important}
 .promo-mpu{display:none!important}
-.promoAd{display:none!important}
 .promoAds{display:none!important}
 .promoAdvertising{display:none!important}
 .promo_ad{display:none!important}
 .promo_ads{display:none!important}
 .promoad{display:none!important}
 .promoboxAd{display:none!important}
+.promocion_libre{display:none!important}
 .promoted-outbrain{display:none!important}
 .promotionAdContainer{display:none!important}
 .promotionTextAd{display:none!important}
@@ -11709,12 +11626,99 @@
 .pt-ad--scroll{display:none!important}
 .pt_ad03{display:none!important}
 .pt_col_ad02{display:none!important}
+.pu300{display:none!important}
+.pub-300x250{display:none!important}
+.pub-300x600{display:none!important}
+.pub-950x100{display:none!important}
+.pub-h{display:none!important}
+.pub160x600{display:none!important}
+.pub300x250{display:none!important}
+.pub468x80{display:none!important}
+.pub728x90{display:none!important}
+.pub950{display:none!important}
+.pubContainer{display:none!important}
 .pub_ads{display:none!important}
 .pubexchange_module{display:none!important}
+.publi-texto{display:none!important}
+.publi-vertical{display:none!important}
+.publi300x250-sidebar{display:none!important}
+.publi300x300{display:none!important}
+.publi300x600-sidebard{display:none!important}
+.publiTop{display:none!important}
+.publi_710x176{display:none!important}
+.publi_MPU{display:none!important}
+.publi_flotante_push{display:none!important}
+.publi_horizontal{display:none!important}
+.publi_lateral{display:none!important}
+.publi_mar_top{display:none!important}
+.publi_opinion{display:none!important}
+.publi_pie_2{display:none!important}
+.publi_skin_wrap{display:none!important}
+.publi_sky{display:none!important}
+.publi_space{display:none!important}
+.publi_widget_1{display:none!important}
+.publi_widget_2{display:none!important}
+.publicLateral{display:none!important}
+.publicLateralTop{display:none!important}
+.publicVert{display:none!important}
 .publication-ad{display:none!important}
+.publicidad{display:none!important}
+.publicidad-1110x90{display:none!important}
+.publicidad-160-600{display:none!important}
+.publicidad-300-250{display:none!important}
+.publicidad-300-250a{display:none!important}
+.publicidad-300x250{display:none!important}
+.publicidad-728x90{display:none!important}
+.publicidad-728x90-Nota{display:none!important}
+.publicidad-bg{display:none!important}
+.publicidad-bloque-centro{display:none!important}
+.publicidad-cabecera{display:none!important}
+.publicidad-content{display:none!important}
+.publicidad-ct{display:none!important}
+.publicidad-horizontal{display:none!important}
+.publicidad-izq{display:none!important}
+.publicidad-label{display:none!important}
+.publicidad-pie{display:none!important}
+.publicidad-top{display:none!important}
+.publicidad-vertical{display:none!important}
+.publicidad1{display:none!important}
+.publicidad2{display:none!important}
+.publicidad3{display:none!important}
+.publicidad4{display:none!important}
+.publicidad5{display:none!important}
+.publicidad6{display:none!important}
+.publicidadMiddle{display:none!important}
+.publicidadPaga{display:none!important}
+.publicidadSuperior{display:none!important}
+.publicidad_01{display:none!important}
+.publicidad_big{display:none!important}
+.publicidad_cabecera{display:none!important}
+.publicidad_dfp{display:none!important}
+.publicidad_especial{display:none!important}
+.publicidad_footer_sticky{display:none!important}
 .publicidad_horizontal{display:none!important}
-.publicidade{display:none!important}
+.publicidad_modulo1{display:none!important}
+.publicidad_modulo2{display:none!important}
+.publicidad_movil{display:none!important}
+.publicidad_p{display:none!important}
+.publicidad_pc{display:none!important}
+.publicidad_titulo{display:none!important}
+.publicidad_top{display:none!important}
+.publicidad_tras_bajada{display:none!important}
+.publicidadbflotante{display:none!important}
+.publicidade-abre_padrao{display:none!important}
+.publicidade-dotted{display:none!important}
+.publicidade_superbanner{display:none!important}
+.publicidades{display:none!important}
+.publicidadright{display:none!important}
+.publicidadtxt{display:none!important}
+.publicity-content{display:none!important}
+.publicity-content-google{display:none!important}
+.publicolumna{display:none!important}
+.publinker-ad{display:none!important}
 .publisher_ad{display:none!important}
+.publitop{display:none!important}
+.pubslider{display:none!important}
 .pubtech-adv-slot{display:none!important}
 .puff-ad{display:none!important}
 .puff-advertorials{display:none!important}
@@ -11785,7 +11789,6 @@
 .region-ad-bottom-leaderboard{display:none!important}
 .region-ad-pan{display:none!important}
 .region-ad-right{display:none!important}
-.region-ad-top{display:none!important}
 .region-ads{display:none!important}
 .region-ads-content-top{display:none!important}
 .region-banner-ad{display:none!important}
@@ -11796,6 +11799,7 @@
 .region-top-ad{display:none!important}
 .region-top-ad-block{display:none!important}
 .regular-ads{display:none!important}
+.regular.closable{display:none!important}
 .regularad{display:none!important}
 .rekl-left{display:none!important}
 .rekl-right{display:none!important}
@@ -11810,7 +11814,6 @@
 .reklam-masthead{display:none!important}
 .reklam2{display:none!important}
 .reklam728{display:none!important}
-.reklama{display:none!important}
 .reklama-vert{display:none!important}
 .reklama1{display:none!important}
 .reklame-wrapper{display:none!important}
@@ -11865,7 +11868,6 @@
 .right-ad-wrapper{display:none!important}
 .right-ad2{display:none!important}
 .right-ad350px250px{display:none!important}
-.right-ads{display:none!important}
 .right-ads2{display:none!important}
 .right-adsense{display:none!important}
 .right-adv{display:none!important}
@@ -11892,7 +11894,6 @@
 .rightAdBox{display:none!important}
 .rightAdColumn{display:none!important}
 .rightAdContainer{display:none!important}
-.rightAds{display:none!important}
 .rightAdsFix{display:none!important}
 .rightAdvert{display:none!important}
 .rightAdverts{display:none!important}
@@ -11954,6 +11955,10 @@
 .river-item-sponsored{display:none!important}
 .rj-ads-wrapper{display:none!important}
 .rm-adslot{display:none!important}
+.rmsads{display:none!important}
+.roba-container{display:none!important}
+.robapagina{display:none!important}
+.robapaginas{display:none!important}
 .rolloverad{display:none!important}
 .roof-ad{display:none!important}
 .root-ad-anchor{display:none!important}
@@ -12053,7 +12058,6 @@
 .shr-ads-container{display:none!important}
 .sics-component__outbrain{display:none!important}
 .sidbaread{display:none!important}
-.side-ad{display:none!important}
 .side-ad-300{display:none!important}
 .side-ad-blocks{display:none!important}
 .side-ad-container{display:none!important}
@@ -12105,9 +12109,7 @@
 .sidebar-ad-slot{display:none!important}
 .sidebar-ad-top{display:none!important}
 .sidebar-ad-wrapper{display:none!important}
-.sidebar-ad:not(.adsbygoogle){display:none!important}
 .sidebar-adbox{display:none!important}
-.sidebar-ads{display:none!important}
 .sidebar-ads-block{display:none!important}
 .sidebar-ads-wrap{display:none!important}
 .sidebar-adsdiv{display:none!important}
@@ -12152,7 +12154,6 @@
 .sidebar_ads_right{display:none!important}
 .sidebar_ads_title{display:none!important}
 .sidebar_adsense{display:none!important}
-.sidebar_advert{display:none!important}
 .sidebar_advertising{display:none!important}
 .sidebar_box_ad{display:none!important}
 .sidebar_right_ad{display:none!important}
@@ -12260,17 +12261,14 @@
 .small-ad{display:none!important}
 .small-ad-header{display:none!important}
 .small-ad-long{display:none!important}
-.small-ads{display:none!important}
 .smallAd{display:none!important}
 .smallAdContainer{display:none!important}
 .smallAds{display:none!important}
 .smallAdvertisments{display:none!important}
-.small_ad{display:none!important}
 .small_ad_bg{display:none!important}
 .small_ads{display:none!important}
 .smallad{display:none!important}
 .smalladblock{display:none!important}
-.smallads{display:none!important}
 .smalladscontainer{display:none!important}
 .smallsponsorad{display:none!important}
 .smart-ad{display:none!important}
@@ -12297,7 +12295,6 @@
 .sponsor-area{display:none!important}
 .sponsor-block{display:none!important}
 .sponsor-bottom{display:none!important}
-.sponsor-box{display:none!important}
 .sponsor-btns{display:none!important}
 .sponsor-inner{display:none!important}
 .sponsor-left{display:none!important}
@@ -12344,13 +12341,10 @@
 .sponsor_links{display:none!important}
 .sponsor_placement{display:none!important}
 .sponsor_popup{display:none!important}
-.sponsor_post{display:none!important}
 .sponsor_units{display:none!important}
-.sponsorad{display:none!important}
 .sponsoradlabel{display:none!important}
 .sponsorads{display:none!important}
 .sponsoradtitle{display:none!important}
-.sponsored-ad{display:none!important}
 .sponsored-ad-container{display:none!important}
 .sponsored-ad-label{display:none!important}
 .sponsored-add{display:none!important}
@@ -12388,7 +12382,6 @@
 .sponsoredFeature{display:none!important}
 .sponsoredInfo{display:none!important}
 .sponsoredInner{display:none!important}
-.sponsoredItem{display:none!important}
 .sponsoredLabel{display:none!important}
 .sponsoredLeft{display:none!important}
 .sponsoredLink{display:none!important}
@@ -12400,7 +12393,6 @@
 .sponsoredResults{display:none!important}
 .sponsoredSearch{display:none!important}
 .sponsoredTop{display:none!important}
-.sponsored_ad{display:none!important}
 .sponsored_ads{display:none!important}
 .sponsored_bar_text{display:none!important}
 .sponsored_box{display:none!important}
@@ -12449,6 +12441,7 @@
 .spotlight-ad{display:none!important}
 .spotlightAd{display:none!important}
 .spt-footer-ad{display:none!important}
+.spub{display:none!important}
 .sq_ad{display:none!important}
 .sqrd-ad-manager{display:none!important}
 .square-ad{display:none!important}
@@ -12474,6 +12467,7 @@
 .srp-sidebar-ads{display:none!important}
 .ssp-advert{display:none!important}
 .standalonead{display:none!important}
+.standard-ad{display:none!important}
 .standard-ad-container{display:none!important}
 .standard_ad_slot{display:none!important}
 .static-ad{display:none!important}
@@ -12495,7 +12489,6 @@
 .sticky-adsense{display:none!important}
 .sticky-advert-widget{display:none!important}
 .sticky-bottom-ad{display:none!important}
-.sticky-footer-ad{display:none!important}
 .sticky-footer-ad-container{display:none!important}
 .sticky-navbar-ad-container{display:none!important}
 .sticky-rail-ad-container{display:none!important}
@@ -12520,6 +12513,7 @@
 .story-ad-container{display:none!important}
 .story-ad-right{display:none!important}
 .story-inline-advert{display:none!important}
+.story-patrocinio{display:none!important}
 .storyAd{display:none!important}
 .storyAdvert{display:none!important}
 .storyad{display:none!important}
@@ -12604,12 +12598,12 @@
 .tc_ad_unit{display:none!important}
 .tcf-ad{display:none!important}
 .td-a-ad{display:none!important}
-.td-a-rec{display:none!important}
 .td-ad{display:none!important}
 .td-ad-m{display:none!important}
 .td-ad-p{display:none!important}
 .td-ad-tp{display:none!important}
 .td-adspot-title{display:none!important}
+.td-g-rec-id-custom_ad_3{display:none!important}
 .td-sponsor-title{display:none!important}
 .tdAdHeader{display:none!important}
 .td_ad{display:none!important}
@@ -12641,7 +12635,6 @@
 .text_ads_2{display:none!important}
 .text_ads_wrapper{display:none!important}
 .text_adv{display:none!important}
-.textad{display:none!important}
 .textadContainer{display:none!important}
 .textadbox{display:none!important}
 .textadlink{display:none!important}
@@ -12679,9 +12672,7 @@
 .tmiads{display:none!important}
 .tnt-ads{display:none!important}
 .tnt-ads-container{display:none!important}
-.tnt-dmp-reactive{display:none!important}
 .toaster-ad{display:none!important}
-.top-ad{display:none!important}
 .top-ad-728{display:none!important}
 .top-ad-970x90{display:none!important}
 .top-ad-anchor{display:none!important}
@@ -12708,7 +12699,7 @@
 .top-ad-zone{display:none!important}
 .top-ad1{display:none!important}
 .top-adbox{display:none!important}
-.top-ads{display:none!important}
+.top-add{display:none!important}
 .top-ads-amp{display:none!important}
 .top-ads-block{display:none!important}
 .top-ads-bottom-bar{display:none!important}
@@ -12723,7 +12714,6 @@
 .top-advert{display:none!important}
 .top-advertisement{display:none!important}
 .top-banner-468{display:none!important}
-.top-banner-ad{display:none!important}
 .top-banner-ad-container{display:none!important}
 .top-banner-ad-wrapper{display:none!important}
 .top-banner-add{display:none!important}
@@ -12749,7 +12739,6 @@
 .top-story-ad{display:none!important}
 .top-wide-ad-container{display:none!important}
 .topAD{display:none!important}
-.topAd{display:none!important}
 .topAd728x90{display:none!important}
 .topAdBanner{display:none!important}
 .topAdBar{display:none!important}
@@ -12780,7 +12769,6 @@
 .topRightAd{display:none!important}
 .top_Ad{display:none!important}
 .top__ad{display:none!important}
-.top_ad{display:none!important}
 .top_ad1{display:none!important}
 .top_ad_728{display:none!important}
 .top_ad_728_90{display:none!important}
@@ -12831,8 +12819,8 @@
 .topadbox{display:none!important}
 .topadcont{display:none!important}
 .topadrow{display:none!important}
-.topads{display:none!important}
 .topads-spacer{display:none!important}
+.topads728{display:none!important}
 .topadsbx{display:none!important}
 .topadsection{display:none!important}
 .topadspace{display:none!important}
@@ -12880,6 +12868,7 @@
 .tsm-ad{display:none!important}
 .tt_ads{display:none!important}
 .tw-adv-slot{display:none!important}
+.txtPubli{display:none!important}
 .txt_ads{display:none!important}
 .txtad_area{display:none!important}
 .txtadbox{display:none!important}
@@ -12901,6 +12890,7 @@
 .upper_ad{display:none!important}
 .upx-ad-placeholder{display:none!important}
 .us_ad{display:none!important}
+.v-adv{display:none!important}
 .vadvert{display:none!important}
 .van_taboola{display:none!important}
 .van_vid_carousel{display:none!important}
@@ -12917,7 +12907,6 @@
 .vert-ads{display:none!important}
 .vertad{display:none!important}
 .vertical-ad{display:none!important}
-.vertical-ads{display:none!important}
 .vertical-adsense{display:none!important}
 .verticalAd{display:none!important}
 .verticalAdText{display:none!important}
@@ -12933,9 +12922,7 @@
 .vi-sticky-ad{display:none!important}
 .video--container--aniview{display:none!important}
 .video-ad-bottom{display:none!important}
-.video-ad-container{display:none!important}
 .video-ad-content{display:none!important}
-.video-ads{display:none!important}
 .video-ads-container{display:none!important}
 .video-ads-grid{display:none!important}
 .video-ads-wrapper{display:none!important}
@@ -12955,10 +12942,10 @@
 .videoSideAds{display:none!important}
 .video_ad{display:none!important}
 .video_ads{display:none!important}
+.video_ads_overdiv{display:none!important}
 .videoad{display:none!important}
 .videoad-base{display:none!important}
 .videoad2{display:none!important}
-.videos-ad{display:none!important}
 .videos-ad-wrap{display:none!important}
 .vidible-wrapper{display:none!important}
 .view-Advertisment{display:none!important}
@@ -12977,6 +12964,8 @@
 .view-site-ads{display:none!important}
 .view_ad{display:none!important}
 .views-field-field-ad{display:none!important}
+.views-row-ads{display:none!important}
+.vip-section-advertising{display:none!important}
 .visibleAd{display:none!important}
 .vjs-ad-iframe{display:none!important}
 .vjs-ad-overlay{display:none!important}
@@ -12989,7 +12978,11 @@
 .vlog-ad{display:none!important}
 .vm-ad-horizontal{display:none!important}
 .vmag_medium_ad{display:none!important}
+.voc-advertising{display:none!important}
+.voc-article--sponsored{display:none!important}
 .voc-ob-wrapper{display:none!important}
+.voc-sponsored{display:none!important}
+.voc-sponsored-and-adv{display:none!important}
 .vodl-ad__bigsizebanner{display:none!important}
 .vpnad{display:none!important}
 .vs-advert-300x250{display:none!important}
@@ -12999,7 +12992,6 @@
 .vuukle-ads{display:none!important}
 .vw-header__ads{display:none!important}
 .w-ad-box{display:none!important}
-.w-adsninja-video-player{display:none!important}
 .w-content--ad{display:none!important}
 .wAdvert{display:none!important}
 .w_AdExternal{display:none!important}
@@ -13062,6 +13054,7 @@
 .widget-advert-970{display:none!important}
 .widget-advertisement{display:none!important}
 .widget-dfp{display:none!important}
+.widget-publi{display:none!important}
 .widget-sponsor{display:none!important}
 .widget-sponsor--container{display:none!important}
 .widget-text-ad{display:none!important}
@@ -13104,6 +13097,7 @@
 .widget_arvins_ad_randomizer{display:none!important}
 .widget_awaken_pro_medium_rectangle_ad{display:none!important}
 .widget_better-ads{display:none!important}
+.widget_categorias_publi{display:none!important}
 .widget_cpxadvert_widgets{display:none!important}
 .widget_customad_widget{display:none!important}
 .widget_customadvertising{display:none!important}
@@ -13129,6 +13123,7 @@
 .widget_supernews_ad{display:none!important}
 .widget_taboola{display:none!important}
 .widget_text_adsense{display:none!important}
+.widget_text_publicidad{display:none!important}
 .widget_themoneytizer_widget{display:none!important}
 .widget_thesun_dfp_ad_widget{display:none!important}
 .widget_tt_ads_widget{display:none!important}
@@ -13154,13 +13149,13 @@
 .wpd-advertisement{display:none!important}
 .wpex-ads-widget{display:none!important}
 .wppaszone{display:none!important}
-.wps-player-wrap{display:none!important}
 .wpvqgr-a-d-s{display:none!important}
 .wpx-bannerize{display:none!important}
 .wpx_bannerize{display:none!important}
 .wpx_bannerize_banner_box{display:none!important}
 .wrap-ad{display:none!important}
 .wrap-ads{display:none!important}
+.wrap-bnr{display:none!important}
 .wrap_boxad{display:none!important}
 .wrapad{display:none!important}
 .wrapper-ad{display:none!important}
@@ -13170,7 +13165,6 @@
 .wrapperad{display:none!important}
 .ww_ads_banner_wrapper{display:none!important}
 .xeiro-ads{display:none!important}
-.xmlad{display:none!important}
 .xpot-horizontal{display:none!important}
 .yad-sponsored{display:none!important}
 .yahooad{display:none!important}
@@ -13196,7 +13190,6 @@
 .zone-advertisement{display:none!important}
 .zone.zone--loaded{display:none!important}
 .zone.zone--skeletonEnabled{display:none!important}
-.zoneAds{display:none!important}
 .zox-post-ad-wrap{display:none!important}
 .zox-post-bot-ad{display:none!important}
 .zox-widget-side-ad{display:none!important}
@@ -13211,11 +13204,8 @@ DFP-AD{display:none!important}
 [class^="s2nPlayer"]{display:none!important}
 [class^="tile-picker__CitrusBannerContainer-sc-"]{display:none!important}
 [data-ad-cls]{display:none!important}
-[data-ad-manager-id]{display:none!important}
 [data-ad-module]{display:none!important}
-[data-ad-name]{display:none!important}
 [data-ad-width]{display:none!important}
-[data-asg-ins]{display:none!important}
 [data-block-type="ad"]{display:none!important}
 [data-cl-spot-id]{display:none!important}
 [data-css-class="dfp-inarticle"]{display:none!important}
@@ -13243,12 +13233,11 @@ DFP-AD{display:none!important}
 [href="https://jdrucker.com/gold"] > img{display:none!important}
 [href="https://snvhost.com/"]{display:none!important}
 [href^="http://clicks.totemcash.com/"]{display:none!important}
-[href^="http://mypillow.com/"] > img{display:none!important}
-[href^="http://www.mypillow.com/"] > img{display:none!important}
 [href^="https://a.acebet.com/api/click?"]{display:none!important}
 [href^="https://aads.com/campaigns/"]{display:none!important}
 [href^="https://ad.admitad.com/"]{display:none!important}
 [href^="https://ad1.adfarm1.adition.com/"]{display:none!important}
+[href^="https://affil.trezor.io"]{display:none!important}
 [href^="https://affiliate.fastcomet.com/"] > img{display:none!important}
 [href^="https://antiagingbed.com/discount/"] > img{display:none!important}
 [href^="https://ap.octopuspop.com/click/"] > img{display:none!important}
@@ -13265,9 +13254,6 @@ DFP-AD{display:none!important}
 [href^="https://join.playboyplus.com/track/"]{display:none!important}
 [href^="https://join3.bannedsextapes.com"]{display:none!important}
 [href^="https://mylead.global/stl/"] > img{display:none!important}
-[href^="https://mypatriotsupply.com/"] > img{display:none!important}
-[href^="https://mypillow.com/"] > img{display:none!important}
-[href^="https://mystore.com/"] > img{display:none!important}
 [href^="https://optimizedelite.com/"] > img{display:none!important}
 [href^="https://rapidgator.net/article/premium/ref/"]{display:none!important}
 [href^="https://rpwmct.com/"]{display:none!important}
@@ -13281,22 +13267,17 @@ DFP-AD{display:none!important}
 [href^="https://www.avantlink.com/click.php"] img{display:none!important}
 [href^="https://www.brighteonstore.com/products/"] img{display:none!important}
 [href^="https://www.cloudways.com/en/?id"]{display:none!important}
-[href^="https://www.herbanomic.com/"] > img{display:none!important}
 [href^="https://www.hostg.xyz/"] > img{display:none!important}
-[href^="https://www.mypillow.com/"] > img{display:none!important}
 [href^="https://www.profitablegatecpm.com/"]{display:none!important}
-[href^="https://www.restoro.com/"]{display:none!important}
 [href^="https://www.targetingpartner.com/"]{display:none!important}
 [href^="https://zone.gotrackier.com/"]{display:none!important}
-[href^="https://zstacklife.com/"] img{display:none!important}
 [id^="ad-wrap-"]{display:none!important}
 [id^="ad_sky"]{display:none!important}
 [id^="ad_slider"]{display:none!important}
-[id^="div-gpt-ad"]{display:none!important}
-[id^="google_ads_iframe_"]{display:none!important}
 [id^="section-ad-banner"]{display:none!important}
 [name^="google_ads_iframe"]{display:none!important}
 [onclick*="content.ad/"]{display:none!important}
+a > #bg-ad{display:none!important}
 a-ad{display:none!important}
 a[data-oburl^="https://paid.outbrain.com/network/redir?"]{display:none!important}
 a[data-redirect^="https://paid.outbrain.com/network/redir?"]{display:none!important}
@@ -13306,14 +13287,22 @@ a[href*=".adsrv.eacdn.com/"]{display:none!important}
 a[href*=".cfm?domain="][href*="&fp="]{display:none!important}
 a[href*=".foxqck.com/"]{display:none!important}
 a[href*=".g2afse.com/"]{display:none!important}
+a[href*=".kfiopkln.com/"]{display:none!important}
 a[href*=".sadbaguette.com/"]{display:none!important}
 a[href*="//jjgirls.com/sex/Chaturbate"]{display:none!important}
+a[href*="/jump/next.php"][id="gpujs_link"]{display:none!important}
 a[href*="/jump/next.php?r="]{display:none!important}
+a[href*="://adpv.com/?idpartner="]{display:none!important}
+a[href*="://mobidea.com/?r="]{display:none!important}
+a[href*="://yllix.com/publishers/"]{display:none!important}
+a[href*="aclaritics.info/"]{display:none!important}
 a[href^=" https://www.friendlyduck.com/AF_"]{display:none!important}
 a[href^="//go.eabids.com/"]{display:none!important}
 a[href^="//hoodingluster.com/"]{display:none!important}
 a[href^="//s.zlinkd.com/"]{display:none!important}
 a[href^="//startgaming.net/tienda/" i]{display:none!important}
+a[href^="://popads.net/users/refer/"]{display:none!important}
+a[href^="://seedingup.es/afiliados.html?id="]{display:none!important}
 a[href^="http://adultfriendfinder.com/go/"]{display:none!important}
 a[href^="http://bongacams.com/track?"]{display:none!important}
 a[href^="http://cam4com.go2cloud.org/aff_c?"]{display:none!important}
@@ -13326,7 +13315,9 @@ a[href^="http://sneakyadministration.com/"]{display:none!important}
 a[href^="http://stickingrepute.com/"]{display:none!important}
 a[href^="http://tc.tradetracker.net/"] > img{display:none!important}
 a[href^="http://trk.globwo.online/"]{display:none!important}
+a[href^="http://wlx-secure.com/"]{display:none!important}
 a[href^="http://www.adultempire.com/unlimited/promo?"][href*="&partner_id="]{display:none!important}
+a[href^="http://www.amigos.com/go/"]{display:none!important}
 a[href^="http://www.friendlyduck.com/AF_"]{display:none!important}
 a[href^="http://www.h4trck.com/"]{display:none!important}
 a[href^="http://www.iyalc.com/"]{display:none!important}
@@ -13346,10 +13337,10 @@ a[href^="https://a.medfoodsafety.com/"]{display:none!important}
 a[href^="https://a2.adform.net/"]{display:none!important}
 a[href^="https://ab.advertiserurl.com/aff/"]{display:none!important}
 a[href^="https://activate-game.com/"]{display:none!important}
-a[href^="https://ad.doubleclick.net/"]{display:none!important}
+a[href^="https://ad.soicos.com/"]{display:none!important}
 a[href^="https://ad.zanox.com/ppc/"] > img{display:none!important}
-a[href^="https://adclick.g.doubleclick.net/"]{display:none!important}
 a[href^="https://ads.betfair.com/redirect.aspx?"]{display:none!important}
+a[href^="https://ads.impulsosocial.online/"]{display:none!important}
 a[href^="https://ads.leovegas.com/"]{display:none!important}
 a[href^="https://ads.planetwin365affiliate.com/"]{display:none!important}
 a[href^="https://adultfriendfinder.com/go/"]{display:none!important}
@@ -13400,6 +13391,7 @@ a[href^="https://getmatchedlocally.com/"]{display:none!important}
 a[href^="https://gml-grp.com/"]{display:none!important}
 a[href^="https://go.admjmp.com"]{display:none!important}
 a[href^="https://go.bbrdbr.com"]{display:none!important}
+a[href^="https://go.betobet.online/"]{display:none!important}
 a[href^="https://go.bushheel.com/"]{display:none!important}
 a[href^="https://go.cmtaffiliates.com/"]{display:none!important}
 a[href^="https://go.dmzjmp.com"]{display:none!important}
@@ -13451,8 +13443,6 @@ a[href^="https://losingoldfry.com/"]{display:none!important}
 a[href^="https://mediaserver.entainpartners.com/renderBanner.do?"]{display:none!important}
 a[href^="https://mmwebhandler.aff-online.com/"]{display:none!important}
 a[href^="https://myclick-2.com/"]{display:none!important}
-a[href^="https://natour.naughtyamerica.com/track/"]{display:none!important}
-a[href^="https://ndt5.net/"]{display:none!important}
 a[href^="https://offhandpump.com/"]{display:none!important}
 a[href^="https://osfultrbriolenai.info/"]{display:none!important}
 a[href^="https://paid.outbrain.com/network/redir?"]{display:none!important}
@@ -13486,6 +13476,7 @@ a[href^="https://sexynearme.com/"]{display:none!important}
 a[href^="https://slkmis.com/"]{display:none!important}
 a[href^="https://snowdayonline.xyz/"]{display:none!important}
 a[href^="https://stardomcoit.com/"]{display:none!important}
+a[href^="https://startgaming.net/tienda/"][href*="?offer_id="]{display:none!important}
 a[href^="https://static.fleshlight.com/images/banners/"]{display:none!important}
 a[href^="https://stellarcashflow.net/trck/"]{display:none!important}
 a[href^="https://streamate.com/landing/click/"]{display:none!important}
@@ -13520,6 +13511,8 @@ a[href^="https://trk.softonixs.xyz/"]{display:none!important}
 a[href^="https://twinrdsrv.com/"]{display:none!important}
 a[href^="https://twinrdsyte.com/"]{display:none!important}
 a[href^="https://upsups.click/"]{display:none!important}
+a[href^="https://vario.tv/?offer_id="]{display:none!important}
+a[href^="https://vario.tv/?raf="]{display:none!important}
 a[href^="https://voluum.prom-xcams.com/"]{display:none!important}
 a[href^="https://wittered-mainging.com/"]{display:none!important}
 a[href^="https://wmctjd.com/"]{display:none!important}
@@ -13548,9 +13541,7 @@ a[href^="https://www.mrskin.com/account/"]{display:none!important}
 a[href^="https://www.mrskin.com/tour"]{display:none!important}
 a[href^="https://www.nutaku.net/signup/landing/"]{display:none!important}
 a[href^="https://www.onlineusershielder.com/"]{display:none!important}
-a[href^="https://www.privateinternetaccess.com/"] > img{display:none!important}
 a[href^="https://www.purevpn.com/"][href*="&utm_source=aff-"]{display:none!important}
-a[href^="https://www.sheetmusicplus.com/"][href*="?aff_id="]{display:none!important}
 a[href^="https://www.toprevenuegate.com/"]{display:none!important}
 a[href^="https://www8.smartadserver.com/"]{display:none!important}
 a[href^="https://zirdough.net/"]{display:none!important}
@@ -13560,6 +13551,8 @@ a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"] + .ob_sour
 a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"]{display:none!important}
 ad-shield-ads{display:none!important}
 ad-slot{display:none!important}
+adsenseintermedioleft{display:none!important}
+adsenseintermedioright{display:none!important}
 amp-ad{display:none!important}
 amp-ad-custom{display:none!important}
 amp-connatix-player{display:none!important}
@@ -13571,17 +13564,17 @@ app-large-ad{display:none!important}
 aside[aria-label="retailmedia.complimentarySponsored"]{display:none!important}
 aside[id^="adrotate_widgets-"]{display:none!important}
 atf-ad-slot{display:none!important}
+body > .content.uid ~ .footer + #adblock-modal{display:none!important}
 bottomadblock{display:none!important}
 broadstreet-zone-container{display:none!important}
 citrus-ad-wrapper{display:none!important}
 display-ad-component{display:none!important}
 display-ads{display:none!important}
-div[aria-label="Ads"]{display:none!important}
 div[class$="-adlabel"]{display:none!important}
 div[class^="Adstyled__AdWrapper-"]{display:none!important}
+div[class^="publicHoriz"]{display:none!important}
 div[data-ad-placeholder]{display:none!important}
 div[data-ad-region]{display:none!important}
-div[data-ad-targeting]{display:none!important}
 div[data-ad-wrapper]{display:none!important}
 div[data-adname]{display:none!important}
 div[data-adunit-path]{display:none!important}
@@ -13594,18 +13587,17 @@ div[data-dfp-id]{display:none!important}
 div[data-id-advertdfpconf]{display:none!important}
 div[id*="MarketGid"]{display:none!important}
 div[id*="ScriptRoot"]{display:none!important}
+div[id^="M"][id*="Composite"]{display:none!important}
 div[id^="ad-div-"]{display:none!important}
 div[id^="ad-position-"]{display:none!important}
-div[id^="ad_position_"]{display:none!important}
 div[id^="adngin-"]{display:none!important}
 div[id^="adrotate_widgets-"]{display:none!important}
 div[id^="adspot-"]{display:none!important}
 div[id^="apn_native_ad_slot_"]{display:none!important}
+div[id^="banner-300x250-"]{display:none!important}
+div[id^="banner-970x250-"]{display:none!important}
 div[id^="crt-"][style]{display:none!important}
-div[id^="dfp-ad-"]{display:none!important}
 div[id^="div-ads-"]{display:none!important}
-div[id^="div-gpt-"]{display:none!important}
-div[id^="ezoic-pub-ad-"]{display:none!important}
 div[id^="google_dfp_"]{display:none!important}
 div[id^="gpt_ad_"]{display:none!important}
 div[id^="lazyad-"]{display:none!important}
@@ -13624,8 +13616,7 @@ iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%
 img[src^="https://images.purevpnaffiliates.com"]{display:none!important}
 img[src^="https://s-img.adskeeper.com/"]{display:none!important}
 in-page-message[doskip]{display:none!important}
-ins.adsbygoogle[data-ad-client]{display:none!important}
-ins.adsbygoogle[data-ad-slot]{display:none!important}
+ned-ad{display:none!important}
 ps-connatix-module{display:none!important}
 sellwild-widget{display:none!important}
 span[data-ez-ph-id]{display:none!important}

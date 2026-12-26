@@ -1,0 +1,5 @@
+[Adblock Plus 2.0]
+! Lista inventada para las pruebas.
+||avisos-cookies.test^$third-party
+##.aviso-de-cookies
+propio.test##.cookies-propio
