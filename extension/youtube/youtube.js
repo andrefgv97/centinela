@@ -10,6 +10,10 @@
 
   const esAnuncioShort = (e) => e?.command?.reelWatchEndpoint?.adClientParams?.isAd;
 
+  // Con algunos enlaces, YouTube manda ya preparados los datos del video al que
+  // llevan, para que abra antes. También traen sus anuncios.
+  const preparado = (destino) => destino?.unserializedPrefetchData?.playerResponse;
+
   function limpiar(o, nivel = 0) {
     if (!o || typeof o !== "object" || nivel > 4) return o;
     try {
@@ -18,12 +22,13 @@
         return o;
       }
       for (const k of CLAVES) if (k in o) delete o[k];
-      if (o.playerResponse) limpiar(o.playerResponse, nivel + 1);
-      if (o.reelWatchSequenceResponse) limpiar(o.reelWatchSequenceResponse, nivel + 1);
-      const previa = o.endpoint?.watchEndpoint?.unserializedPrefetchData?.playerResponse;
-      if (previa) limpiar(previa, nivel + 1);
-      if (Array.isArray(o.entries) && o.entries.some(esAnuncioShort)) {
-        o.entries = o.entries.filter((e) => !esAnuncioShort(e));
+      limpiar(o.playerResponse, nivel + 1);
+      limpiar(preparado(o.endpoint?.watchEndpoint), nivel + 1);
+      limpiar(o.reelWatchSequenceResponse, nivel + 1);
+      // Los Shorts que siguen: se quitan los que son anuncios y se limpian los demás.
+      if (Array.isArray(o.entries)) {
+        if (o.entries.some(esAnuncioShort)) o.entries = o.entries.filter((e) => !esAnuncioShort(e));
+        for (const e of o.entries) limpiar(preparado(e?.command?.reelWatchEndpoint), nivel + 1);
       }
     } catch { /* objeto congelado: se deja igual */ }
     return o;

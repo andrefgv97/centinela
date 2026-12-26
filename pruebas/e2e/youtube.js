@@ -9,7 +9,8 @@ const { marcador, copiaDePrueba, servidor, abrirNavegador } = require("./ayuda.j
 const { comprobar, cerrar } = marcador();
 
 const RESPUESTA = { videoDetails: { title: "Un video" }, adPlacements: [{ a: 1 }], adSlots: [{}], playerAds: [{}], adBreakHeartbeatParams: "x" };
-const SHORTS = { entries: [{ command: { reelWatchEndpoint: { videoId: "uno" } } }, { command: { reelWatchEndpoint: { videoId: "anuncio", adClientParams: { isAd: true } } } }] };
+const PREPARADO = { unserializedPrefetchData: { playerResponse: RESPUESTA } };
+const SHORTS = { entries: [{ videoId: "uno", ...PREPARADO }, { videoId: "anuncio", adClientParams: { isAd: true } }, { videoId: "dos" }].map((reelWatchEndpoint) => ({ command: { reelWatchEndpoint } })) };
 
 // Un sonido de verdad (silencio) para que el reproductor tenga qué reproducir.
 function silencio(segundos) {
@@ -20,6 +21,7 @@ function silencio(segundos) {
 }
 const PAGINA = `<!doctype html><html lang="es"><title>YouTube de prueba</title>
   <script>var ytInitialPlayerResponse = ${JSON.stringify(RESPUESTA)};</script>
+  <script>var ytInitialReelWatchSequenceResponse = '${JSON.stringify(SHORTS)}'; ytInitialReelWatchSequenceResponse = JSON.parse(ytInitialReelWatchSequenceResponse);</script>
   <div id="masthead-ad">Anuncio de portada</div>
   <ytd-rich-item-renderer id="promo"><ytd-ad-slot-renderer>Anuncio</ytd-ad-slot-renderer></ytd-rich-item-renderer>
   <ytd-rich-item-renderer id="video">Un video</ytd-rich-item-renderer>
@@ -29,7 +31,7 @@ const PAGINA = `<!doctype html><html lang="es"><title>YouTube de prueba</title>
   const web = await servidor((url) => {
     if (url.pathname === "/sonido.wav") return { tipo: "audio/wav", cuerpo: silencio(Number(url.searchParams.get("s"))) };
     if (url.pathname.startsWith("/youtubei/v1/player")) return { tipo: "application/json", cuerpo: JSON.stringify([{ playerResponse: RESPUESTA }]) };
-    if (url.pathname.startsWith("/youtubei/v1/reel")) return { tipo: "application/json", cuerpo: JSON.stringify({ reelWatchSequenceResponse: SHORTS }) };
+    if (url.pathname.startsWith("/youtubei/v1/reel")) return { tipo: "application/json", cuerpo: JSON.stringify(SHORTS) };
     return PAGINA;
   }, { cifrado: true });
   const ext = copiaDePrueba(["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.youtubekids.com/*"]);
@@ -52,6 +54,7 @@ const PAGINA = `<!doctype html><html lang="es"><title>YouTube de prueba</title>
     p.on("pageerror", (e) => errores.push(e.message));
     comprobar(sinAnuncios(await p.evaluate(() => ytInitialPlayerResponse)), "los datos que vienen con la página llegan sin anuncios, y con el video");
     comprobar(sinAnuncios(await p.evaluate((t) => JSON.parse(t).playerResponse, JSON.stringify({ playerResponse: RESPUESTA }))), "también los que se leen de un texto");
+    comprobar(sinAnuncios(await p.evaluate((t) => JSON.parse(t).endpoint.watchEndpoint.unserializedPrefetchData.playerResponse, JSON.stringify({ endpoint: { watchEndpoint: PREPARADO } }))), "y los que un enlace trae ya preparados");
     comprobar(sinAnuncios(await p.evaluate(async () => (await (await fetch("/youtubei/v1/player")).json())[0].playerResponse)), "y los que llegan por la red");
     comprobar(sinAnuncios(await p.evaluate(async () => {
       const marco = document.createElement("iframe");
@@ -60,8 +63,15 @@ const PAGINA = `<!doctype html><html lang="es"><title>YouTube de prueba</title>
       const limpias = marco.contentWindow;
       return (await (await limpias.fetch("https://www.youtube.com/youtubei/v1/player")).json())[0].playerResponse;
     })), "y si los pide con las funciones de un marco vacío, también");
-    const shorts = await p.evaluate(async () => (await (await fetch("/youtubei/v1/reel/reel_watch_sequence")).json()).reelWatchSequenceResponse.entries.map((e) => e.command.reelWatchEndpoint.videoId).join());
-    comprobar(shorts === "uno", `en Shorts se quitan los anuncios y quedan los videos (${shorts})`);
+    // Los Shorts que siguen: vienen con la página, por la red o envueltos en otra respuesta.
+    const shorts = await p.evaluate(async (envueltos) => [
+      ytInitialReelWatchSequenceResponse,
+      await (await fetch("/youtubei/v1/reel/reel_watch_sequence")).json(),
+      JSON.parse(envueltos).reelWatchSequenceResponse
+    ].map((r) => r.entries.map((e) => e.command.reelWatchEndpoint)), JSON.stringify({ reelWatchSequenceResponse: SHORTS }));
+    const orden = shorts.map((s) => s.map((x) => x.videoId).join("-"));
+    comprobar(orden.length === 3 && orden.every((o) => o === "uno-dos"), `en Shorts se quitan los anuncios y quedan los videos (${orden})`);
+    comprobar(shorts.every(([uno]) => sinAnuncios(uno.unserializedPrefetchData.playerResponse)), "y el que sigue, que llega ya preparado, viene también sin ellos");
     comprobar(await p.evaluate(() => !document.querySelector("#masthead-ad").checkVisibility() && !document.querySelector("#promo").checkVisibility() && document.querySelector("#video").checkVisibility()), "la portada queda sin anuncios");
 
     // Temporizadores: solo se salta la espera de castigo.

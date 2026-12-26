@@ -161,7 +161,7 @@ El paquete solo lleva archivos que se pueden leer. Las versiones 1.0.0 y 1.1.0 l
 
 - Es opcional y está apagado de fábrica. Al encenderlo, Chrome pide permiso solo para `youtube.com`, `youtube-nocookie.com` y `youtubekids.com`.
 - Es el único código de Centinela que corre en el entorno de la propia web, porque necesita estar delante de los datos del reproductor. Por eso YouTube podría notar que está ahí.
-- Envuelve `JSON.parse` y `Response.json`, también en los marcos vacíos que YouTube crea, y vigila `ytInitialPlayerResponse` para borrar cuatro claves (`adPlacements`, `adSlots`, `playerAds` y `adBreakHeartbeatParams`) y los Shorts marcados como anuncio.
+- Envuelve `JSON.parse` y `Response.json`, también en los marcos vacíos que YouTube crea, y vigila `ytInitialPlayerResponse` para borrar cuatro claves (`adPlacements`, `adSlots`, `playerAds` y `adBreakHeartbeatParams`) y los Shorts marcados como anuncio. Lo hace también en los datos del video siguiente, que YouTube manda ya preparados para que abra antes.
 - Desde la 1.6.0 acorta la espera de 17 segundos que YouTube pone a quien bloquea anuncios. Y si un anuncio se cuela, lo silencia, pulsa «Omitir» y lo lleva al final. Si dura más de tres minutos no lo toca, porque podría ser parte del video.
 - No lee, guarda ni envía nada tuyo, y no hace peticiones. Es código propio: para saber qué claves borrar se consultaron las reglas públicas de YouTube de uBlock Origin, que son texto.
 
@@ -247,7 +247,7 @@ Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden
 | Qué se prueba | Dónde | Comprobaciones |
 |---|---|---:|
 | Bloqueo, ocultación, avisos de cookies, enlaces y selector | Chrome 159 en Linux, Windows y Mac; Chrome 120 en Linux | 69 |
-| YouTube | Las mismas | 15 |
+| YouTube | Las mismas | 17 |
 | Correo seguro, revisor, práctica y accesibilidad | Las mismas | 167 |
 | Ventana del icono y puesto de mando | Chrome 159 en Linux, Windows y Mac | 64 |
 | Permisos, contestando a la pregunta de Chrome con un ratón y un teclado del sistema | Linux | 24 |
@@ -257,9 +257,15 @@ Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden
 
 Además, 115 pruebas de código en Node (también en Windows y Mac), 27 en Python y 15 en Go. Chrome aceptó las 16.445 reglas de fábrica sin saltarse ninguna. Con las firmas oficiales, un archivo corriente pasó sin avisos y ClamAV reconoció la prueba EICAR, suelta y dentro de un ZIP metido en otro.
 
+**En webs de verdad**, el 26 de diciembre de 2026, con un perfil nuevo y sin iniciar sesión. Se compararon las mismas páginas con Centinela y sin él:
+
+- *El Universal*, la portada y dos notas. Centinela bloqueó entre 9 y 15 peticiones por página (DoubleClick, Taboola, Google Tag Manager, Amazon, Facebook…) y quitó los huecos de «[Publicidad]» y el aviso de cookies. No ocultó nada de las noticias.
+- *YouTube*: la portada, la búsqueda, 6 videos y 6 Shorts abrieron sin errores. En todos, YouTube mandó datos de anuncios (`adBreakHeartbeatParams`) y ninguno llegó al reproductor. Esta prueba descubrió que se colaban los del Short siguiente, y ya no se cuelan.
+- *Hasta dónde llega*: esa red solo dejaba entrar en las dos webs, no en los servidores de anuncios ni en los de video. Así que no se ha visto quitar un anuncio en marcha, ni pasar de un video a otro sin recargar la página. A veces, YouTube pedía confirmar que no era un robot, con Centinela y sin él.
+
 **Lo que no se ha probado:**
 
-- YouTube, Gmail y Outlook de verdad, ni otras webs reales con sus anuncios. El entorno de pruebas no puede abrirlas.
+- Gmail y Outlook de verdad: el entorno de pruebas no puede abrirlos. Tampoco YouTube con la sesión iniciada o con un anuncio en marcha.
 - En Mac, el aviso que pone el sistema a un programa descargado sin notarizar. Y la pregunta de permiso de Chrome solo se contestó en Linux.
 - Programas maliciosos: con ClamAV solo se usó EICAR, un archivo de prueba inofensivo.
 
