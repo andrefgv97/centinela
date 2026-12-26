@@ -106,7 +106,7 @@ def distribuir(salida,cache,red):
         shutil.copyfile(src,fuentes/src.name)
         shutil.copytree(d/'lin/licencias',fuentes/'Licencias-ClamAV')
         # Lista explícita. Se omiten perfiles, descargas, CSV y registros privados.
-        for nombre_dir in ('.github','extension','listas','pruebas','herramientas','antivirus','integrado'):
+        for nombre_dir in ('.github','capturas','extension','listas','pruebas','herramientas','antivirus','integrado'):
             shutil.copytree(raiz/nombre_dir,fuentes/'Centinela'/nombre_dir,
                 ignore=shutil.ignore_patterns('_metadata','*.pyc','__pycache__','.DS_Store','*.zip'))
         for doc in ['.gitattributes','.gitignore','LICENSE','AUDITORIA.md','CAMBIOS.md','README.md','PRUEBAS-CORREO.md','construir.sh','informe-conversion.json']:

@@ -41,7 +41,8 @@ export function conectarMandos(alCambiar) {
       // mientras tanto, devuelve el interruptor a como estaba y el clic se
       // perdería. Y el permiso hay que pedirlo en el propio clic.
       const quiere = e.target.checked;
-      const puede = !quiere || !m.pide || await pedirPermiso(id);
+      // Si Chrome no puede ni preguntar, da un error: cuenta como un no.
+      const puede = !quiere || !m.pide || await pedirPermiso(id).catch(() => false);
       await m.poner(quiere && puede);
       await alCambiar(id, quiere && puede, !puede, !!m.festejo);
     });

@@ -278,6 +278,10 @@ async function mando() {
     const ENCENDIDAS = "anuncios,cookies,emergentes,enlaces,rastreadores,regionales";
     const listas = (await n.reglas((r) => r.listas.join() === ENCENDIDAS)).listas.join();
     comprobar(listas === ENCENDIDAS, `mando: los interruptores encienden y apagan lo suyo (${listas})`);
+    await p.evaluate(() => { globalThis.pedir = chrome.permissions.request; chrome.permissions.request = async () => { throw new Error("no se puede"); }; });
+    await p.locator("#correo").click();
+    comprobar(await hasta(async () => /Sin ese permiso/.test(await texto("body")) && igual(await estados(), { ...DE_FABRICA, enlaces: true, cookies: true, peligrosos: false })), "mando: si Chrome no puede ni preguntar, el interruptor vuelve a su sitio y lo dice");
+    await p.evaluate(() => { chrome.permissions.request = globalThis.pedir; });
 
     await p.fill("#nueva", "esto no es un sitio");
     await p.press("#nueva", "Enter");

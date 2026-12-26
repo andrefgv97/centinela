@@ -249,7 +249,7 @@ Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden
 | Bloqueo, ocultación, avisos de cookies, enlaces y selector | Chrome 159 en Linux, Windows y Mac; Chrome 120 en Linux | 69 |
 | YouTube | Las mismas | 15 |
 | Correo seguro, revisor, práctica y accesibilidad | Las mismas | 167 |
-| Ventana del icono y puesto de mando | Chrome 159 en Linux, Windows y Mac | 63 |
+| Ventana del icono y puesto de mando | Chrome 159 en Linux, Windows y Mac | 64 |
 | Permisos, contestando a la pregunta de Chrome con un ratón y un teclado del sistema | Linux | 24 |
 | Pasar de la 1.5.0 a la 1.6.0, y cerrar y volver a abrir el navegador | Linux | 16 |
 | Paquetes con antivirus: instalar, vincular, hablar con el motor y desvincular | Linux, macOS 26 (Apple Silicon) y macOS 15 (Intel) | 11 y 7 |

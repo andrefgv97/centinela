@@ -8,6 +8,8 @@ Extensión para navegadores Chromium (Chrome, Edge, Brave, Vivaldi, Opera) que b
 - **Se puede revisar.** Todo el código está aquí, en español y sin comprimir, con su [informe de auditoría](AUDITORIA.md).
 - En español y en inglés, de día y de noche. Funciona con la versión 120 del navegador o posterior.
 
+![Un periódico inventado, sin Centinela y con él: con él no hay anuncios, ni el hueco que dejan, ni aviso de cookies](capturas/antes-despues.jpg)
+
 ## Instalar
 
 Descarga el ZIP que te toque de [la última versión](https://github.com/andrefgv97/centinela/releases/latest):
@@ -31,6 +33,8 @@ Descarga el ZIP que te toque de [la última versión](https://github.com/andrefg
 ## Usar
 
 Pulsa el icono. Arriba está el centinela, un autómata de latón con un farol por cabeza: su nota dice qué vigila y, si no hay nada encendido, se queda dormido.
+
+<img src="capturas/ventana.jpg" width="600" alt="La ventana del icono: a la izquierda, los interruptores de anuncios y rastreadores; a la derecha, los de Correo seguro">
 
 **Anuncios y rastreadores**
 
@@ -180,6 +184,7 @@ herramientas/         traer y convertir las listas, los datos del correo, la ver
 integrado/            instalador, motor ClamAV y empaquetado
 antivirus/            guía del antivirus y conector antiguo (1.4.0)
 pruebas/              pruebas de código; en e2e/, las que abren un navegador
+capturas/             las imágenes de esta página
 ```
 
 Los datos del detector de correo (marcas con sus dominios, listas y reglas de texto) están en [`herramientas/datos-correo.json`](herramientas/datos-correo.json). Si los cambias, ejecuta `node herramientas/datos-correo.js`.
