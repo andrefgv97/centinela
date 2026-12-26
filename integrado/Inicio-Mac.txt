@@ -1,17 +1,20 @@
-CENTINELA 1.5.0  /  MAC UNIVERSAL
+CENTINELA {VERSION}  /  MAC UNIVERSAL
 ClamAV 1.4.7 incluido · Apple Silicon e Intel · macOS 14.8 o posterior
 
 1. Abre Iniciar Centinela, elige Chrome, Edge, Brave o Chromium y pulsa Activar.
    La aplicación prepara la extensión y el motor para tu usuario. No necesitas
    Homebrew, Python, una instalación global de ClamAV ni permisos de administrador.
 
-2. Desactiva la versión anterior de Centinela si la tenías. En la página de
-   extensiones de tu navegador activa el modo de desarrollador, pulsa
-   Cargar descomprimida y elige la carpeta extension que se señala en Finder.
-   Puedes arrastrarla al selector de carpetas. También puedes pegar este camino
-   en el selector con Mayúsculas + Comando + G.
+2. En la página de extensiones de tu navegador activa el modo de desarrollador,
+   pulsa Cargar descomprimida y elige la carpeta extension que se señala en
+   Finder. Puedes arrastrarla al selector de carpetas. También puedes pegar este
+   camino en el selector con Mayúsculas + Comando + G.
 
-   ~/Library/Application Support/Centinela/Integrado/1.5.0/extension
+   ~/Library/Application Support/Centinela/Integrado/{VERSION}/extension
+
+   Si ya tenías la 1.5.0 o posterior, la nueva ocupa su sitio y conserva tus
+   ajustes, permisos y firmas. Las anteriores son otra extensión para el
+   navegador: quítalas de la lista para no tener dos.
 
 3. En Centinela abre Correo seguro → Revisar un archivo → Actualizar firmas.
    Acepta el permiso de comunicación local y espera a ver «Firmas vigentes».

@@ -20,7 +20,7 @@ func dialogo(t string) {
  end run`, t).Run()
 }
 func escoger() (string, bool) {
-	script := `set respuesta to choose from list {"Google Chrome", "Microsoft Edge", "Brave", "Chromium"} with title "Centinela 1.5.0" with prompt "Elige el navegador para Centinela y su antivirus local. La instalación se guarda en tu cuenta. Podrás descargar las firmas desde el revisor." OK button name "Continuar" cancel button name "Cancelar"
+	script := `set respuesta to choose from list {"Google Chrome", "Microsoft Edge", "Brave", "Chromium"} with title "Centinela ` + version + `" with prompt "Elige el navegador para Centinela y su antivirus local. La instalación se guarda en tu cuenta. Podrás descargar las firmas desde el revisor." OK button name "Continuar" cancel button name "Cancelar"
  if respuesta is false then return ""
  set accion to button returned of (display dialog ("Centinela · " & (item 1 of respuesta) & return & return & "Activar prepara la extensión con ClamAV incluido y conecta solo este navegador. Desvincular retira únicamente la conexión.") with title "Centinela" buttons {"Cancelar", "Desvincular", "Activar"} default button "Activar" cancel button "Cancelar")
  return accion & "|" & (item 1 of respuesta)`
@@ -91,7 +91,7 @@ func ejecutar() int {
 		return 0
 	}
 	url := map[string]string{"chrome": "chrome", "edge": "edge", "brave": "brave", "chromium": "chrome", "chrome-for-testing": "chrome"}[app] + "://extensions"
-	dialogo("Centinela y ClamAV están listos.\n\n1. Abre " + url + " y activa el modo de desarrollador.\n2. Pulsa Cargar descomprimida y elige la carpeta extension.\n\n" + ruta + "\n\n3. En Centinela, abre Correo seguro → Revisar un archivo → Actualizar firmas. Se necesita Internet para las firmas.\n\nDesactiva cualquier versión anterior de Centinela para evitar avisos duplicados.")
+	dialogo("Centinela y ClamAV están listos.\n\n1. Abre " + url + " y activa el modo de desarrollador.\n2. Pulsa Cargar descomprimida y elige la carpeta extension.\n\n" + ruta + "\n\n3. En Centinela, abre Correo seguro → Revisar un archivo → Actualizar firmas. Se necesita Internet para las firmas.\n\nSi ya tenías la 1.5.0, esta ocupa su sitio y conserva tus ajustes. Las anteriores quítalas de la lista, para no tener dos.")
 	if mac {
 		_ = exec.Command("/usr/bin/open", "-R", ruta).Run()
 	}

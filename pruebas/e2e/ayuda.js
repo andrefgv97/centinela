@@ -14,6 +14,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const RAIZ = path.resolve(__dirname, "..", "..");
+const PYTHON = process.platform === "win32" ? "python" : "python3";
 
 // Cuenta aciertos y fallos y los dice al final.
 function marcador() {
@@ -32,14 +33,16 @@ function marcador() {
 }
 
 // Copia de la extensión. `permisos` son los sitios que ya tiene concedidos: en
-// la real son opcionales y se piden con un clic, que aquí no se puede dar.
-function copiaDePrueba(permisos = []) {
+// la real son opcionales y se piden con un clic, que aquí no se puede dar. Con
+// `nativo` tiene también el de hablar con el motor del antivirus.
+function copiaDePrueba(permisos = [], { de = path.join(RAIZ, "extension"), nativo = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "centinela-ext-"));
-  fs.cpSync(path.join(RAIZ, "extension"), dir, { recursive: true });
-  if (permisos.length) {
+  fs.cpSync(de, dir, { recursive: true });
+  if (permisos.length || nativo) {
     const ruta = path.join(dir, "manifest.json");
     const m = JSON.parse(fs.readFileSync(ruta, "utf8"));
-    m.host_permissions = permisos;
+    if (permisos.length) m.host_permissions = permisos;
+    if (nativo) m.permissions.push(...m.optional_permissions.splice(0));
     fs.writeFileSync(ruta, JSON.stringify(m, null, 2));
   }
   return dir;
@@ -48,7 +51,7 @@ function copiaDePrueba(permisos = []) {
 // Cambia en esa copia las listas de verdad por las de pruebas/listas, inventadas:
 // así se sabe qué tiene que pasar en cada web aunque las de verdad cambien.
 function conListasDePrueba(ext) {
-  execFileSync("python3", ["-I", path.join(RAIZ, "herramientas", "convertir.py"), ext, "--listas", path.join(RAIZ, "pruebas", "listas")], { stdio: ["ignore", "ignore", "inherit"] });
+  execFileSync(PYTHON, ["-I", path.join(RAIZ, "herramientas", "convertir.py"), ext, "--listas", path.join(RAIZ, "pruebas", "listas")], { stdio: ["ignore", "ignore", "inherit"] });
   return ext;
 }
 
@@ -92,25 +95,42 @@ async function servidor(responder, { cifrado = false } = {}) {
   return { puerto: puerta.address().port, pedidos, cerrar: () => new Promise((r) => { for (const c of conexiones) c.destroy(); puerta.close(r); }) };
 }
 
-async function abrirNavegador(ext, puerto, { args = [], ...opciones } = {}) {
-  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "centinela-perfil-")), {
+// Abre el navegador con la extensión ya puesta. Sin `ext`, sale sin ninguna y
+// se carga después con cargarDescomprimida. CENTINELA_CHROMIUM permite probar
+// con otro ejecutable, como el Chrome más antiguo que admite el manifiesto.
+async function abrirNavegador(ext, puerto, { args = [], perfil, ...opciones } = {}) {
+  const ctx = await chromium.launchPersistentContext(perfil || fs.mkdtempSync(path.join(os.tmpdir(), "centinela-perfil-")), {
     headless: true,
     channel: process.env.CENTINELA_CHROMIUM ? undefined : "chromium",
     executablePath: process.env.CENTINELA_CHROMIUM || undefined,
     locale: "es-MX",
     viewport: { width: 1280, height: 860 },
     ignoreHTTPSErrors: true,
+    ignoreDefaultArgs: ext ? undefined : ["--disable-extensions"],
     ...opciones,
     args: [
-      `--disable-extensions-except=${ext}`, `--load-extension=${ext}`,
+      // Los Chrome antiguos solo cargan extensiones con este modo sin ventana.
+      ...(opciones.headless === false ? [] : ["--headless=new"]),
+      ...(ext ? [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] : []),
       `--host-resolver-rules=MAP * 127.0.0.1:${puerto}`, "--no-proxy-server",
       "--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable",
       "--screen-info={1600x1200}",   // para que la ventana del icono salga entera
       ...args,
     ],
   });
+  if (!ext) return { ctx };
   const fondo = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
   return { ctx, fondo, base: `chrome-extension://${new URL(fondo.url()).host}/` };
+}
+
+// Lo mismo que el botón «Cargar descomprimida» de chrome://extensions. Pide
+// abrir el navegador con args: [PULSAR_ICONO].
+async function cargarDescomprimida(ctx, carpeta) {
+  const nav = await ctx.browser().newBrowserCDPSession();
+  const nuevo = ctx.waitForEvent("serviceworker");
+  const { id } = await nav.send("Extensions.loadUnpacked", { path: carpeta });
+  await nav.detach();
+  return { fondo: await nuevo, base: `chrome-extension://${id}/` };
 }
 
 // Pulsa de verdad el icono de Centinela sobre una pestaña y devuelve su ventana.
@@ -173,4 +193,4 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
   };
 }
 
-module.exports = { RAIZ, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador, PULSAR_ICONO, pulsarIcono };
+module.exports = { RAIZ, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono };

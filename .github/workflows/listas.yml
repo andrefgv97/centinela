@@ -1,0 +1,67 @@
+# Trae las listas de filtros más recientes y propone el cambio, con el número de
+# la versión siguiente. Solo se lanza a mano, desde la pestaña Actions, y nunca
+# toca main ni publica: alguien tiene que revisar la propuesta, fusionarla y
+# lanzar después «Release». Es la única manera de que cambien las listas; la
+# extensión no las descarga.
+name: Renovar las listas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  listas:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGEN: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" main && git checkout -q -B main FETCH_HEAD
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh
+
+      - name: Traer las listas y convertirlas
+        run: |
+          set -o pipefail
+          python3 -I herramientas/listas.py | tee "$RUNNER_TEMP/resumen.txt"
+          if git diff --quiet -- listas/*.txt; then
+            echo "Las listas ya estaban al día." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          node herramientas/regex-chrome.js
+          ./construir.sh
+          fecha=$(python3 -c "import json;print(json.load(open('listas/FUENTES.json'))['fecha'])")
+          version=$(python3 -I herramientas/version.py --subir -m "- Listas de filtros del $fecha.")
+          { echo "VERSION=$version"; echo "RAMA=listas/$fecha"; } >> "$GITHUB_ENV"
+
+      - name: Pasar las pruebas
+        if: env.VERSION
+        run: |
+          node --test pruebas/*.test.js
+          python3 -m unittest discover -s pruebas -p 'test_*.py'
+          (cd integrado && go vet ./... && go test ./...)
+          node pruebas/e2e/bloqueo.js
+
+      - name: Proponer el cambio
+        if: env.VERSION
+        run: |
+          {
+            echo "Listas de filtros al día, para la $VERSION. Las pruebas de código y la del bloqueo en Chromium pasaron antes de abrir esta propuesta."
+            echo; echo '```'; cat "$RUNNER_TEMP/resumen.txt"; echo '```'
+            echo; echo "Qué revisar antes de fusionarla, en [AUDITORIA.md](https://github.com/$GITHUB_REPOSITORY/blob/main/AUDITORIA.md#5-cómo-repetir-la-auditoría). Lo que cambia en el informe del conversor:"
+            echo; echo '```diff'; git diff -U0 informe-conversion.json | tail -n +5 | head -150; echo '```'
+            echo; echo "Para que llegue al navegador hay que fusionarla y lanzar después el flujo **Release**."
+          } > "$RUNNER_TEMP/cuerpo.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B "$RAMA" && git add -A && git commit -q -m "Listas de filtros al día ($VERSION)"
+          git push -q "$ORIGEN" "$RAMA"
+          titulo="Centinela $VERSION: listas de filtros al día"
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$titulo" -f head="$RAMA" -f base=main -F body=@"$RUNNER_TEMP/cuerpo.md" --jq '"Propuesta: " + .html_url' >> "$GITHUB_STEP_SUMMARY"; then
+            # Los ajustes del repositorio pueden impedir que un flujo abra propuestas.
+            echo "La rama está lista: [abre la propuesta](https://github.com/$GITHUB_REPOSITORY/compare/main...$RAMA?expand=1)." >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/cuerpo.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

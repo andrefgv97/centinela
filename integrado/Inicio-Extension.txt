@@ -1,0 +1,45 @@
+CENTINELA {VERSION}  /  LA EXTENSIÓN, PARA CUALQUIER SISTEMA
+Windows, Mac, Linux o ChromeOS · Chrome, Edge, Brave, Vivaldi u Opera
+(versión 120 o posterior del navegador)
+
+Aquí está la extensión completa: el bloqueo de anuncios y rastreadores, Correo
+seguro y el revisor de archivos. No instala ningún programa. Lo único que falta
+es el antivirus ClamAV, que viene en los paquetes para Mac y para Linux.
+
+PRIMERA VEZ
+
+1. Descomprime todo el ZIP en una carpeta que vayas a conservar, por ejemplo en
+   Documentos. El navegador lee la extensión de ahí cada vez que se abre: si
+   mueves o borras esa carpeta, Centinela deja de funcionar.
+
+2. Escribe chrome://extensions en la barra de direcciones (edge://extensions si
+   usas Edge) y activa el Modo de desarrollador.
+
+3. Pulsa Cargar descomprimida y elige la carpeta que se llama extension.
+   Se abre el puesto de mando de Centinela, donde eliges qué más encender.
+
+4. Para tener su icono a la vista, pulsa la pieza de rompecabezas de la barra y
+   fija Centinela.
+
+SI YA TENÍAS CENTINELA
+
+Descomprime esta versión en otra carpeta y repite los pasos 2 y 3. Ocupa el
+sitio de la anterior y conserva lo que tenías encendido, los sitios en pausa y
+los remitentes de confianza. Luego puedes borrar la carpeta antigua.
+Eso vale desde la 1.5.0. Las anteriores son otra extensión para el navegador:
+quítalas de la lista para no tener dos.
+
+PARA QUITARLA
+
+Pulsa Quitar en la tarjeta de Centinela y borra la carpeta.
+
+Las licencias están en la carpeta Licencias.
+
+
+IN ENGLISH
+
+Unzip everything into a folder you will keep. Open chrome://extensions, turn on
+Developer mode, click Load unpacked and choose the folder named extension.
+To update, unzip the new version into another folder and load it the same way:
+it replaces version 1.5.0 or later and keeps your settings. The antivirus engine
+(ClamAV) only comes with the Mac and Linux packages.

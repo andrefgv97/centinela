@@ -228,7 +228,9 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
       const limpio = async (de, a, texto) => {
         const n = web.pedidos.length;
         const [p] = await abrir(de);
-        comprobar(p.url() === a && web.pedidos[n].url === a.split("#")[0], `${texto}${p.url() === a ? "" : ` (${p.url()})`}`);
+        // Chrome 120 deja un «?» al final si quita todos los parámetros.
+        const [url, pedida] = [p.url(), web.pedidos[n].url].map((x) => x.replace(/\?$/, ""));
+        comprobar(url === a && pedida === a.split("#")[0], `${texto}${url === a ? "" : ` (${url})`}`);
         await p.close();
       };
       await comun("guardarModulo", "enlaces", true);

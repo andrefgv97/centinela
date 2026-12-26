@@ -63,6 +63,15 @@ test("manifiesto: permisos mínimos y política de contenido cerrada", () => {
   }
 });
 
+test("la versión es la misma en todas partes y CAMBIOS.md la cuenta", () => {
+  const raiz = path.join(__dirname, ".."), version = JSON.parse(leer("manifest.json")).version;
+  const de = (...p) => fs.readFileSync(path.join(raiz, ...p), "utf8");
+  assert.equal(/^const version = "([\d.]+)"/m.exec(de("integrado", "instalar.go"))[1], version);
+  assert.equal(/^## (\S+)$/m.exec(de("CAMBIOS.md"))[1], version, "el primer apartado es el de esta versión");
+  // Las guías de los paquetes la reciben al construirlos.
+  for (const guia of ["Inicio-Extension.txt", "Inicio-Linux.txt", "Inicio-Mac.txt"]) assert.match(de("integrado", guia), /^CENTINELA \{VERSION\} /);
+});
+
 test("las páginas no llevan código ni estilos en línea, y todo lo que piden existe", () => {
   const paginas = TODOS.filter((r) => r.endsWith(".html"));
   assert.deepEqual(paginas.map(rel).sort(), ["correo/analizar.html", "correo/demo.html", "opciones.html", "panel.html"]);

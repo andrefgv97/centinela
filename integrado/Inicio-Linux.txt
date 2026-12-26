@@ -1,4 +1,4 @@
-CENTINELA 1.5.0  /  LINUX x86_64
+CENTINELA {VERSION}  /  LINUX x86_64
 ClamAV 1.4.7 incluido · glibc 2.34 o posterior y libgcc_s.so.1
 
 1. Descomprime todo el ZIP. Desde esa carpeta, en una terminal de tu usuario,
@@ -10,9 +10,11 @@ ClamAV 1.4.7 incluido · glibc 2.34 o posterior y libgcc_s.so.1
    prepara la extensión y ClamAV en tu cuenta. No requiere Python ni una
    instalación global de ClamAV.
 
-2. Desactiva la versión anterior de Centinela. En la página de extensiones del
-   navegador activa el modo de desarrollador, pulsa Cargar descomprimida y elige
-   la carpeta extension cuya ruta aparece en la terminal.
+2. En la página de extensiones del navegador activa el modo de desarrollador,
+   pulsa Cargar descomprimida y elige la carpeta extension cuya ruta aparece en
+   la terminal. Si ya tenías la 1.5.0 o posterior, la nueva ocupa su sitio y
+   conserva tus ajustes, permisos y firmas. Las anteriores son otra extensión
+   para el navegador: quítalas de la lista para no tener dos.
 
 3. Abre Correo seguro → Revisar un archivo → Actualizar firmas. Acepta el permiso
    de comunicación local y espera a ver «Firmas vigentes». La primera descarga

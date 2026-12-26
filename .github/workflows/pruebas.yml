@@ -1,0 +1,131 @@
+# Pasa las pruebas en cada propuesta de cambios y en cada cambio de main, en
+# Linux, Windows y Mac. Solo lee el repositorio: no publica ni modifica nada.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read   # para que los Mac recojan el paquete que se construye en Linux
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ORIGEN: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+  # La versión 1.5.0, para probar que se actualiza desde ella sin perder nada.
+  ANTERIOR: 21cdbf734037a115415e1b2d6bafd2771451f50e
+
+jobs:
+  codigo:
+    name: Código
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - run: node --version && python3 --version && go version
+      - run: python3 -I herramientas/listas.py --comprobar
+      - run: node --test pruebas/*.test.js
+      - run: python3 -m unittest discover -s pruebas -p 'test_*.py'
+      - run: cd integrado && go vet ./... && go test -race ./...
+
+  navegador:
+    name: Navegador · ${{ matrix.prueba }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: [navegador, bloqueo, panel, permisos, actualizar, youtube, antivirus]
+    steps:
+      - name: Descargar código
+        run: |
+          git init -q . && git fetch -q --depth 1 "$ORIGEN" "$ANTERIOR"
+          git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh
+      - run: node pruebas/e2e/${{ matrix.prueba }}.js
+
+  sistemas:
+    name: ${{ matrix.sistema }}
+    runs-on: ${{ matrix.sistema }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, macos-latest]
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh
+      - run: node --test pruebas/*.test.js
+      - run: node pruebas/e2e/bloqueo.js
+        if: ${{ !cancelled() }}
+      - run: node pruebas/e2e/panel.js
+        if: ${{ !cancelled() }}
+      - run: node pruebas/e2e/youtube.js
+        if: ${{ !cancelled() }}
+      - run: node pruebas/e2e/antivirus.js
+        if: ${{ !cancelled() }}
+      - run: node pruebas/e2e/navegador.js
+        if: ${{ !cancelled() }}
+
+  # Los mismos paquetes que se publican, construidos y probados de verdad.
+  paquetes:
+    name: Paquetes · Linux
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Construirlos
+        run: |
+          sh herramientas/empaquetar.sh "$RUNNER_TEMP/distribucion" --descargar
+          cd "$RUNNER_TEMP/distribucion" && sha256sum -c ./*.sha256 && ls -l
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7, de GitHub
+        with:
+          name: mac
+          path: ${{ runner.temp }}/distribucion/*-Mac-Universal.zip
+          compression-level: 0
+          retention-days: 3
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh
+      - name: Probar el de Linux
+        run: |
+          unzip -q "$RUNNER_TEMP"/distribucion/*-Linux-x64.zip -d "$RUNNER_TEMP/linux"
+          node pruebas/e2e/nativo.js "$RUNNER_TEMP"/linux/*
+
+  mac:
+    name: Paquetes · ${{ matrix.sistema }}
+    needs: paquetes
+    runs-on: ${{ matrix.sistema }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [macos-latest, macos-15-intel]
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Recoger el paquete de Mac
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name mac --dir "$RUNNER_TEMP/zip"
+          unzip -q "$RUNNER_TEMP"/zip/*.zip -d "$RUNNER_TEMP/mac"
+          sw_vers && uname -m
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Comprobar la firma
+        run: |
+          cd "$RUNNER_TEMP"/mac/*
+          codesign --verify --deep --strict --verbose=2 "Iniciar Centinela.app"
+          codesign --display --verbose=2 "Iniciar Centinela.app" 2>&1 | grep -E "Identifier|Signature|flags"
+          lipo -archs "Iniciar Centinela.app/Contents/MacOS/Centinela"
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh
+      - name: Probarlo
+        run: node pruebas/e2e/nativo.js "$RUNNER_TEMP"/mac/*

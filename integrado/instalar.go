@@ -12,12 +12,13 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"time"
 )
 
-const version = "1.5.0"
+const version = "1.6.0" // igual que en extension/manifest.json
 
 var hostSHA string
 var paqueteSHA string // huella de contenido.json, fijada al compilar
@@ -27,6 +28,8 @@ var navegadores = map[string][2]string{
 	"edge":               {"Microsoft Edge", "microsoft-edge"},
 	"chrome-for-testing": {"Google/ChromeForTesting", "google-chrome-for-testing"},
 }
+
+var numeroVersion = regexp.MustCompile(`^[0-9]{1,4}(\.[0-9]{1,4}){2}$`)
 
 type registro struct {
 	Name        string   `json:"name"`
@@ -154,6 +157,23 @@ func registroDir(conf, app string) (string, error) {
 	}
 	return filepath.Join(conf, dir, "NativeMessagingHosts", nombre+".json"), nil
 }
+
+// Lo que escribe la versión v de Centinela para vincular un navegador.
+func registroDe(base, v string) []byte {
+	b, _ := json.MarshalIndent(registro{nombre, "Centinela · ClamAV", "stdio", filepath.Join(base, v, "centinela"), []string{origen}}, "", "  ")
+	return b
+}
+
+// Un registro es de Centinela si es, letra por letra, el que escribiría alguna
+// de sus versiones en esta cuenta. Cualquier otro se respeta y no se toca.
+func registroPropio(actual []byte, base string) bool {
+	var r registro
+	if json.Unmarshal(actual, &r) != nil {
+		return false
+	}
+	v := filepath.Base(filepath.Dir(r.Path))
+	return numeroVersion.MatchString(v) && bytes.Equal(actual, registroDe(base, v))
+}
 func instalar(conf, app, src, ejecutable string, quitar bool) (string, error) {
 	if !filepath.IsAbs(conf) || strings.ContainsAny(conf, "\n\r") {
 		return "", errors.New("ruta no válida")
@@ -166,11 +186,12 @@ func instalar(conf, app, src, ejecutable string, quitar bool) (string, error) {
 	raiz := filepath.Join(base, version)
 	host := filepath.Join(raiz, "centinela")
 	ext := filepath.Join(raiz, "extension")
-	b, _ := json.MarshalIndent(registro{nombre, "Centinela · ClamAV", "stdio", host, []string{origen}}, "", "  ")
+	b := registroDe(base, version)
+	var actual []byte
 	existe := false
 	if e = regular(reg); e == nil {
-		actual, err := os.ReadFile(reg)
-		if err != nil || !bytes.Equal(actual, b) {
+		actual, e = os.ReadFile(reg)
+		if e != nil || !registroPropio(actual, base) {
 			return "", errors.New("se conserva un registro diferente que ya existía")
 		}
 		existe = true
@@ -276,7 +297,15 @@ func instalar(conf, app, src, ejecutable string, quitar bool) (string, error) {
 	} else if e = os.Rename(aux, raiz); e != nil {
 		return "", e
 	}
-	if !existe {
+	if existe {
+		// Venía de otra versión: el navegador pasa a usar esta. La carpeta
+		// anterior se queda, porque otro navegador puede seguir usándola.
+		if !bytes.Equal(actual, b) {
+			if e = guardar(reg, b, 0600); e != nil {
+				return "", e
+			}
+		}
+	} else {
 		if e = os.MkdirAll(filepath.Dir(reg), 0700); e != nil {
 			return "", e
 		}

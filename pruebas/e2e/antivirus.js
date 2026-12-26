@@ -161,6 +161,20 @@ async function main() {
     await pagina.setViewportSize({ width: 390, height: 844 });
     assert.equal(await pagina.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.deepEqual(errores, []);
+
+    // En Windows no hay paquete con ClamAV: no se ofrece lo que no se puede usar.
+    await pagina.addInitScript(() => Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => ({ platform: "Windows" }) }));
+    await pagina.setViewportSize({ width: 1360, height: 875 });
+    await pagina.reload();
+    await pagina.waitForFunction(() => document.querySelector("#motor-estado").textContent);
+    assert.match(await texto("#motor-estado"), /(solo viene|only comes)/);
+    for (const id of ["#ver-motor", "#actualizar-motor", "#motor-red", "#ayuda-motor"]) assert.ok(await pagina.isHidden(id), id);
+    await elegir("prueba.txt", "X5O!P%@AP[4\\PZX54(P^)7CC)7}$" + "EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*");
+    assert.match(await texto("#firmas-estado"), /EICAR/);
+    assert.equal(await pagina.locator("#clam").count(), 0);
+    assert.deepEqual(errores, []);
+    if (process.env.CENTINELA_CAPTURA) await pagina.screenshot({ path: process.env.CENTINELA_CAPTURA.replace(/\.png$/, "-windows.png"), fullPage: true });
+    console.log("OK · Revisor sin ClamAV en Windows.");
     console.log("OK · Revisor, ZIP, EICAR, ClamAV, estado y descarga simulada, revocación, ausencia, alerta, cancelación, sustitución, ES/EN, ancho móvil y CSP.");
   } finally { await navegador.close(); }
 }
