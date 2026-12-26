@@ -12,8 +12,8 @@
 "use strict";
 const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
-const { marcador, copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO } = require("./ayuda.js");
-const { exigirPantalla, puesto, espera } = require("./pantalla.js");
+const { espera, hasta, marcador, copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO } = require("./ayuda.js");
+const { exigirPantalla, puesto } = require("./pantalla.js");
 
 const MAC = process.platform === "darwin";
 const paquete = process.argv[2] && path.resolve(process.argv[2]);
@@ -80,7 +80,7 @@ const { comprobar, cerrar } = marcador();
     await pulsar("#ver-motor");
     if (!MAC) {
       await p.permitir();
-      comprobar(await permiso(), "Chrome lo pregunta y se concede");
+      comprobar(await hasta(permiso), "Chrome lo pregunta y se concede");
     }
     comprobar(await dice("#motor-estado", "Faltan las firmas"), `el motor de verdad contesta que aún no tiene firmas (${await page.textContent("#motor-estado")})`);
     comprobar((await page.textContent("#motor-datos")).startsWith("ClamAV 1.4.7"), "y dice su versión: " + await page.textContent("#motor-datos"));
@@ -99,8 +99,7 @@ const { comprobar, cerrar } = marcador();
     if (!MAC) {
       await page.click("#ayuda-motor summary");
       await pulsar("#revocar");
-      await espera(300);
-      comprobar(!(await permiso()), "«Retirar permiso local» lo devuelve");
+      comprobar(await hasta(async () => !(await permiso())), "«Retirar permiso local» lo devuelve");
       await pulsar("#ver-motor");
       comprobar(await dice("#motor-estado", "Faltan las firmas"), "Chrome recuerda que ya lo habías aceptado");
     }

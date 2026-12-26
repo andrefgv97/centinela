@@ -53,6 +53,21 @@ jobs:
         run: sh pruebas/e2e/preparar.sh
       - run: node pruebas/e2e/${{ matrix.prueba }}.js
 
+  # El Chrome más antiguo que admite el manifiesto.
+  antiguo:
+    name: Navegador · Chrome 120
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        run: git init -q . && git fetch -q --depth 1 "$ORIGEN" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Preparar el navegador
+        run: sh pruebas/e2e/preparar.sh 120
+      - run: node pruebas/e2e/bloqueo.js
+      - run: node pruebas/e2e/youtube.js
+        if: ${{ !cancelled() }}
+      - run: node pruebas/e2e/navegador.js
+        if: ${{ !cancelled() }}
+
   sistemas:
     name: ${{ matrix.sistema }}
     runs-on: ${{ matrix.sistema }}

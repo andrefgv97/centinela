@@ -16,6 +16,18 @@ const { chromium } = require("playwright");
 const RAIZ = path.resolve(__dirname, "..", "..");
 const PYTHON = process.platform === "win32" ? "python" : "python3";
 
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Repite la pregunta hasta que se cumpla o pasen unos segundos, y devuelve la
+// última respuesta: que el equipo vaya lento no es un fallo de la extensión.
+async function hasta(pregunta, ms = 8000) {
+  for (const fin = Date.now() + ms; ;) {
+    const r = await pregunta();
+    if (r || Date.now() > fin) return r;
+    await espera(60);
+  }
+}
+
 // Cuenta aciertos y fallos y los dice al final.
 function marcador() {
   const fallos = [];
@@ -142,17 +154,12 @@ const PULSAR_ICONO = "--enable-unsafe-extension-debugging";
 async function pulsarIcono(ctx, base, page, url = page.url()) {
   const nav = await ctx.browser().newBrowserCDPSession();
   await page.bringToFront();
-  const { targetInfos } = await nav.send("Target.getTargets", { filter: [{ type: "tab" }] });
   // Si la página está bloqueada, Playwright ve la de error; la pestaña conserva
   // la dirección que se quiso abrir, y es la que hay que pasar en `url`.
-  const pestana = targetInfos.find((t) => t.url === url);
+  const pestana = await hasta(async () => (await nav.send("Target.getTargets", { filter: [{ type: "tab" }] })).targetInfos.find((t) => t.url === url));
   if (!pestana) throw new Error(`no hay ninguna pestaña en ${url}`);
   await nav.send("Extensions.triggerAction", { id: new URL(base).host, targetId: pestana.targetId });
-  let ventana;
-  for (let i = 0; i < 60 && !ventana; i++) {
-    await new Promise((r) => setTimeout(r, 50));
-    ventana = (await nav.send("Target.getTargets")).targetInfos.find((t) => t.type === "page" && t.url === base + "panel.html" && !t.attached);
-  }
+  const ventana = await hasta(async () => (await nav.send("Target.getTargets")).targetInfos.find((t) => t.type === "page" && t.url === base + "panel.html" && !t.attached));
   if (!ventana) throw new Error("la ventana del icono no se abrió");
   const { sessionId } = await nav.send("Target.attachToTarget", { targetId: ventana.targetId, flatten: false });
   let n = 0;
@@ -178,19 +185,29 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
   };
   await pedir("Runtime.enable");
   await pedir("Log.enable");
+  // Está lista cuando lo que dice lleva un rato sin cambiar.
+  let dicho, igual = 0;
+  await hasta(async () => {
+    const ahora = await evaluar(() => document.readyState === "complete" && document.body.innerText);
+    igual = ahora && ahora === dicho ? igual + 1 : 0;
+    dicho = ahora;
+    return igual >= 4;
+  });
+  const abierta = async () => (await nav.send("Target.getTargets")).targetInfos.some((t) => t.targetId === ventana.targetId);
   return {
     evaluar,
     errores,
+    abierta,
     // Un clic de ratón en el centro de un elemento, como lo daría una persona.
     async pulsar(selector) {
       const [x, y] = await evaluar((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, selector);
       for (const type of ["mousePressed", "mouseReleased"]) await pedir("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
-      await new Promise((r) => setTimeout(r, 250));
+      await espera(250);
     },
     async capturar(ruta) { fs.writeFileSync(ruta, Buffer.from((await pedir("Page.captureScreenshot", { format: "png" })).data, "base64")); },
-    abierta: async () => (await nav.send("Target.getTargets")).targetInfos.some((t) => t.targetId === ventana.targetId),
-    cerrar: () => nav.send("Target.closeTarget", { targetId: ventana.targetId }).catch(() => {}),
+    // Hasta que no se va del todo, la siguiente se confundiría con ella.
+    async cerrar() { await nav.send("Target.closeTarget", { targetId: ventana.targetId }).catch(() => {}); await hasta(async () => !(await abierta())); },
   };
 }
 
-module.exports = { RAIZ, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono };
+module.exports = { RAIZ, espera, hasta, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono };

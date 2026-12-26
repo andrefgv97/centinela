@@ -10,11 +10,10 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador } = require("./ayuda.js");
+const { espera, hasta, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador } = require("./ayuda.js");
 
 const { comprobar, cerrar } = marcador();
 const DE_FABRICA = ["anuncios", "emergentes", "peligrosos", "rastreadores", "regionales"];
-const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Las webs simuladas, por dominio (y ruta, cuando importa).
 const caja = (id, clase, texto = "contenido") => `<div id="${id}" class="${clase}">${texto}</div>`;
@@ -54,8 +53,10 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
     const ext = copiaDePrueba();
     const { ctx, base } = await abrirNavegador(ext, web.puerto);
     try {
-      await espera(700);
-      comprobar(ctx.pages().filter((p) => p.url() === base + "opciones.html#bienvenida").length === 1, "al instalarla se abre la puesta a punto, una vez");
+      const bienvenidas = () => ctx.pages().filter((p) => p.url() === base + "opciones.html#bienvenida").length;
+      await hasta(bienvenidas);
+      await espera(300);
+      comprobar(bienvenidas() === 1, "al instalarla se abre la puesta a punto, una vez");
       const panel = await ctx.newPage();
       await panel.goto(base + "panel.html");
       const r = await panel.evaluate(async () => ({

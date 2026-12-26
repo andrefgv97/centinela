@@ -59,6 +59,9 @@ async function main() {
           } };
       } };
     });
+    // La página mira en qué sistema está: aquí se le dice cuál, sea cual sea el de la prueba.
+    const sistema = (platform) => pagina.addInitScript((p) => Object.defineProperty(Navigator.prototype, "userAgentData", { configurable: true, get: () => ({ platform: p }) }), platform);
+    await sistema("Linux");
     await pagina.goto("https://centinela.test/correo/analizar.html");
     const texto = sel => pagina.textContent(sel);
     const modo = tipo => pagina.evaluate(v => { window.modo = v; }, tipo);
@@ -163,7 +166,7 @@ async function main() {
     assert.deepEqual(errores, []);
 
     // En Windows no hay paquete con ClamAV: no se ofrece lo que no se puede usar.
-    await pagina.addInitScript(() => Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => ({ platform: "Windows" }) }));
+    await sistema("Windows");
     await pagina.setViewportSize({ width: 1360, height: 875 });
     await pagina.reload();
     await pagina.waitForFunction(() => document.querySelector("#motor-estado").textContent);

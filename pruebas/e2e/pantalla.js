@@ -2,12 +2,13 @@
 // sistema (raton.py) para contestar a las preguntas de Chrome, que salen fuera
 // de las páginas. Lo usan permisos.js, actualizar.js y nativo.js.
 "use strict";
-const { execFileSync, spawn, spawnSync } = require("node:child_process");
+const { execFile, spawn, spawnSync } = require("node:child_process");
 const path = require("node:path");
-const { copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono } = require("./ayuda.js");
+const { promisify } = require("node:util");
+const { espera, hasta, copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono } = require("./ayuda.js");
 
 const RATON = path.join(__dirname, "raton.py");
-const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const ejecutar = promisify(execFile);
 const hay = (orden, ...args) => spawnSync(orden, args, { stdio: "ignore" }).status === 0;
 
 // Sin lo necesario no se prueba nada, y se dice.
@@ -33,48 +34,63 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
   const page = await ctx.newPage();
   await page.goto("http://blog.com/");
   let foto = 0;
-  const manos = (...ordenes) => execFileSync("python3", [RATON, ...ordenes], { env: { ...process.env, DISPLAY } });
+  const enPantalla = { env: { ...process.env, DISPLAY } };
+  const manos = (...ordenes) => ejecutar("python3", [RATON, ...ordenes], enPantalla);
   const centro = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(screenX + r.left + r.width / 2), Math.round(screenY + (outerHeight - innerHeight) + r.top + r.height / 2)]; };
+  // Hace clic en un punto de la pantalla cuando ya no se mueve de sitio.
+  async function apuntar(donde) {
+    let punto = "";
+    await hasta(async () => { await espera(200); const antes = punto; return antes === (punto = (await donde()).join()); });
+    await manos("clic:" + punto);
+    await espera(400);
+  }
+  // Espera a la pregunta y la contesta: Chrome no hace caso de lo que se pulse
+  // en su primer medio segundo. El foco está en «Denegar» y le sigue «Permitir».
+  async function contestar(...teclas) {
+    await manos("oscuro", "espera:0.7");
+    if (capturas) await ejecutar("import", ["-window", "root", path.join(capturas, `permiso-${nombre}-${++foto}.png`)], enPantalla);
+    await manos(...teclas, "claro");
+    await espera(300);
+  }
   const p = {
     page, base, ctx, web,
     // Pulsa el icono y, en su ventana, lo que se diga. Devuelve la ventana.
     async pulsar(selector) {
       const ventana = await pulsarIcono(ctx, base, page);
-      await espera(700);
-      manos("clic:" + (await ventana.evaluar(centro, selector)).join());
-      await espera(1100);   // Chrome no atiende a la pregunta en su primer medio segundo
-      if (capturas) execFileSync("import", ["-window", "root", path.join(capturas, `permiso-${nombre}-${++foto}.png`)], { env: { ...process.env, DISPLAY } });
+      await apuntar(() => ventana.evaluar(centro, selector));
       return ventana;
     },
     async pulsarEn(pagina, selector) {
       await pagina.bringToFront();
       await pagina.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), selector);
-      await espera(200);
-      manos("clic:" + (await pagina.evaluate(centro, selector)).join());
-      await espera(1100);
+      await apuntar(() => pagina.evaluate(centro, selector));
     },
-    // El foco está en «Denegar»; «Permitir» es el siguiente.
-    async permitir() { manos("Tab", "Return"); await espera(1000); },
-    async denegar() { manos("Return"); await espera(700); },
+    permitir: () => contestar("Tab", "Return"),
+    denegar: () => contestar("Return"),
     async cargar(otra) {
       ({ fondo, base: p.base } = await cargarDescomprimida(ctx, otra));
       await espera(900);
     },
     fondo: () => fondo,
-    async teclas(...t) { manos(...t); await espera(500); },
-    estado: () => fondo.evaluate(async () => {
-      const guardado = await chrome.storage.local.get();
-      return {
-        encendido: ["ocultar", "cookies", "enlaces", "youtube", "correo"].filter((m) => guardado[m] === true).join(),
-        ocultos: guardado.ocultos || {},
-        origenes: (await chrome.permissions.getAll()).origins.sort(),
-        scripts: (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).sort().join(),
-        reglas: await chrome.declarativeNetRequest.getEnabledRulesets(),
-      };
-    }),
+    async teclas(...t) { await manos(...t); await espera(300); },
+    // Lo que hay encendido y concedido. Con `listo`, espera a que se cumpla.
+    async estado(listo = () => true) {
+      let e;
+      await hasta(async () => listo(e = await fondo.evaluate(async () => {
+        const guardado = await chrome.storage.local.get();
+        return {
+          encendido: ["ocultar", "cookies", "enlaces", "youtube", "correo"].filter((m) => guardado[m] === true).join(),
+          ocultos: guardado.ocultos || {},
+          origenes: (await chrome.permissions.getAll()).origins.sort(),
+          scripts: (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).sort().join(),
+          reglas: await chrome.declarativeNetRequest.getEnabledRulesets(),
+        };
+      })));
+      return e;
+    },
     async cerrar() { await ctx.close(); await web.cerrar(); xvfb.kill(); },
   };
   return p;
 }
 
-module.exports = { exigirPantalla, puesto, espera };
+module.exports = { exigirPantalla, puesto };
