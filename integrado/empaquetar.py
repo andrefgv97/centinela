@@ -1,5 +1,5 @@
 """Crea el instalador local de Centinela. No descarga nada ni accede al perfil de usuario."""
-import argparse, hashlib, json, os, pathlib, plistlib, shutil, struct, subprocess, tempfile
+import argparse, hashlib, json, os, pathlib, plistlib, re, shutil, struct, subprocess, tempfile
 P = pathlib.Path
 here = P(__file__).resolve().parent
 repo = here.parent
@@ -27,7 +27,9 @@ def paquete(motor,out,mac,sign):
     out.mkdir(parents=True)
     src=repo/'extension'
     info=json.loads((src/'manifest.json').read_text())
-    assert info['version']=='1.5.0'
+    # El instalador lleva su versión compilada: tiene que ser la de la extensión.
+    assert info['version']==re.search(r'^const version = "([\d.]+)"',(here/'instalar.go').read_text(),re.M)[1]
+    x,y,z=map(int,info['version'].split('.'))
     if mac:
         expected={r.split()[1]:r.split()[0] for r in (here/'proveedores/mac/MOTOR-SHA256SUMS').read_text().splitlines()}
         app=out/'Iniciar Centinela.app'
@@ -42,7 +44,7 @@ def paquete(motor,out,mac,sign):
         (res/'Centinela.icns').write_bytes(struct.pack('>4sI4sI',b'icns',len(logo)+16,b'ic07',len(logo)+8)+logo)
         (c/'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleName='Iniciar Centinela',CFBundleDisplayName='Iniciar Centinela',
             CFBundleExecutable='Centinela',CFBundleIdentifier='com.centinela.activacion',CFBundleIconFile='Centinela.icns',
-            CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',CFBundleVersion='150',CFBundleShortVersionString=info['version'],
+            CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',CFBundleVersion=str(x*10000+y*100+z),CFBundleShortVersionString=info['version'],
             CFBundleDevelopmentRegion='es',LSMinimumSystemVersion='14.8',LSUIElement=True,NSHighResolutionCapable=True)))
     else:
         expected={'motor/'+n:h for n,h in json.loads((here/'proveedores/linux/origen-linux.json').read_text())['archivos'].items()}

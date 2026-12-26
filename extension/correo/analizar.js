@@ -11,7 +11,11 @@
   const AV = globalThis.CentinelaAntivirus, F = globalThis.CentinelaFirmas;
   let ultimo = null;
   let operacion;
-  let gestion = null, motor = { estado: "inicio" };
+  // ClamAV solo viene en los paquetes para Mac y Linux. En otro sistema no se
+  // ofrece: la revisión y las firmas de Centinela funcionan igual.
+  const CON_MOTOR = /^(mac|linux)/i.test(navigator.userAgentData?.platform || navigator.platform);
+  const REPOSO = CON_MOTOR ? "inicio" : "sinMotor";
+  let gestion = null, motor = { estado: REPOSO };
   let turno = 0;
   let aviso = null;    // qué dice el centinela: null (espera), "leyendo", "listo" o "error"
   let encima = false;  // hay un archivo en el aire, a punto de soltarse
@@ -33,8 +37,8 @@
   // ------------------------------------------------------------- piezas
   const mayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function tamano(n) {
-    const num = (v) => new Intl.NumberFormat(L.idioma, { maximumFractionDigits: 1 }).format(v);
-    const bytes = L.t("archivo.bytes", { n: new Intl.NumberFormat(L.idioma).format(n) });
+    const num = (v) => new Intl.NumberFormat(L.region, { maximumFractionDigits: 1 }).format(v);
+    const bytes = L.t("archivo.bytes", { n: new Intl.NumberFormat(L.region).format(n) });
     if (n < 1024) return bytes;
     return n < 1048576 ? `${num(n / 1024)}\u00a0KB (${bytes})` : `${num(n / 1048576)}\u00a0MB (${bytes})`;
   }
@@ -85,8 +89,8 @@
 
   function pintar(nuevo) {
     $("modulo").textContent = L.nombre;
-    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.idioma),
-      fecha: new Date(F.fecha).toLocaleDateString(L.idioma, { dateStyle: "medium", timeZone: "UTC" }) }) : L.t("av.error");
+    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.region),
+      fecha: new Date(F.fecha).toLocaleDateString(L.region, { dateStyle: "medium", timeZone: "UTC" }) }) : L.t("av.error");
     pintarMotor();
     $("elegir").textContent = L.t(ultimo ? "archivo.otro" : "archivo.elegir");
     zona.classList.toggle("compacta", !!ultimo);
@@ -107,7 +111,7 @@
         av.miembro ? h("bdi", { class: "maquina", translate: "no", text: av.miembro }) : null,
         av.revisados ? h("p", { class: "menor", text: L.t(av.revisados === 1 ? "av.uno" : "av.dentro", { n: av.revisados }) }) : null,
         av.incompleto && av.estado !== "error" ? h("p", { text: L.t("av.incompleto") }) : null,
-        h("div", { class: "clam" },
+        CON_MOTOR && h("div", { class: "clam" },
           h("p", { id: "clam-estado", class: clam.estado === "detectado" ? "alerta" : "", text: textoAnalisis(clam) }),
           !["omitido", "detectado", "prueba", "sinCoincidencia"].includes(clam.estado)
             ? h("button", { id: "clam", type: "button", class: "boton", disabled: !!gestion,
@@ -196,7 +200,7 @@
   }
   function pintarMotor() {
     const { estado, motor: version, firmas, fecha } = motor;
-    const tono = estado === "vigente" ? "ok" : estado === "inicio" ? "inactivo"
+    const tono = estado === "vigente" ? "ok" : estado === REPOSO ? "inactivo"
       : gestion || ["actualizar", "ausente", "ocupado", "cancelado"].includes(estado) ? "aviso" : "fallo";
     verMotor.closest(".motor").dataset.tono = tono;
     const texto = L.t("av.gestion." + estado);
@@ -204,7 +208,7 @@
     const datos = [];
     if (version) datos.push("ClamAV " + version);
     if (firmas) datos.push(L.t("av.gestion.base", { n: firmas }));
-    if (fecha) datos.push(new Intl.DateTimeFormat(L.idioma, { dateStyle: "medium", timeStyle: "short" }).format(fecha * 1000));
+    if (fecha) datos.push(new Intl.DateTimeFormat(L.region, { dateStyle: "medium", timeStyle: "short" }).format(fecha * 1000));
     const meta = $("motor-datos");
     if (meta.textContent !== datos.join(" · ")) meta.textContent = datos.join(" · ");
     meta.hidden = !datos.length;
@@ -234,6 +238,8 @@
   actualizarMotor.addEventListener("click", () => gestionar("actualizar", actualizarMotor));
   cancelarMotor.addEventListener("click", () => gestion?.abort());
 
+  for (const x of [$("motor-red"), $("ayuda-motor"), verMotor.parentElement]) x.hidden = !CON_MOTOR;
+
   const permiso = { permissions: ["nativeMessaging"] };
   async function verPermiso() {
     try { $("revocar").hidden = !(await chrome.permissions.contains(permiso)); }
@@ -243,7 +249,7 @@
     if (ultimo?.clam.estado === "leyendo") operacion.abort();
     gestion?.abort();
     gestion = null;
-    motor = { estado: "inicio" };
+    motor = { estado: REPOSO };
     pintarMotor();
   }
   $("revocar").addEventListener("click", async () => {

@@ -1,0 +1,55 @@
+[Adblock Plus 2.0]
+! Lista inventada para las pruebas: cada línea ejercita algo del conversor.
+! Los nombres terminan en .test, que no existe en Internet.
+!
+! --------------------------------------------------------------- red
+||anuncios.test^
+||anuncios.test^$third-party
+||terceros.test^$third-party
+/banner-publicitario/*$image
+||imagenes.test^$image,script,domain=blog.test|noticias.test
+||con-ruta.test/ads/$~stylesheet
+||anulada.test^
+||anulada.test^$badfilter
+||entrega.test^$to=ads.entrega.test,script
+||importante.test^$important
+@@||importante.test^$domain=blog.test
+/^https?:\/\/regla-regex\.test\/[a-z]{4}\.js/$script
+! Excepciones: la primera vale solo en una web; la segunda abriría en todas
+! partes un dominio que la propia lista bloquea y se descarta.
+@@||anuncios.test/permitido.js$script,domain=con-permiso.test
+@@||anuncios.test/abierto.js$script
+@@||libre.test/visor.js$script
+! Lo que nunca se convierte.
+||anuncios.test/r.js$redirect=noop.js
+||anuncios.test/h.js$csp=script-src 'none'
+||anuncios.test/p.js$removeparam=utm_source
+||rara.test^$opcion-inventada
+|blob:https://$script,domain=blog.test
+! Ventanas emergentes y páginas trampa.
+||emergente.test^$popup
+||trampa.test^$document
+!
+! --------------------------------------------------------- aspecto
+##.anuncio-generico
+##.anuncio-sensible
+###anuncio-ñandú
+con-excepcion.test#@#.anuncio-sensible
+@@||sin-genericos.test^$generichide
+@@||sin-genericos-en-ruta.test/visor/$generichide
+@@||sin-nada.test^$elemhide
+propio.test##.anuncio-propio
+propio.test,otro.test##.anuncio-compartido
+propio.test,~salvo.propio.test##.anuncio-salvo
+propio.test##a[href^="http://anunciante.test/"]
+entidad.*##.anuncio-entidad
+sin-nada.test##.anuncio-propio
+texto.test##.tarjeta:has-text(Patrocinado)
+texto.test##.titulo:has-text(/^publicidad$/i):upward(.bloque)
+texto.test##.columna:has(> .aviso:has-text(Anuncio))
+texto.test##.nota:not(:has-text(noticia))
+estilo.test##.contenido:style(padding-top: 0 !important)
+estilo.test##.fondo:style(background: url(x.png) !important)
+blog.test##+js(set, anuncios, false)
+blog.test##^script:has-text(anuncio)
+blog.test##.roto[

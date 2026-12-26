@@ -1,0 +1,11 @@
+{
+ "fecha": "2026-01-02",
+ "listas": {
+  "easylist.txt": { "titulo": "Prueba 1", "reglas": 45, "revision": "0000000000000000000000000000000000000001" },
+  "easyprivacy.txt": { "titulo": "Prueba 2", "reglas": 3, "revision": "0000000000000000000000000000000000000002" },
+  "easylist-es.txt": { "titulo": "Prueba 3", "reglas": 2, "revision": "0000000000000000000000000000000000000003" },
+  "adguard-es-pt.txt": { "titulo": "Prueba 4", "reglas": 6, "revision": "0000000000000000000000000000000000000004" },
+  "ublock-peligrosos.txt": { "titulo": "Prueba 5", "reglas": 3, "revision": "0000000000000000000000000000000000000005" },
+  "easylist-cookies.txt": { "titulo": "Prueba 6", "reglas": 3, "revision": "0000000000000000000000000000000000000006" }
+ }
+}

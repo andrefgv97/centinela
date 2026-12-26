@@ -1,93 +1,232 @@
 {
- "anuncios": {
-  "fuente": "easylist.txt",
-  "reglas_dnr": 3824,
-  "dominios_bloqueados": 49688,
-  "detalle": {
-   "cosmética genérica: aceptada": 13632,
-   "descartada: cosmética específica de sitio o scriptlet": 11262,
-   "descartada: dominios no representables": 1,
-   "descartada: excepción global a dominio bloqueado": 14,
-   "descartada: expresión regular": 9,
-   "descartada: opción $csp": 3,
-   "descartada: opción $document": 560,
-   "descartada: opción $generichide": 167,
-   "descartada: opción $popup": 2701,
-   "descartada: opción $rewrite": 7
+ "fecha": "2026-12-26",
+ "resultado": {
+  "anuncios": {
+   "reglas_dnr": 3768,
+   "con_regex": 5,
+   "dominios": 53381
+  },
+  "rastreadores": {
+   "reglas_dnr": 9373,
+   "con_regex": 6,
+   "dominios": 47778
+  },
+  "regionales": {
+   "reglas_dnr": 1702,
+   "con_regex": 12,
+   "dominios": 240
+  },
+  "emergentes": {
+   "reglas_dnr": 260,
+   "con_regex": 4,
+   "dominios": 2763
+  },
+  "peligrosos": {
+   "reglas_dnr": 1342,
+   "con_regex": 126,
+   "dominios": 4005
+  },
+  "cookies": {
+   "reglas_dnr": 1790,
+   "con_regex": 0,
+   "dominios": 335
+  },
+  "ocultar_sitios": {
+   "en_todas_las_webs": 13979,
+   "con_alguna_web_exceptuada": 354,
+   "webs_con_reglas_propias": 11567,
+   "reglas_por_web": 25858,
+   "webs_sin_genericos": 441
+  },
+  "ocultar_cookies": {
+   "en_todas_las_webs": 15275,
+   "con_alguna_web_exceptuada": 226,
+   "webs_con_reglas_propias": 18305,
+   "reglas_por_web": 20264,
+   "webs_sin_genericos": 2
   }
  },
- "rastreadores": {
-  "fuente": "easyprivacy.txt",
-  "reglas_dnr": 9322,
-  "dominios_bloqueados": 47611,
-  "detalle": {
-   "cosmética genérica: aceptada": 2,
-   "descartada: cosmética específica de sitio o scriptlet": 44,
-   "descartada: excepción global a dominio bloqueado": 38,
-   "descartada: opción $badfilter": 1,
-   "descartada: opción $csp": 2,
-   "descartada: opción $method": 1,
-   "descartada: opción $redirect": 29,
-   "descartada: opción $redirect-rule": 1,
-   "descartada: opción $rewrite": 1,
-   "descartada: patrón vacío": 1
+ "listas": {
+  "easylist.txt": {
+   "conjunto": "anuncios",
+   "detalle": {
+    "descartada: búsqueda por texto que no se entiende": 1,
+    "descartada: dirección interna, no pasa por la red": 8,
+    "descartada: estilo no permitido": 1,
+    "descartada: excepción de ocultación que no se entiende": 3,
+    "descartada: excepción global a dominio bloqueado": 13,
+    "descartada: expresión regular que Chrome no admite": 14,
+    "descartada: opción $csp": 3,
+    "descartada: opción $rewrite": 8,
+    "descartada: operador de ocultación sin soporte": 7,
+    "descartada: selector que no se entiende": 1,
+    "ocultación: estilo": 41,
+    "ocultación: excepción": 343,
+    "ocultación: genérica": 13632,
+    "ocultación: por sitio": 10651,
+    "ocultación: por texto": 298,
+    "ocultación: web exceptuada": 164,
+    "red: bloquear": 56558,
+    "red: permitir": 530,
+    "red: página entera": 3318
+   }
+  },
+  "easyprivacy.txt": {
+   "conjunto": "rastreadores",
+   "detalle": {
+    "anula otra regla": 1,
+    "descartada: anulada por $badfilter": 1,
+    "descartada: estilo no permitido": 1,
+    "descartada: excepción global a dominio bloqueado": 38,
+    "descartada: expresión regular que Chrome no admite": 1,
+    "descartada: filtro de HTML": 1,
+    "descartada: opción $csp": 2,
+    "descartada: opción $redirect": 29,
+    "descartada: opción $redirect-rule": 1,
+    "descartada: opción $rewrite": 1,
+    "descartada: patrón vacío": 1,
+    "descartada: scriptlet": 46,
+    "ocultación: estilo": 3,
+    "ocultación: genérica": 2,
+    "red: bloquear": 56277,
+    "red: permitir": 825
+   }
+  },
+  "easylist-es.txt": {
+   "conjunto": "regionales",
+   "detalle": {
+    "descartada: dirección interna, no pasa por la red": 2,
+    "descartada: expresión regular que Chrome no admite": 2,
+    "ocultación: excepción": 12,
+    "ocultación: genérica": 265,
+    "ocultación: por sitio": 1651,
+    "ocultación: por texto": 31,
+    "ocultación: web exceptuada": 2,
+    "red: bloquear": 569,
+    "red: permitir": 57,
+    "red: página entera": 67
+   }
+  },
+  "adguard-es-pt.txt": {
+   "conjunto": "regionales",
+   "detalle": {
+    "anula otra regla": 1,
+    "descartada: dominios que no se entienden": 1,
+    "descartada: estilo no permitido": 4,
+    "descartada: excepción global a dominio bloqueado": 5,
+    "descartada: expresión regular que Chrome no admite": 1,
+    "descartada: filtro de HTML": 5,
+    "descartada: ocultación con modificador de ruta": 1,
+    "descartada: opción $app": 1,
+    "descartada: opción $hls": 1,
+    "descartada: opción $jsonprune": 2,
+    "descartada: opción $redirect": 71,
+    "descartada: opción $redirect-rule": 6,
+    "descartada: opción $referrerpolicy": 1,
+    "descartada: opción $replace": 6,
+    "descartada: scriptlet": 628,
+    "ocultación: estilo": 160,
+    "ocultación: excepción": 156,
+    "ocultación: genérica": 93,
+    "ocultación: por sitio": 3535,
+    "ocultación: por texto": 77,
+    "ocultación: web exceptuada": 75,
+    "red: bloquear": 859,
+    "red: permitir": 452,
+    "red: página entera": 7
+   }
+  },
+  "ublock-peligrosos.txt": {
+   "conjunto": "peligrosos",
+   "detalle": {
+    "descartada: estilo no permitido": 5,
+    "descartada: expresión regular que Chrome no admite": 38,
+    "descartada: filtro de HTML": 1,
+    "descartada: ocultación que no se usa": 113,
+    "descartada: opción $header": 2,
+    "descartada: opción $ipaddress": 34,
+    "descartada: opción $redirect": 1,
+    "descartada: opción $strict1p": 4,
+    "descartada: opción $strict3p": 2,
+    "descartada: opción desconocida $/": 3,
+    "descartada: scriptlet": 23,
+    "red: bloquear": 317,
+    "red: página entera": 4250
+   }
+  },
+  "easylist-cookies.txt": {
+   "conjunto": "cookies",
+   "detalle": {
+    "descartada: scriptlet": 1,
+    "ocultación: excepción": 317,
+    "ocultación: genérica": 15275,
+    "ocultación: por sitio": 7729,
+    "ocultación: por texto": 58,
+    "ocultación: web exceptuada": 2,
+    "red: bloquear": 1689,
+    "red: permitir": 422
+   }
   }
- },
- "cosmetico": {
-  "selectores": 13634
  },
  "excepciones_globales_descartadas": [
   "[anuncios] @@||adsales.snidigital.com/*/ads-config.min.js",
   "[anuncios] @@||amazon-adsystem.com/widgets/q?",
-  "[anuncios] @@||cloudfront.net/js/common/invoke.js",
+  "[anuncios] @@||clj.valuecommerce.com/*/vcushion.min.js",
   "[anuncios] @@||go.xlirdr.com/api/models/vast",
+  "[anuncios] @@||imasdk.googleapis.com/js/core/bridge*.html",
+  "[anuncios] @@||pubads.g.doubleclick.net/ssai/",
+  "[anuncios] @@||rollercoin.com/static/img/referral_160-600.png",
+  "[anuncios] @@||trj.valuecommerce.com/vcushion.js",
   "[anuncios] @@||v.fwmrm.net/?",
   "[anuncios] @@||v.fwmrm.net/ad/g/*Nelonen",
   "[anuncios] @@||v.fwmrm.net/ad/g/1?*mtv_desktop",
   "[anuncios] @@||v.fwmrm.net/ad/g/1?csid=vcbs_cbsnews_desktop_",
   "[anuncios] @@||v.fwmrm.net/crossdomain.xml",
-  "[anuncios] @@||imasdk.googleapis.com/js/core/bridge*.html",
-  "[anuncios] @@||pubads.g.doubleclick.net/ssai/",
-  "[anuncios] @@||clj.valuecommerce.com/*/vcushion.min.js",
-  "[anuncios] @@||trj.valuecommerce.com/vcushion.js",
-  "[anuncios] @@||rollercoin.com/static/img/referral_160-600.png",
   "[rastreadores] @@||adobedtm.com/launch-",
   "[rastreadores] @@||adobedtm.com^*/launch-",
   "[rastreadores] @@||adobedtm.com^*/s-code-",
   "[rastreadores] @@||adobedtm.com^*/satellite-",
   "[rastreadores] @@||api.useinsider.com/api/web/",
   "[rastreadores] @@||autocomplete.clearbit.com^",
-  "[rastreadores] @@||c.paypal.com/da/r/fb.js",
   "[rastreadores] @@||cdn-net.com/cc.js",
   "[rastreadores] @@||cdn.segment.com/analytics-next/",
   "[rastreadores] @@||cdn.segment.com/next-integrations/integrations/",
   "[rastreadores] @@||cdn.segment.com/v1/projects/",
+  "[rastreadores] @@||cdnb.4strokemedia.com/carousel/v4/comscore-JS-",
   "[rastreadores] @@||chart-embed.service.newrelic.com^",
   "[rastreadores] @@||check.ddos-guard.net/check.js",
   "[rastreadores] @@||coremetrics.com*/eluminate.js",
+  "[rastreadores] @@||cxense.com/document/search?",
   "[rastreadores] @@||ensighten.com^*/code/",
   "[rastreadores] @@||ensighten.com^*/serverComponent.php?",
+  "[rastreadores] @@||gemius.pl/gplayer.js",
+  "[rastreadores] @@||gemius.pl/gstream.js",
   "[rastreadores] @@||geoip-db.com/jsonp/",
+  "[rastreadores] @@||gs.statcounter.com/chart.php",
   "[rastreadores] @@||identity.mparticle.com^",
+  "[rastreadores] @@||iwa.iplsc.com/iwa.js",
+  "[rastreadores] @@||linksynergy.com/minified_logic.js",
+  "[rastreadores] @@||omns.americanexpress.com/b/ss/",
+  "[rastreadores] @@||omtrdc.net/rest/",
   "[rastreadores] @@||ondemand.sas.com^",
+  "[rastreadores] @@||pladform.ru/dive/",
+  "[rastreadores] @@||pladform.ru/player",
   "[rastreadores] @@||res-x.com^*/Resonance.aspx?",
   "[rastreadores] @@||scorecardresearch.com^*/streamingtag_plugin_jwplayer.js",
   "[rastreadores] @@||src.litix.io/shakaplayer/*/shakaplayer-mux.js",
   "[rastreadores] @@||src.litix.io/videojs/*/videojs-mux.js",
-  "[rastreadores] @@||tagcommander.com^*/tc_",
-  "[rastreadores] @@||tags.news.com.au/prod/heartbeat/",
-  "[rastreadores] @@||cxense.com/document/search?",
-  "[rastreadores] @@||gs.statcounter.com/chart.php",
   "[rastreadores] @@||statcounter.com/js//fusioncharts.charts.js",
   "[rastreadores] @@||statcounter.com/js/fusioncharts.js",
+  "[rastreadores] @@||tagcommander.com^*/tc_",
+  "[rastreadores] @@||tags.news.com.au/prod/heartbeat/",
   "[rastreadores] @@||www.statcounter.com/images/",
-  "[rastreadores] @@||omns.americanexpress.com/b/ss/",
-  "[rastreadores] @@||omtrdc.net/rest/",
-  "[rastreadores] @@||linksynergy.com/minified_logic.js",
-  "[rastreadores] @@||gemius.pl/gplayer.js",
-  "[rastreadores] @@||gemius.pl/gstream.js",
-  "[rastreadores] @@||iwa.iplsc.com/iwa.js",
-  "[rastreadores] @@||pladform.ru/dive/",
-  "[rastreadores] @@||pladform.ru/player"
+  "[regionales] @@||ads.e-planning.net^*/PreRoll?",
+  "[regionales] @@||cdn.smartclip.net/easyroll/player.swf",
+  "[regionales] @@||googletagservices.com/tag/js/gpt.js",
+  "[regionales] @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js|",
+  "[regionales] @@||tags.premiumads.com.br/ads/advertisement.js"
+ ],
+ "excepciones_globales_revisadas": [
+  "||c.paypal.com/da/r/fb.js"
  ]
 }

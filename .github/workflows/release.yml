@@ -48,15 +48,16 @@ jobs:
             echo "Se encontró código no permitido"; exit 1
           fi
 
-      - name: Probar el motor de Correo seguro
+      - name: Pasar las pruebas de código
         working-directory: repo
         run: |
+          python3 -I herramientas/listas.py --comprobar
           node --test pruebas/*.test.js
           python3 -m unittest discover -s pruebas -p 'test_*.py'
-
           (cd integrado && go test -race ./... && go vet ./...)
 
-      - name: Crear paquetes de Mac y Linux y las fuentes correspondientes
+      # La extensión sola, los de Mac y Linux con ClamAV y las fuentes.
+      - name: Crear los paquetes
         working-directory: repo
         run: |
           sh herramientas/empaquetar.sh ../distribucion --descargar
@@ -68,4 +69,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$TAG" distribucion/*.zip distribucion/*.sha256 --target "$GITHUB_SHA" --title "Centinela $TAG" --notes "ClamAV integrado en Mac y Linux. Descarga el ZIP de tu sistema, abre Iniciar Centinela y actualiza las firmas desde el revisor. La aplicación de Mac tiene firma de desarrollo sin notarización. Las fuentes se ofrecen en el ZIP Fuentes."
+          python3 -I repo/herramientas/version.py --notas > notas.md
+          gh release create "$TAG" distribucion/*.zip distribucion/*.sha256 --target "$GITHUB_SHA" --title "Centinela $TAG" --notes-file notas.md

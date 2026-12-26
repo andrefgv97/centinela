@@ -188,7 +188,7 @@ test("solo el revisor carga el antivirus y el permiso nativo es opcional", () =>
   const m = require("../extension/manifest.json");
   assert.deepEqual(m.optional_permissions, ["nativeMessaging"]);
   assert.ok(!m.permissions.includes("nativeMessaging"));
-  for (const ruta of ["comun.js", "fondo.js", "panel.html", "correo/demo.html", "correo/correo.js"]) {
+  for (const ruta of ["comun.js", "fondo.js", "panel.html", "opciones.html", "opciones.js", "correo/demo.html", "correo/correo.js"]) {
     assert.doesNotMatch(fs.readFileSync(require.resolve("../extension/" + ruta), "utf8"), /antivirus\.js|firmas\.js|connectNative/);
   }
 });

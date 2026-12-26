@@ -1,0 +1,85 @@
+/* Centinela — puesto de mando: todas las opciones en una página. Los colores,
+   las letras y las piezas comunes vienen de tema.css; la página, de
+   correo/paginas.css.
+
+   El tablero es una plancha esmaltada con sus tornillos de latón, igual de día
+   que de noche: lo que se enciende está ahí. Lo demás son papeles. */
+.mando .portada { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: end; }
+.mando .titular { display: grid; gap: .9rem; justify-items: start; }
+.mando .portada .lema { max-width: 32rem; }
+.mando .portada p { max-width: 40rem; }
+.chapa { padding: .55rem .9rem; border-left: 5px solid var(--laton); background: var(--velo); border-radius: 0 4px 4px 0; font-weight: 600; }
+.garita { display: grid; justify-items: center; gap: .9rem; }
+.garita .centinela { width: clamp(104px, 11vw, 148px); margin-bottom: -7px; }
+.garita .dicho { max-width: 17rem; text-align: center; }
+.garita .dicho::before { left: 50%; top: auto; bottom: -7px; margin: 0 0 0 -6px; transform: rotate(-45deg); }
+
+.tablero { position: relative; padding: 1.5rem clamp(1.4rem, 3vw, 2.4rem) 1.1rem; border: 1px solid #0c1219; border-radius: 10px; color: #f6f1e6;
+  --suave: #c9c2b3; --linea: rgba(246, 241, 230, .2); --azul: #9cc4ff; --tinta: #f6f1e6;
+  background: url("imagenes/tornillo.svg") 10px 10px / 16px no-repeat, url("imagenes/tornillo.svg") right 10px top 10px / 16px no-repeat,
+    url("imagenes/tornillo.svg") left 10px bottom 10px / 16px no-repeat, url("imagenes/tornillo.svg") right 10px bottom 10px / 16px no-repeat,
+    url("imagenes/papel-noche.svg") 0 0 / 240px 240px, linear-gradient(168deg, #30445b 0, #1f2d3c 34%, #141e29 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .24) inset, 0 -3px 0 rgba(0, 0, 0, .34) inset, 0 0 0 1px rgba(255, 255, 255, .06) inset, 0 3px 5px -2px rgba(22, 32, 43, .5), 0 30px 44px -28px rgba(22, 32, 43, .85); }
+.tablero h2 { padding-bottom: .75rem; }
+.mando .fila { display: flex; align-items: center; justify-content: space-between; gap: 1.1rem; padding: .85rem 0; border-top: 1px dashed var(--linea); cursor: pointer; }
+.mando .fila > span { display: grid; gap: .15rem; min-width: 0; }
+.mando .fila strong { font-weight: 650; }
+.mando .fila small { font-size: .9375rem; line-height: 1.45; color: var(--suave); }
+.mando .fila .pide { font-size: .8125rem; font-weight: 600; color: #f0d68a; }
+.mando .fila:has(input:disabled) { cursor: not-allowed; }
+.mando .fila:has(input:disabled) > span { opacity: .6; }
+.tablero .general strong { font-size: 1.25rem; }
+.tablero .general .interruptor { width: 64px; height: 36px; border-radius: 18px; }
+.tablero .general .interruptor::after { width: 28px; height: 28px; }
+.tablero .general .interruptor:checked::after { transform: translateX(28px); }
+.tablero .mandos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3.5rem); }
+.tablero .mandos .fila { align-items: start; }
+.tablero .interruptor { border-color: rgba(246, 241, 230, .5); }
+.tablero .interruptor:hover:not(:disabled) { border-color: #f6f1e6; }
+.tablero .interruptor:checked { border-color: #3cb377; }
+.tablero details { border-top: 1px dashed var(--linea); }
+.tablero summary { display: inline-flex; align-items: center; min-height: 48px; color: var(--azul); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.tablero details p { max-width: 46rem; padding-bottom: .9rem; color: var(--suave); }
+
+.mando main { display: grid; gap: clamp(1.5rem, 3.4vw, 2.75rem); }
+.hojas { columns: 2; column-gap: clamp(1.25rem, 2.6vw, 2rem); }
+.hojas .hoja { break-inside: avoid; margin-bottom: clamp(1.25rem, 2.6vw, 2rem); padding: 0 1.4rem 1.2rem; }
+.hojas .franja { margin: 0 -1.4rem 1.1rem; }
+.hojas h2 { font-size: 1.5rem; padding-bottom: .6rem; }
+.hojas h3 { padding-top: .8rem; border-top: 1px dashed var(--linea); }
+.hojas > .hoja > p { padding-bottom: .5rem; }
+.listado { max-height: 19rem; overflow: auto; overscroll-behavior: contain; }
+.listado ul { list-style: none; margin: 0; padding: 0; }
+.listado li { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 44px; border-top: 1px dashed var(--linea); }
+.listado li > span { min-width: 0; }
+.listado .cuantos { color: var(--suave); }
+.listado .vacio { padding: .6rem 0; color: var(--suave); }
+.listado .enlace { flex: none; font-size: .9375rem; }
+.alta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .6rem; align-items: center; padding: .2rem 0 .8rem; }
+.alta label { grid-column: 1 / -1; font-weight: 600; }
+.alta input { min-height: 44px; min-width: 0; padding: .4rem .7rem; border: 1.5px solid var(--suave); border-radius: 5px; background: var(--papel-alto); color: var(--tinta); font-size: 1rem; box-shadow: var(--hundido); }
+.alta input::placeholder { color: var(--suave); opacity: .75; }
+.alta input[aria-invalid="true"] { border-color: var(--rojo); }
+.alta .mal { grid-column: 1 / -1; color: var(--rojo-letra); font-weight: 600; }
+.alta .mal:empty { display: none; }
+.hojas table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.hojas th { text-align: left; font-weight: 650; padding: .4rem .6rem .4rem 0; }
+.hojas td { padding: .45rem .6rem .45rem 0; border-top: 1px dashed var(--linea); }
+.hojas .cifra { text-align: right; font-variant-numeric: tabular-nums; }
+.hojas .cifra + * { padding-left: .6rem; }
+.hojas td:last-child { font-size: .8125rem; }
+.hojas .ojo { font-weight: 650; color: var(--rojo-letra); }
+.version { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-top: .5rem; }
+.mando input:focus-visible + label { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .hojas { columns: 1; }
+  .tablero .mandos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .mando .portada { grid-template-columns: minmax(0, 1fr); }
+  .garita { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; }
+  .garita .centinela { grid-row: 1; width: 78px; }
+  .garita .dicho { text-align: left; }
+  .garita .dicho::before { left: -6px; top: 50%; bottom: auto; margin: -6px 0 0; transform: rotate(45deg); }
+}

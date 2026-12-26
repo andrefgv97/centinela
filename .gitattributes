@@ -1,0 +1,3 @@
+# Los archivos se guardan tal cual, también en Windows: las listas y las reglas
+# llevan huella y cambiar un salto de línea la rompe.
+* -text

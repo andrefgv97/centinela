@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-12-26",
+ "listas": {
+  "easylist.txt": {
+   "titulo": "EasyList",
+   "repositorio": "easylist/easylist",
+   "revision": "a1cb67354c58a0e9501c1ba2dc6ea2d5c1bcaefe",
+   "licencia": "GPLv3 o CC BY-SA 3.0",
+   "reglas": 85589,
+   "sha256": "d7e42ea99f297e46aa8e95a3635ed7404c4a00d35216deee7cf197e1945ac7f2"
+  },
+  "easyprivacy.txt": {
+   "titulo": "EasyPrivacy",
+   "repositorio": "easylist/easylist",
+   "revision": "a1cb67354c58a0e9501c1ba2dc6ea2d5c1bcaefe",
+   "licencia": "GPLv3 o CC BY-SA 3.0",
+   "reglas": 57225,
+   "sha256": "733efab1fda6dcf6de0fc21ac932748caec02dfec90560bca84199ec97aaaeaa"
+  },
+  "easylist-cookies.txt": {
+   "titulo": "EasyList Cookie List",
+   "repositorio": "easylist/easylist",
+   "revision": "a1cb67354c58a0e9501c1ba2dc6ea2d5c1bcaefe",
+   "licencia": "GPLv3 o CC BY-SA 3.0",
+   "reglas": 25491,
+   "sha256": "14ba74cf2ad65eff62f80c5141db07bc4fbcf3be15037b84455a545b04a803d0"
+  },
+  "easylist-es.txt": {
+   "titulo": "EasyList Spanish",
+   "repositorio": "easylist/easylistspanish",
+   "revision": "d8473abb445f8768de3fe080c16f90aa3f3190f6",
+   "licencia": "GPLv3 o CC BY-SA 3.0",
+   "reglas": 2658,
+   "sha256": "b65d4dde7d0a7377d1ff6450d70a08a6cff24d1ebe4399957438cf5f45fdca5f"
+  },
+  "adguard-es-pt.txt": {
+   "titulo": "AdGuard Spanish/Portuguese filter",
+   "repositorio": "AdguardTeam/FiltersRegistry",
+   "revision": "8b5838e9d5d78db5e28435d46063d7c96f65a160",
+   "licencia": "GPLv3",
+   "reglas": 6135,
+   "sha256": "b9f2625506e46918db70f93040739eea24879b59b0fd46a33c58292c5d125e03"
+  },
+  "ublock-peligrosos.txt": {
+   "titulo": "uBlock filters – Badware risks",
+   "repositorio": "uBlockOrigin/uAssets",
+   "revision": "c8abbc6b4c1ea5b5e381ef59dd9777b4da5731b3",
+   "licencia": "GPLv3",
+   "reglas": 4750,
+   "sha256": "3d281de8323e52cf33f8cbdba54af6fcd550b4256155a8922af4e074716c36c3"
+  }
+ }
+}

@@ -125,7 +125,7 @@
     if (!dialogo) origen = document.activeElement;
     dialogo?.remove();
     const opcion = (valor, texto, actual) => h("option", { value: valor, selected: valor === actual, text: texto });
-    const porciento = (v) => new Intl.NumberFormat(L.idioma, { style: "percent" }).format(v);
+    const porciento = (v) => new Intl.NumberFormat(L.region, { style: "percent" }).format(v);
     const idioma = h("select", { id: "aj-idioma", name: "idioma", onchange: (e) => { guardar({ idioma: e.target.value }); abrirAjustes(); document.getElementById("aj-idioma")?.focus(); } },
       opcion("auto", L.t("ajustes.idiomaAuto"), estado.idioma), opcion("es", "Español", estado.idioma), opcion("en", "English", estado.idioma));
     const tema = h("select", { id: "aj-tema", name: "tema", onchange: (e) => guardar({ tema: e.target.value }) },
