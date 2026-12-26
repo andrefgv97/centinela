@@ -45,7 +45,7 @@ async function pintar() {
 
   $("estado").textContent = !activo ? L.t("panel.bloqueoNo")
     : !hecho || pausa ? L.t("panel.bloqueoSi")
-      : L.t(hecho.bloqueadas === 0 ? "panel.bloqueo0" : hecho.bloqueadas === 1 ? "panel.bloqueo1" : "panel.bloqueoN", { n: hecho.bloqueadas.toLocaleString(L.idioma) });
+      : L.t(hecho.bloqueadas === 0 ? "panel.bloqueo0" : hecho.bloqueadas === 1 ? "panel.bloqueo1" : "panel.bloqueoN", { n: hecho.bloqueadas.toLocaleString(L.region) });
   $("sitio").textContent = !dominio ? L.t("panel.pausaNo") : cerrada ? L.t("panel.pausaEntrar", { sitio: dominio }) : dominio;
   $("sitio").classList.toggle("maquina", !!dominio && !cerrada);
   $("pausa").disabled = !dominio || !activo;
@@ -53,7 +53,7 @@ async function pintar() {
   $("elegir").disabled = !dominio || !activo || !!pausa || !!cerrada;
   pintarOcultos(activo && dominio ? cuantosOcultos(ocultos[dominio]) : 0, dominio);
   pintarConfiables(pref.confiables.length);
-  $("nota").textContent = L.t("panel.nota", { fecha: new Date(LISTAS.fecha + "T12:00").toLocaleDateString(L.idioma, { day: "numeric", month: "short", year: "numeric" }) });
+  $("nota").textContent = L.t("panel.nota", { fecha: new Date(LISTAS.fecha + "T12:00").toLocaleDateString(L.region, { day: "numeric", month: "short", year: "numeric" }) });
 
   // La pausa es del bloqueo en este sitio: con el bloqueo apagado no cuenta.
   const deGuardia = activo || estado.correo, enPausaAqui = activo && !!pausa;

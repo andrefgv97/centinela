@@ -1313,6 +1313,9 @@
     }
     return Object.freeze({
       idioma: T.idioma,
+      // Para fechas y cifras, que cambian de un país a otro: 2,658 en México y
+      // 2658 en España. Sale de los idiomas del navegador.
+      region: (globalThis.navigator?.languages || []).find((x) => x.toLowerCase().split("-")[0] === T.idioma) || T.idioma,
       nombre: T.nombre,
       par: T.par,
       t,

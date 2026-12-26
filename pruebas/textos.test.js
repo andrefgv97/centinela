@@ -55,6 +55,17 @@ test("español e inglés tienen las mismas claves y ningún texto vacío", () =>
   assert.deepEqual([...X.IDIOMAS], ["es", "en"]);
 });
 
+test("las cifras y las fechas van como en el país del navegador", () => {
+  const antes = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  const region = (idioma, ...languages) => { Object.defineProperty(globalThis, "navigator", { value: { languages }, configurable: true }); return X.crear(idioma).region; };
+  try {
+    assert.equal(region("es", "es-MX", "es", "en"), "es-MX");
+    assert.equal(region("es", "en-US", "es-419"), "es-419", "aunque el español no sea el primero");
+    assert.equal(region("en", "es-MX", "es"), "en", "si lo pones en inglés, no mezcla");
+    assert.equal(region("es"), "es");
+  } finally { Object.defineProperty(globalThis, "navigator", antes); }
+});
+
 test("el idioma automático es español solo si el navegador está en español", () => {
   assert.equal(X.resolver("auto", "es-MX"), "es");
   assert.equal(X.resolver("auto", "es"), "es");

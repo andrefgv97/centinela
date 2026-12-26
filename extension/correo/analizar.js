@@ -37,8 +37,8 @@
   // ------------------------------------------------------------- piezas
   const mayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function tamano(n) {
-    const num = (v) => new Intl.NumberFormat(L.idioma, { maximumFractionDigits: 1 }).format(v);
-    const bytes = L.t("archivo.bytes", { n: new Intl.NumberFormat(L.idioma).format(n) });
+    const num = (v) => new Intl.NumberFormat(L.region, { maximumFractionDigits: 1 }).format(v);
+    const bytes = L.t("archivo.bytes", { n: new Intl.NumberFormat(L.region).format(n) });
     if (n < 1024) return bytes;
     return n < 1048576 ? `${num(n / 1024)}\u00a0KB (${bytes})` : `${num(n / 1048576)}\u00a0MB (${bytes})`;
   }
@@ -89,8 +89,8 @@
 
   function pintar(nuevo) {
     $("modulo").textContent = L.nombre;
-    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.idioma),
-      fecha: new Date(F.fecha).toLocaleDateString(L.idioma, { dateStyle: "medium", timeZone: "UTC" }) }) : L.t("av.error");
+    $("base-av").textContent = F ? L.t("av.base", { n: F.total.toLocaleString(L.region),
+      fecha: new Date(F.fecha).toLocaleDateString(L.region, { dateStyle: "medium", timeZone: "UTC" }) }) : L.t("av.error");
     pintarMotor();
     $("elegir").textContent = L.t(ultimo ? "archivo.otro" : "archivo.elegir");
     zona.classList.toggle("compacta", !!ultimo);
@@ -208,7 +208,7 @@
     const datos = [];
     if (version) datos.push("ClamAV " + version);
     if (firmas) datos.push(L.t("av.gestion.base", { n: firmas }));
-    if (fecha) datos.push(new Intl.DateTimeFormat(L.idioma, { dateStyle: "medium", timeStyle: "short" }).format(fecha * 1000));
+    if (fecha) datos.push(new Intl.DateTimeFormat(L.region, { dateStyle: "medium", timeStyle: "short" }).format(fecha * 1000));
     const meta = $("motor-datos");
     if (meta.textContent !== datos.join(" · ")) meta.textContent = datos.join(" · ");
     meta.hidden = !datos.length;

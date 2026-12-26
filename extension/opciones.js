@@ -69,9 +69,9 @@ async function pintar() {
 
   const fecha = new Date(LISTAS.fecha + "T12:00"), dias = Math.floor((Date.now() - fecha) / 864e5);
   $("edad").textContent = L.t(dias > DIAS_VIEJAS ? "mando.listasViejas" : "mando.listasHoy",
-    { n: dias, fecha: fecha.toLocaleDateString(L.idioma, { day: "numeric", month: "long", year: "numeric" }) });
+    { n: dias, fecha: fecha.toLocaleDateString(L.region, { day: "numeric", month: "long", year: "numeric" }) });
   $("edad").classList.toggle("ojo", dias > DIAS_VIEJAS);
-  $("listas").replaceChildren(...LISTAS.listas.map((l) => h("tr", {}, h("td", { text: l.titulo }), h("td", { class: "cifra", text: l.reglas.toLocaleString(L.idioma) }), h("td", { class: "maquina", text: l.revision }))));
+  $("listas").replaceChildren(...LISTAS.listas.map((l) => h("tr", {}, h("td", { text: l.titulo }), h("td", { class: "cifra", text: l.reglas.toLocaleString(L.region, { useGrouping: "always" }) }), h("td", { class: "maquina", text: l.revision }))));
   $("version").textContent = L.t("mando.version", { v: globalThis.chrome?.runtime?.getManifest?.().version || "" });
 }
 
