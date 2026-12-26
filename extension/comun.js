@@ -42,6 +42,11 @@ const PERMISOS = { youtube: ORIGENES_YT, correo: ORIGENES_CORREO, ...Object.from
 const deSitio = (dominio) => (/^[\d.]+$/.test(dominio) ? [`*://${dominio}/*`] : [`*://${dominio}/*`, `*://*.${dominio}/*`]);
 const leer = async (clave) => (await almacen.get(clave))[clave];
 
+// Una cosa cada vez, la pidan la ventana del icono, el puesto de mando o el
+// fondo: así la última lee lo último que elegiste, y eso es lo que queda.
+const enTurno = (tarea) => navigator.locks.request("centinela", tarea);
+const guardar = (cambios) => enTurno(() => almacen.set(cambios));
+
 // --- Permisos ---
 // Las dos funciones que piden deben llamarse directamente desde el clic: Chrome
 // exige un gesto tuyo. En algunos sistemas la ventana del icono se cierra al
@@ -67,7 +72,7 @@ export async function cumplirEncargo() {
   if (!(await chrome.permissions.contains(sitio ? { origins: deSitio(e.dominio) } : PERMISOS[e.modulo]))) return null;
   await almacen.remove("encender");
   if (sitio) return e.tabId;
-  await almacen.set({ [e.modulo]: true });
+  await guardar({ [e.modulo]: true });
   return null;
 }
 
@@ -104,14 +109,14 @@ export async function devolverPermisos() {
 export const bloqueoActivo = async () => (await leer("bloqueo")) !== false;
 
 export async function activarBloqueo(activar) {
-  await almacen.set({ bloqueo: !!activar });
+  await guardar({ bloqueo: !!activar });
   await sincronizar();
 }
 
 export const proteccionActiva = async (nombre) => (await leer(nombre)) !== false;
 export async function activarProteccion(nombre, activar) {
   if (!PROTECCIONES.includes(nombre)) return;
-  await almacen.set({ [nombre]: !!activar });
+  await guardar({ [nombre]: !!activar });
   await sincronizar();
 }
 
@@ -126,25 +131,29 @@ export async function sitiosEnPausa() {
 export const enPausa = (dominio, sitios) => sitios.find((s) => dominio === s.dominio || dominio.endsWith("." + s.dominio)) || null;
 
 export async function pausarSitios(dominios) {
-  const actuales = await sitiosEnPausa();
-  let id = actuales.reduce((m, s) => Math.max(m, s.id), 0);
-  const nuevos = dominios.filter((d) => !actuales.some((s) => s.dominio === d));
-  if (nuevos.length) {
-    await reglas.updateDynamicRules({
-      addRules: nuevos.map((dominio) => ({
-        id: ++id,
-        priority: PRIORIDAD_PAUSA,
-        action: { type: "allowAllRequests" },
-        condition: { requestDomains: [dominio], resourceTypes: ["main_frame", "sub_frame"] }
-      }))
-    });
-  }
+  await enTurno(async () => {
+    const actuales = await sitiosEnPausa();
+    let id = actuales.reduce((m, s) => Math.max(m, s.id), 0);
+    const nuevos = dominios.filter((d) => !actuales.some((s) => s.dominio === d));
+    if (nuevos.length) {
+      await reglas.updateDynamicRules({
+        addRules: nuevos.map((dominio) => ({
+          id: ++id,
+          priority: PRIORIDAD_PAUSA,
+          action: { type: "allowAllRequests" },
+          condition: { requestDomains: [dominio], resourceTypes: ["main_frame", "sub_frame"] }
+        }))
+      });
+    }
+  });
   await sincronizar();
 }
 export async function pausarSitio(dominio, pausar) {
   if (pausar) return pausarSitios([dominio]);
-  const existentes = (await sitiosEnPausa()).filter((s) => s.dominio === dominio).map((s) => s.id);
-  if (existentes.length) await reglas.updateDynamicRules({ removeRuleIds: existentes });
+  await enTurno(async () => {
+    const existentes = (await sitiosEnPausa()).filter((s) => s.dominio === dominio).map((s) => s.id);
+    if (existentes.length) await reglas.updateDynamicRules({ removeRuleIds: existentes });
+  });
   await sincronizar();
 }
 
@@ -170,7 +179,7 @@ export const moduloActivo = async (nombre) => (await leer(nombre)) === true && (
 
 export async function guardarModulo(nombre, activo) {
   if (!EN_TODAS.includes(nombre)) return;
-  await almacen.set({ [nombre]: !!activo });
+  await guardar({ [nombre]: !!activo });
   if (!activo) await devolverPermisos();
   await sincronizar();
 }
@@ -180,7 +189,7 @@ export async function youtubeActivo() {
   return (await leer("youtube")) === true && (await chrome.permissions.contains(ORIGENES_YT));
 }
 export async function guardarYoutube(activo) {
-  await almacen.set({ youtube: !!activo });
+  await guardar({ youtube: !!activo });
   if (!activo) await devolverPermisos();
   await sincronizar();
 }
@@ -191,7 +200,7 @@ export async function correoActivo() {
   return (await leer("correo")) === true && (await chrome.permissions.contains(ORIGENES_CORREO));
 }
 export async function guardarCorreo(activo) {
-  await almacen.set({ correo: !!activo });
+  await guardar({ correo: !!activo });
   if (!activo) await devolverPermisos();
   await sincronizar();
 }
@@ -240,12 +249,12 @@ export const elegirEn = (tabId) => chrome.scripting.executeScript({ target: { ta
 
 // Al actualizar desde la 1.5.0 o anterior: «Ocultar huecos» era solo tener el
 // permiso para todas las webs, y el bloqueo, solo tener encendidas sus reglas.
-export async function migrar() {
+export const migrar = () => enTurno(async () => {
   const v = await almacen.get(["ocultar", "bloqueo"]), nuevo = {};
   if (v.ocultar === undefined) nuevo.ocultar = await permisoTotal();
   if (v.bloqueo === undefined) nuevo.bloqueo = true;
   if (Object.keys(nuevo).length) await almacen.set(nuevo);
-}
+});
 
 // Los scripts de contenido que tocan según el estado actual. Los sitios en
 // pausa quedan excluidos de todo.
@@ -293,7 +302,7 @@ async function scriptsQueTocan(activo, encendidos) {
 }
 
 // Pone al día las reglas y los scripts de contenido según el estado actual.
-export async function sincronizar() {
+export const sincronizar = () => enTurno(async () => {
   const activo = await bloqueoActivo();
   const encendidos = { youtube: activo && (await youtubeActivo()) };
   for (const m of EN_TODAS) encendidos[m] = activo && (await moduloActivo(m));
@@ -306,17 +315,14 @@ export async function sincronizar() {
   const disableRulesetIds = [...CONJUNTOS, ...PROTECCIONES, ...OPCIONALES].filter((c) => hay.includes(c) && !quiero.has(c));
   if (enableRulesetIds.length || disableRulesetIds.length) await reglas.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
 
-  const scripts = await scriptsQueTocan(activo, encendidos);
-  // Varios intentos por si el panel y el fondo sincronizan a la vez.
-  for (let intento = 0; intento < 3; intento++) {
-    try {
-      const ids = (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id);
-      if (ids.length) await chrome.scripting.unregisterContentScripts({ ids });
-      if (scripts.length) await chrome.scripting.registerContentScripts(scripts);
-      return;
-    } catch (e) {
-      if (intento === 2) throw e;
-      await new Promise((r) => setTimeout(r, 40 * (intento + 1)));
-    }
-  }
-}
+  // Los scripts que siguen se cambian sin quitarlos: por aquí se pasa también
+  // al abrir el navegador, con las pestañas cargando, y quitarlos un instante
+  // dejaría a alguna con sus anuncios.
+  const scripts = await scriptsQueTocan(activo, encendidos), { scripting } = chrome;
+  const puestos = new Set((await scripting.getRegisteredContentScripts()).map((s) => s.id));
+  const sobran = [...puestos].filter((id) => !scripts.some((s) => s.id === id));
+  const siguen = scripts.filter((s) => puestos.has(s.id)), nuevos = scripts.filter((s) => !puestos.has(s.id));
+  if (sobran.length) await scripting.unregisterContentScripts({ ids: sobran });
+  if (siguen.length) await scripting.updateContentScripts(siguen);
+  if (nuevos.length) await scripting.registerContentScripts(nuevos);
+});

@@ -6,7 +6,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 // Lo justo de Chrome: almacén, reglas dinámicas, permisos y scripts registrados.
-const almacen = {}, dinamicas = [], pedidos = [];
+const almacen = {}, dinamicas = [], pedidos = [], registrados = new Map();
+const tiene = (id, si) => { if (registrados.has(id) !== si) throw new Error(`${id}: ${si ? "no está" : "ya está"} registrado`); };
 let concedidos = [], clic = true;
 const cubre = (ancho, o) => ancho === o || ancho === "<all_urls>" || (ancho.startsWith("*://*.") && ("." + o.replace(/^\*:\/\/(\*\.)?/, "")).endsWith(ancho.slice(5)));
 globalThis.chrome = {
@@ -20,7 +21,12 @@ globalThis.chrome = {
     updateDynamicRules: async ({ addRules = [], removeRuleIds = [] }) => { for (const id of removeRuleIds) dinamicas.splice(dinamicas.findIndex((r) => r.id === id), 1); dinamicas.push(...addRules); },
     getEnabledRulesets: async () => [], updateEnabledRulesets: async () => {},
   },
-  scripting: { getRegisteredContentScripts: async () => [], unregisterContentScripts: async () => {}, registerContentScripts: async () => {} },
+  scripting: {
+    getRegisteredContentScripts: async () => [...registrados.values()],
+    unregisterContentScripts: async ({ ids }) => { for (const id of ids) { tiene(id, true); registrados.delete(id); } },
+    updateContentScripts: async (lista) => { for (const s of lista) { tiene(s.id, true); registrados.set(s.id, { ...registrados.get(s.id), ...s }); } },
+    registerContentScripts: async (lista) => { for (const s of lista) { tiene(s.id, false); registrados.set(s.id, s); } },
+  },
   permissions: {
     contains: async ({ origins }) => origins.every((o) => concedidos.some((c) => cubre(c, o))),
     getAll: async () => ({ origins: [...concedidos] }),
@@ -30,10 +36,12 @@ globalThis.chrome = {
   },
   runtime: { getManifest: () => ({ version: "1.6.0" }) },
 };
-Object.defineProperty(globalThis, "navigator", { value: { get userActivation() { return { isActive: clic }; } }, configurable: true });
+let turno = Promise.resolve();
+const locks = { request: (_, tarea) => (turno = turno.then(() => tarea(), () => tarea())) };   // Node 22 no los trae
+Object.defineProperty(globalThis, "navigator", { value: { locks, get userActivation() { return { isActive: clic }; } }, configurable: true });
 const comun = import("../extension/comun.js"), copia = import("../extension/copia.js");
 const YT = ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.youtubekids.com/*"];
-const limpiar = (v = {}, permisos = []) => { for (const k of Object.keys(almacen)) delete almacen[k]; Object.assign(almacen, v); dinamicas.length = 0; pedidos.length = 0; concedidos = permisos; clic = true; };
+const limpiar = (v = {}, permisos = []) => { for (const k of Object.keys(almacen)) delete almacen[k]; Object.assign(almacen, v); registrados.clear(); dinamicas.length = 0; pedidos.length = 0; concedidos = permisos; clic = true; };
 
 test("de lo oculto a mano solo se guarda lo que tiene forma de selector", async () => {
   const { depurarOcultos, cuantosOcultos, selectorSano } = await comun;
@@ -124,4 +132,37 @@ test("lo que pediste se cumple cuando llega el permiso, una vez y si es reciente
   limpiar({ encender: { modulo: "bloqueo", hora: Date.now() } }, ["<all_urls>"]);
   await cumplirEncargo();
   assert.equal(almacen.bloqueo, undefined);
+});
+
+test("cambios a la vez: queda lo último que elegiste y no se pierde ninguno", async () => {
+  const { migrar, sincronizar, guardarModulo, guardarYoutube, pausarSitio, sitiosEnPausa } = await comun;
+  // Mientras el fondo arranca, tú ya estás tocando los interruptores.
+  limpiar({ cookies: true }, ["<all_urls>"]);
+  await Promise.all([migrar(), sincronizar(), guardarModulo("ocultar", false), guardarYoutube(true)]);
+  assert.equal(almacen.ocultar, false, "la mudanza desde la 1.5.0 no pisa lo que acabas de elegir");
+  const COOKIES = ["cookies-genericos", "cookies-sensibles", "ocultar-sitios", "youtube"];
+  assert.deepEqual([...registrados.keys()].sort(), COOKIES);
+
+  await Promise.all([guardarModulo("ocultar", true), guardarModulo("ocultar", false), guardarModulo("ocultar", true), sincronizar(), guardarModulo("ocultar", false)]);
+  assert.deepEqual([...registrados.keys()].sort(), COOKIES);
+  assert.ok(!registrados.get("ocultar-sitios").js.includes("ocultar/sitios.js"));
+
+  await Promise.all(["a.com", "b.com", "a.com", "c.com"].map((d) => pausarSitio(d, true)));
+  assert.deepEqual((await sitiosEnPausa()).map((s) => [s.id, s.dominio]), [[1, "a.com"], [2, "b.com"], [3, "c.com"]]);
+  assert.ok(registrados.get("youtube").excludeMatches.includes("*://c.com/*"));
+});
+
+test("un script que sigue haciendo falta no se quita ni un momento", async () => {
+  const { sincronizar, guardarModulo } = await comun;
+  limpiar({ ocultar: true, youtube: true }, ["<all_urls>"]);
+  await sincronizar();
+  const quitados = [], quitar = chrome.scripting.unregisterContentScripts;
+  chrome.scripting.unregisterContentScripts = async (que) => { quitados.push(...que.ids); return quitar(que); };
+  try {
+    await sincronizar();   // lo que hace Centinela cada vez que abres el navegador
+    await guardarModulo("cookies", true);
+    assert.deepEqual(quitados, []);
+    await guardarModulo("cookies", false);
+    assert.deepEqual(quitados.sort(), ["cookies-genericos", "cookies-sensibles"]);
+  } finally { chrome.scripting.unregisterContentScripts = quitar; }
 });

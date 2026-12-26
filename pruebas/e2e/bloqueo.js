@@ -224,6 +224,18 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
       comprobar(await registrados() === "ocultar-genericos,ocultar-sensibles,ocultar-sitios", "al encenderlo vuelve todo como estaba");
     }
 
+    // -------------------------------------------- cambiar de idea deprisa
+    {
+      const deprisa = (f, ...veces) => panel.evaluate(async ([f, veces]) => { const m = await import("./comun.js"); await Promise.all(veces.map((args) => m[f](...args))); }, [f, veces]);
+      await deprisa("guardarModulo", ["ocultar", false], ["ocultar", true], ["cookies", true], ["ocultar", false]);
+      comprobar(await registrados() === "cookies-genericos,cookies-sensibles,ocultar-sitios", "si cambias varias cosas sin esperar, queda lo último que elegiste");
+      await deprisa("guardarModulo", ["cookies", false], ["ocultar", true]);
+      await deprisa("pausarSitio", ["uno.test", true], ["dos.test", true], ["uno.test", true], ["tres.test", true]);
+      comprobar((await comun("sitiosEnPausa")).map((s) => s.dominio).sort().join() === "dos.test,tres.test,uno.test", "y ningún sitio que pauses se pierde");
+      await deprisa("pausarSitio", ["uno.test", false], ["dos.test", false], ["tres.test", false]);
+      comprobar((await comun("sitiosEnPausa")).length === 0 && await registrados() === "ocultar-genericos,ocultar-sensibles,ocultar-sitios", "ni sigue en pausa el que quites");
+    }
+
     // ------------------------------------------------- enlaces sin rastreo
     {
       const limpio = async (de, a, texto) => {

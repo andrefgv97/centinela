@@ -24,6 +24,7 @@ Bloquea más, molesta menos y se deja ajustar. Sigue sin telemetría y sin conec
 - Al aceptar el permiso de Chrome, YouTube y Correo seguro podían quedarse apagados y había que encenderlos dos veces.
 - El instalador con antivirus se negaba a pasar de una versión a otra.
 - Al apagar un módulo, Centinela devuelve los permisos que ya no usa nada, sin tocar los que siguen haciendo falta.
+- Si cambiabas varias opciones deprisa, o mientras el navegador arrancaba, alguna podía quedarse como estaba antes. Ahora queda siempre lo último que elegiste.
 - La pista que enseña adónde lleva un enlace dudoso desaparecía a veces al volver a leer el correo.
 
 ## 1.5.0
