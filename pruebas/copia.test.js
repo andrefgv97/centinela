@@ -4,6 +4,8 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const path = require("node:path");
+const { readFileSync } = require("node:fs");
 
 // Lo justo de Chrome: almacén, reglas dinámicas, permisos y scripts registrados.
 const almacen = {}, memoria = {}, dinamicas = [], pedidos = [], registrados = new Map();
@@ -165,6 +167,36 @@ test("cambios a la vez: queda lo último que elegiste y no se pierde ninguno", a
   await Promise.all(["a.com", "b.com", "a.com", "c.com"].map((d) => pausarSitio(d, true)));
   assert.deepEqual((await sitiosEnPausa()).map((s) => [s.id, s.dominio]), [[1, "a.com"], [2, "b.com"], [3, "c.com"]]);
   assert.ok(registrados.get("youtube").excludeMatches.includes("*://c.com/*"));
+});
+
+test("a las pausas las acompañan dos reglas que miran quién pide cada cosa", async () => {
+  const { sincronizar, pausarSitio, pausarSitios } = await comun;
+  const acompanantes = () => dinamicas.filter((r) => r.action.type === "allow");
+  const pausa = (id, dominio) => ({ id, priority: 100, action: { type: "allowAllRequests" }, condition: { requestDomains: [dominio], resourceTypes: ["main_frame", "sub_frame"] } });
+  // Un sitio que venía en pausa de la 1.5.0, que no las tenía: basta con abrir el navegador.
+  limpiar();
+  dinamicas.push(pausa(1, "b.com"));
+  await sincronizar();
+  const [carga, ventanas] = acompanantes();
+  assert.deepEqual([carga.condition, ventanas.condition], [{ initiatorDomains: ["b.com"] }, { initiatorDomains: ["b.com"], resourceTypes: ["main_frame"] }]);
+
+  await pausarSitios(["c.com", "a.com"]);
+  assert.equal(acompanantes().length, 2);
+  for (const r of acompanantes()) assert.deepEqual(r.condition.initiatorDomains, ["a.com", "b.com", "c.com"]);
+  // Si no cambia nada, no se vuelven a escribir.
+  const antes = [...dinamicas];
+  await sincronizar();
+  await pausarSitio("a.com", true);
+  assert.ok(antes.length === dinamicas.length && antes.every((r, i) => r === dinamicas[i]));
+  for (const d of ["a.com", "b.com", "c.com"]) await pausarSitio(d, false);
+  assert.deepEqual(dinamicas, []);
+
+  // Las ventanas que abre un sitio en pausa: las de publicidad, sí; las peligrosas, no.
+  const prioridades = (nombre) => JSON.parse(readFileSync(path.join(__dirname, "..", "extension", "reglas", nombre + ".json"), "utf8")).map((r) => r.priority);
+  for (const n of ["anuncios", "rastreadores", "regionales", "emergentes", "cookies"]) assert.ok(Math.max(...prioridades(n)) < ventanas.priority, n);
+  assert.ok(ventanas.priority < Math.min(...prioridades("peligrosos")));
+  assert.ok(Math.max(...prioridades("peligrosos")) < Math.min(...prioridades("enlaces")), "y sus enlaces se siguen limpiando");
+  assert.ok(Math.max(...prioridades("peligrosos"), ...prioridades("enlaces")) < carga.priority);
 });
 
 test("un script que sigue haciendo falta no se quita ni un momento", async () => {

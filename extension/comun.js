@@ -26,6 +26,10 @@ export const EN_TODAS = ["ocultar", "cookies", "enlaces"];
 const OPCIONALES = ["youtube", "cookies", "enlaces"];
 
 const PRIORIDAD_PAUSA = 100;
+// Más que las ventanas emergentes y menos que las páginas peligrosas (PRIO_PELIGROSOS
+// en convertir.py): un sitio en pausa abre sus ventanas, pero no una de esas.
+const PRIORIDAD_VENTANAS = 10;
+const REGLAS_DE_LO_PEDIDO = 1 << 20;   // sus dos números, lejos de los de cada pausa
 export const MAX_OCULTOS_POR_SITIO = 60;
 const ORIGENES_TODOS = { origins: ["<all_urls>"] };
 const ORIGENES_YT = {
@@ -137,6 +141,21 @@ export async function sitiosEnPausa() {
 
 // ¿Está en pausa este sitio o alguno de los que lo contienen?
 export const enPausa = (dominio, sitios) => sitios.find((s) => dominio === s.dominio || dominio.endsWith("." + s.dominio)) || null;
+
+// La pausa vale desde que Chrome da la página por abierta, y en un equipo muy
+// cargado lo primero que pide la página puede adelantarse y bloquearse. Estas dos
+// reglas miran quién lo pide, así que no dependen de ese momento: una es para lo
+// que carga el sitio y la otra, para las ventanas que abre.
+async function acompanarPausas() {
+  const initiatorDomains = (await sitiosEnPausa()).map((s) => s.dominio).sort();
+  const puestas = (await reglas.getDynamicRules()).filter((r) => r.id >= REGLAS_DE_LO_PEDIDO);
+  const deben = initiatorDomains.length ? [
+    { id: REGLAS_DE_LO_PEDIDO, priority: PRIORIDAD_PAUSA, action: { type: "allow" }, condition: { initiatorDomains } },
+    { id: REGLAS_DE_LO_PEDIDO + 1, priority: PRIORIDAD_VENTANAS, action: { type: "allow" }, condition: { initiatorDomains, resourceTypes: ["main_frame"] } }
+  ] : [];
+  const alDia = puestas.length === deben.length && puestas.every((r) => [...r.condition.initiatorDomains].sort().join() === initiatorDomains.join());
+  if (!alDia) await reglas.updateDynamicRules({ removeRuleIds: puestas.map((r) => r.id), addRules: deben });
+}
 
 export async function pausarSitios(dominios) {
   await enTurno(async () => {
@@ -309,6 +328,7 @@ export const sincronizar = () => enTurno(async () => {
   const enableRulesetIds = [...quiero].filter((c) => !hay.includes(c));
   const disableRulesetIds = [...CONJUNTOS, ...PROTECCIONES, ...OPCIONALES].filter((c) => hay.includes(c) && !quiero.has(c));
   if (enableRulesetIds.length || disableRulesetIds.length) await reglas.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
+  await acompanarPausas();
 
   // Los scripts que siguen se cambian sin quitarlos: por aquí se pasa también
   // al abrir el navegador, con las pestañas cargando, y quitarlos un instante

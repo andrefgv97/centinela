@@ -177,6 +177,11 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
       };
       comprobar(await abrirDesde(`window.open("http://emergente.test/oferta"), 0`) === "", "una ventana emergente de publicidad no llega a cargar");
       comprobar((await abrirDesde(`window.open("http://otro-blog.test/"), 0`)).includes("otro-blog.test"), "las demás ventanas que abre una web, sí");
+      await comun("pausarSitio", "mi-blog.com", true);
+      comprobar((await abrirDesde(`window.open("http://emergente.test/oferta"), 0`)).includes("emergente.test"), "a un sitio en pausa no se le corta ninguna ventana");
+      comprobar(await abrirDesde(`window.open("http://peligrosa.test/"), 0`) === "", "salvo que sea una página peligrosa");
+      await comun("pausarSitio", "mi-blog.com", false);
+      comprobar(await abrirDesde(`window.open("http://emergente.test/oferta"), 0`) === "", "y al quitarle la pausa, se le vuelven a cortar");
       await p.close();
       for (const [url, esperado, texto] of [
         ["http://emergente.test/", "abre", "escribiendo tú esa dirección, se abre"],
@@ -212,6 +217,9 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
       await comun("pausarSitio", "blog.test", true);
       await (await revisar("http://blog.test/", "", "ni en otro que pauses después")).close();
       comprobar(llego("anuncios.test/a.png", n) && llego("rastreador.test", n), "ni se bloquea nada");
+      // Sin pestaña, Chrome no sabe de la pausa: es lo que pasa cuando una página se adelanta.
+      const decide = (initiator) => panel.evaluate(async (initiator) => (await chrome.declarativeNetRequest.testMatchOutcome({ url: "http://anuncios.test/a.png", type: "image", initiator })).matchedRules.map((r) => r.rulesetId).join(), initiator);
+      comprobar(await decide("http://blog.test") === "_dynamic" && await decide("http://otro-blog.test") === "anuncios", "tampoco si la página pide algo antes de que Chrome sepa que está en pausa");
       comprobar((await comun("sitiosEnPausa")).map((s) => s.dominio).sort().join() === "blog.test,propio.test", "los sitios en pausa se pueden listar");
       await comun("pausarSitio", "propio.test", false);
       await comun("pausarSitio", "blog.test", false);

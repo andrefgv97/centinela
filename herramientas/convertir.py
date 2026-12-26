@@ -72,6 +72,9 @@ EXCEPCIONES_REVISADAS = {
 }
 
 PRIO_BLOQUEAR, PRIO_PERMITIR, PRIO_IMPORTANTE = 1, 2, 3
+# Lo que se suma a las páginas peligrosas. Un sitio en pausa puede abrir ventanas
+# de publicidad, pero no estas (ver PRIORIDAD_VENTANAS en extension/comun.js).
+PRIO_PELIGROSOS = 10
 # Los permisos se numeran aparte para poder contar solo lo bloqueado.
 ID_PERMITIR = 500000
 
@@ -793,6 +796,8 @@ def construir(salida, listas):
                     excepciones_fuera.append(f"[{conjunto}] @@{r['patron']}")
                     descartar("excepción global a dominio bloqueado")
                     continue
+                if conjunto == "peligrosos":
+                    d["priority"] += PRIO_PELIGROSOS
                 destino = conjunto if pagina is None or conjunto == "peligrosos" else "emergentes"
                 reglas[destino].append(d)
                 cuenta["red: página entera" if pagina else "red: permitir" if r["permitir"] else "red: bloquear"] += 1

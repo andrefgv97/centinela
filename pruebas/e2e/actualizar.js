@@ -39,7 +39,8 @@ async function encender(p, selector, clave) {
   await hasta(encendido);
   await v.cerrar();
 }
-const pausados = () => chrome.declarativeNetRequest.getDynamicRules().then((r) => r.map((x) => x.condition.requestDomains[0]));
+const pausados = () => chrome.declarativeNetRequest.getDynamicRules().then((r) => r.filter((x) => x.action.type === "allowAllRequests").map((x) => x.condition.requestDomains[0]));
+const acompanados = () => chrome.declarativeNetRequest.getDynamicRules().then((r) => r.filter((x) => x.action.type === "allow").map((x) => x.condition.initiatorDomains.join()));
 
 const CASOS = {
   async "con todo encendido"(p) {
@@ -64,7 +65,7 @@ const CASOS = {
     comprobar(igual(e.origenes, antes.origenes), "con los mismos permisos, sin que Chrome vuelva a preguntar");
     comprobar(["correo", "ocultar-genericos", "youtube"].every((s) => e.scripts.includes(s)) && !e.scripts.includes("cosmetico"), "y con sus scripts nuevos registrados");
     comprobar(["anuncios", "rastreadores", "regionales", "emergentes", "peligrosos", "youtube"].every((r) => e.reglas.includes(r)), "las listas nuevas quedan activas");
-    comprobar(igual(await p.fondo().evaluate(pausados), ["blog.com"]), "el sitio en pausa sigue en pausa");
+    comprobar(igual(await p.fondo().evaluate(pausados), ["blog.com"]) && igual(await p.fondo().evaluate(acompanados), ["blog.com", "blog.com"]), "el sitio en pausa sigue en pausa, con las reglas que la acompañan");
     comprobar(igual(await p.fondo().evaluate(() => chrome.storage.local.get(["correoConfiables", "correoLimpios", "ajustes"])), { ajustes: { fondo: false, opacidad: 90, tema: "noche" }, correoConfiables: ["ana@ejemplo.mx"], correoLimpios: false }), "los remitentes de confianza y los ajustes también");
     await espera(500);
     comprobar(p.ctx.pages().length === paginas, "y no se abre ninguna página: la bienvenida es solo para quien empieza");

@@ -246,7 +246,7 @@ Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden
 
 | Qué se prueba | Dónde | Comprobaciones |
 |---|---|---:|
-| Bloqueo, ocultación, avisos de cookies, enlaces y selector | Chrome 159 en Linux, Windows y Mac; Chrome 120 en Linux | 65 |
+| Bloqueo, ocultación, avisos de cookies, enlaces y selector | Chrome 159 en Linux, Windows y Mac; Chrome 120 en Linux | 69 |
 | YouTube | Las mismas | 15 |
 | Correo seguro, revisor, práctica y accesibilidad | Las mismas | 167 |
 | Ventana del icono y puesto de mando | Chrome 159 en Linux, Windows y Mac | 63 |
@@ -255,7 +255,7 @@ Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden
 | Paquetes con antivirus: instalar, vincular, hablar con el motor y desvincular | Linux, macOS 26 (Apple Silicon) y macOS 15 (Intel) | 11 y 7 |
 | Eso mismo, con las firmas oficiales de ClamAV de ese día (base 28222) | Los mismos | 15 y 11 |
 
-Además, 113 pruebas de código en Node (también en Windows y Mac), 27 en Python y 15 en Go. Chrome aceptó las 16.445 reglas de fábrica sin saltarse ninguna. Con las firmas oficiales, un archivo corriente pasó sin avisos y ClamAV reconoció la prueba EICAR, suelta y dentro de un ZIP metido en otro.
+Además, 115 pruebas de código en Node (también en Windows y Mac), 27 en Python y 15 en Go. Chrome aceptó las 16.445 reglas de fábrica sin saltarse ninguna. Con las firmas oficiales, un archivo corriente pasó sin avisos y ClamAV reconoció la prueba EICAR, suelta y dentro de un ZIP metido en otro.
 
 **Lo que no se ha probado:**
 

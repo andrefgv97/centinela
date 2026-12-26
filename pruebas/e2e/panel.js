@@ -63,7 +63,7 @@ async function puesto(permisos, opciones = {}) {
       let r;
       await hasta(async () => listo(r = await fondo.evaluate(async () => ({
         listas: (await chrome.declarativeNetRequest.getEnabledRulesets()).sort(),
-        pausas: (await chrome.declarativeNetRequest.getDynamicRules()).map((x) => x.condition.requestDomains?.[0]).sort(),
+        pausas: (await chrome.declarativeNetRequest.getDynamicRules()).filter((x) => x.action.type === "allowAllRequests").map((x) => x.condition.requestDomains[0]).sort(),
       }))));
       return r;
     },
