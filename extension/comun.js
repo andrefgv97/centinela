@@ -71,23 +71,32 @@ export async function cumplirEncargo() {
   return null;
 }
 
+// ¿Cabe un permiso en otro más ancho? Con las formas que se piden arriba.
+const dominioDe = (origen) => origen.replace(/^\*:\/\/(?:\*\.)?|\/\*$/g, "");
+const cubre = (ancho, origen) => ancho === origen || ancho === "<all_urls>" ||
+  (ancho.startsWith("*://*.") && ("." + dominioDe(origen)).endsWith("." + dominioDe(ancho)));
+
 // Devuelve a Chrome los permisos que ya no usa nada de lo que tienes encendido.
-// Lo que se apoyaba en el de todas las webs se queda antes con el suyo, más
-// estrecho: Chrome lo da sin preguntar porque ya estaba concedido.
+// Quitar uno se lleva también los más estrechos que caben en él: los que aún
+// hacen falta se vuelven a pedir, y Chrome los da sin preguntar porque ya
+// estaban concedidos. Para pedir hace falta un clic tuyo; donde no lo hay (en
+// el fondo), ese permiso se queda hasta la próxima.
 export async function devolverPermisos() {
   const v = await almacen.get([...EN_TODAS, "youtube", "correo", "ocultos"]);
-  const uso = new Set([
+  const uso = [
     ...(EN_TODAS.some((m) => v[m] === true) ? ORIGENES_TODOS.origins : []),
     ...(v.youtube === true ? ORIGENES_YT.origins : []),
     ...(v.correo === true ? ORIGENES_CORREO.origins : []),
     ...Object.keys(depurarOcultos(v.ocultos)).flatMap(deSitio)
-  ]);
+  ];
   const { origins: tengo = [] } = await chrome.permissions.getAll();
-  const sobran = tengo.filter((o) => !uso.has(o)), faltan = [...uso].filter((o) => !tengo.includes(o));
+  const siguen = uso.filter((o) => tengo.some((t) => cubre(t, o))), clic = globalThis.navigator?.userActivation?.isActive;
+  const sobran = tengo.filter((o) => !uso.includes(o) && (clic || !siguen.some((s) => cubre(o, s))));
   if (!sobran.length) return;
+  const perdidos = siguen.filter((o) => sobran.some((s) => cubre(s, o)));
   try {
-    if (faltan.length && await chrome.permissions.contains({ origins: faltan })) await chrome.permissions.request({ origins: faltan });
     await chrome.permissions.remove({ origins: sobran });
+    if (perdidos.length) await chrome.permissions.request({ origins: perdidos });
   } catch { /* se quedan como estaban */ }
 }
 
@@ -205,13 +214,15 @@ export async function quitarConfiable(direccion) {
 // --- Lo que ocultaste a mano ---
 // { sitio: [selector…] }, sin nada que no sea texto con forma de selector.
 export const DOMINIO = /^(?=.{1,253}$)(?:[a-z0-9_-]{1,63}\.)*[a-z0-9-]{1,63}$/;
-export const selectorSano = (s) => typeof s === "string" && s.length > 0 && s.length <= 1000 && !/[{}<\n\r]|\/\*/.test(s);
+export const selectorSano = (s) => typeof s === "string" && s.length > 0 && s.length <= 1000 && !/^\s*@|[{}<\n\r]|\/\*/.test(s);
+const MARCAS = ["@desplazar", "@colocar", "@pulsar"];   // ver SOLTAR en ocultar/poner.js
+export const cuantosOcultos = (lista) => (lista || []).filter((s) => !MARCAS.includes(s)).length;
 export function depurarOcultos(crudo) {
   const r = {};
   for (const [dominio, lista] of Object.entries(crudo && typeof crudo === "object" && !Array.isArray(crudo) ? crudo : {})) {
     if (!DOMINIO.test(dominio) || !Array.isArray(lista)) continue;
-    const sanos = [...new Set(lista.filter(selectorSano))].slice(-MAX_OCULTOS_POR_SITIO);
-    if (sanos.length) r[dominio] = sanos;
+    const sanos = [...new Set(lista.filter((s) => selectorSano(s) || MARCAS.includes(s)))].slice(-MAX_OCULTOS_POR_SITIO);
+    if (cuantosOcultos(sanos)) r[dominio] = sanos;
   }
   return r;
 }
@@ -225,7 +236,7 @@ export async function volverAMostrar(dominio) {
   await devolverPermisos();   // el de ese sitio era solo para esto
 }
 // Abre en una pestaña el selector de «Ocultar algo de esta página».
-export const elegirEn = (tabId) => chrome.scripting.executeScript({ target: { tabId }, files: ["textos.js", "dibujos.js", "ocultar/elegir.js"] });
+export const elegirEn = (tabId) => chrome.scripting.executeScript({ target: { tabId }, files: ["textos.js", "dibujos.js", "ocultar/poner.js", "ocultar/elegir.js"] });
 
 // Al actualizar desde la 1.5.0 o anterior: «Ocultar huecos» era solo tener el
 // permiso para todas las webs, y el bloqueo, solo tener encendidas sus reglas.

@@ -1,7 +1,7 @@
 // Puesto de mando: todas las opciones de Centinela en una página. Es también lo
 // primero que se ve al instalarla (con #bienvenida). No se conecta a nada.
 import {
-  sitiosEnPausa, pausarSitio, ocultosAMano, volverAMostrar, preferencias, quitarConfiable, DOMINIO
+  sitiosEnPausa, pausarSitio, ocultosAMano, cuantosOcultos, volverAMostrar, preferencias, quitarConfiable, DOMINIO
 } from "./comun.js";
 import { conectarMandos, pintarMandos } from "./mandos.js";
 import { hacerCopia, recuperarCopia } from "./copia.js";
@@ -63,8 +63,8 @@ async function pintar() {
     { texto: d, accion: L.t("mando.quitar"), rotulo: L.t("mando.quitarA", { sitio: d }), hacer: () => quitarConfiable(d) })));
   listado("pausas", L.t("mando.pausas0"), pausas.map((s) => s.dominio).sort().map((d) => (
     { texto: d, accion: L.t("mando.quitar"), rotulo: L.t("mando.quitarA", { sitio: d }), hacer: async () => { await pausarSitio(d, false); T.avisar(L.t("mando.despausado", { sitio: d })); } })));
-  listado("ocultos", L.t("mando.ocultos0"), Object.entries(ocultos).sort().map(([d, lista]) => (
-    { texto: d, nota: L.t(lista.length === 1 ? "mando.cosas1" : "mando.cosasN", { n: lista.length }), accion: L.t("panel.mostrar"), rotulo: L.t("mando.mostrarA", { sitio: d }),
+  listado("ocultos", L.t("mando.ocultos0"), Object.entries(ocultos).sort().map(([d, lista]) => [d, cuantosOcultos(lista)]).map(([d, n]) => (
+    { texto: d, nota: L.t(n === 1 ? "mando.cosas1" : "mando.cosasN", { n }), accion: L.t("panel.mostrar"), rotulo: L.t("mando.mostrarA", { sitio: d }),
       hacer: async () => { await volverAMostrar(d); T.avisar(L.t("mando.mostrado", { sitio: d })); } })));
 
   const fecha = new Date(LISTAS.fecha + "T12:00"), dias = Math.floor((Date.now() - fecha) / 864e5);

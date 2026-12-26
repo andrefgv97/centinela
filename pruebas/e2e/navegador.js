@@ -493,7 +493,7 @@ async function main() {
         const de = (attr) => (i.getAttribute(attr) || "").split(" ").map((x) => document.getElementById(x)?.textContent.trim() ?? "").join(" ");
         return { nombre: de("aria-labelledby"), detalle: de("aria-describedby") };
       }));
-      comprobar(nombres.length === 6 && nombres.every((n) => n.nombre.length > 0 && n.nombre.length <= 40 && n.detalle.length > 0), `Panel: cada interruptor tiene un nombre corto y su explicación aparte (${nombres.map((n) => n.nombre).join(" · ")})`);
+      comprobar(nombres.length === 7 && nombres.every((n) => n.nombre.length > 0 && n.nombre.length <= 40 && n.detalle.length > 0), `Panel: cada interruptor tiene un nombre corto y su explicación aparte (${nombres.map((n) => n.nombre).join(" · ")})`);
 
       // Vaciar la lista pregunta antes, y lo que queda a mano es no hacerlo.
       const enLista = () => sw.evaluate(async () => (await chrome.storage.local.get("correoConfiables")).correoConfiables.length);

@@ -2,7 +2,7 @@
 // tienes delante y lo que se puede cambiar en ella.
 import {
   sitiosEnPausa, enPausa, pausarSitio, parteDePagina, preferencias, vaciarConfiables,
-  ocultosAMano, volverAMostrar, permisoDeSitio, pedirSitio, elegirEn, DOMINIO
+  ocultosAMano, cuantosOcultos, volverAMostrar, pedirSitio, elegirEn, DOMINIO
 } from "./comun.js";
 import { conectarMandos, pintarMandos } from "./mandos.js";
 import { LISTAS } from "./listas.js";
@@ -51,7 +51,7 @@ async function pintar() {
   $("pausa").disabled = !dominio || !activo;
   $("pausa").checked = !!pausa;
   $("elegir").disabled = !dominio || !activo || !!pausa || !!cerrada;
-  pintarOcultos(activo && dominio ? (ocultos[dominio] || []).length : 0, dominio);
+  pintarOcultos(activo && dominio ? cuantosOcultos(ocultos[dominio]) : 0, dominio);
   pintarConfiables(pref.confiables.length);
   $("nota").textContent = L.t("panel.nota", { fecha: new Date(LISTAS.fecha + "T12:00").toLocaleDateString(L.idioma, { day: "numeric", month: "short", year: "numeric" }) });
 
@@ -67,9 +67,12 @@ async function pintar() {
   if ($("parte").textContent !== parte) $("parte").textContent = parte;
 }
 
-// Los cambios se ven al recargar: se ofrece hacerlo desde aquí.
+// Los cambios se ven al recargar: se ofrece hacerlo desde aquí, en el lugar de
+// la nota, para que la ventana no crezca.
 async function ofrecerRecarga() {
-  $("recargar").hidden = !(await pestana()).dominio;
+  const { dominio } = await pestana();
+  $("recargar").hidden = !dominio;
+  $("nota").hidden = !!dominio;
 }
 async function recargar() {
   await chrome.tabs.reload((await pestana()).id);

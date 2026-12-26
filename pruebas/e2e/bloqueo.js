@@ -8,10 +8,9 @@
 //
 //   node pruebas/e2e/bloqueo.js
 "use strict";
-const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, marcador, copiaDePrueba, servidor, abrirNavegador } = require("./ayuda.js");
+const { marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador } = require("./ayuda.js");
 
 const { comprobar, cerrar } = marcador();
 const DE_FABRICA = ["anuncios", "emergentes", "peligrosos", "rastreadores", "regionales"];
@@ -81,8 +80,7 @@ WEBS["marco.test"] = `<iframe src="http://propio.test/"></iframe>`;
   }
 
   // ===================================================== con listas de prueba
-  const ext = copiaDePrueba(["<all_urls>"]);
-  execFileSync("python3", ["-I", path.join(RAIZ, "herramientas", "convertir.py"), ext, "--listas", path.join(RAIZ, "pruebas", "listas")], { stdio: ["ignore", "ignore", "inherit"] });
+  const ext = conListasDePrueba(copiaDePrueba(["<all_urls>"]));
   const { ctx, base } = await abrirNavegador(ext, web.puerto);
   try {
     const panel = await ctx.newPage();

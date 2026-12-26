@@ -710,6 +710,9 @@
 
   // ---------------------------------------- pista al pasar sobre un enlace
   let pista = null, enlacePista = null;
+  // Cada lectura del correo hace la lista de nuevo: la pista solo se quita si
+  // ahora diría otra cosa.
+  const mismoRiesgo = (x, y) => !!x && !!y && x.sev === y.sev && JSON.stringify(x.hallazgos[0]) === JSON.stringify(y.hallazgos[0]);
   function ocultarPista() {
     enlacePista = null;
     if (pista) pista.host.remove();
@@ -724,7 +727,12 @@
       h("strong", { text: L.motivo(x.hallazgos[0]).titulo }), L.t(frena ? "pista.frena" : "pista.mira"));
     pista.raiz.replaceChildren(caja);
     raizDoc.append(pista.host);
-    const r = a.getBoundingClientRect(), c = caja.getBoundingClientRect();
+    colocarPista();
+  }
+  // Junto a su enlace, también si la página se desplaza bajo el puntero.
+  function colocarPista() {
+    const caja = pista.raiz.firstElementChild, r = enlacePista.getBoundingClientRect(), c = caja.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || !r.width) return ocultarPista();
     const izq = Math.max(8, Math.min(r.left, innerWidth - c.width - 8));
     const arriba = r.bottom + c.height + 12 > innerHeight ? Math.max(8, r.top - c.height - 8) : r.bottom + 8;
     caja.style.left = izq + "px";
@@ -733,7 +741,7 @@
   const enlaceDe = (e) => (activo && e.target instanceof Element ? e.target.closest("a[data-centinela-riesgo]") : null);
   document.addEventListener("mouseover", (e) => { const a = enlaceDe(e); if (a) mostrarPista(a); else if (enlacePista) ocultarPista(); }, true);
   document.addEventListener("focusin", (e) => { const a = enlaceDe(e); if (a) mostrarPista(a); else if (enlacePista) ocultarPista(); }, true);
-  document.addEventListener("scroll", () => { if (enlacePista) ocultarPista(); }, true);
+  document.addEventListener("scroll", () => { if (enlacePista) colocarPista(); }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && enlacePista) ocultarPista(); }, true);
 
   // ------------------------------------------------------------ ciclo
@@ -758,7 +766,7 @@
       if (m.remitente.correo) previos.push(m.remitente.correo);
     }
     for (const a of anteriores.keys()) if (!riesgoDe.has(a)) marcar(a, null);
-    if (enlacePista && riesgoDe.get(enlacePista) !== anteriores.get(enlacePista)) ocultarPista();
+    if (enlacePista && !mismoRiesgo(riesgoDe.get(enlacePista), anteriores.get(enlacePista))) ocultarPista();
     if (altoAbierto && (!activo || !visible(altoAbierto.enlace) || altoAbierto.enlace.getAttribute("href") !== altoAbierto.href)) cerrarAlto();
     try { pintarFlotante(flotantes); } catch (err) { depurar(err); }
     if (DEMO) document.dispatchEvent(new CustomEvent("centinela-listo"));

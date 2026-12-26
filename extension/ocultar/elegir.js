@@ -7,7 +7,7 @@
   "use strict";
   if (globalThis.CentinelaElegir || !document.body) return;   // ya está abierto
   globalThis.CentinelaElegir = true;
-  const X = globalThis.CentinelaTextos, P = globalThis.CentinelaDibujos;
+  const X = globalThis.CentinelaTextos, P = globalThis.CentinelaDibujos, poner = globalThis.CentinelaPoner;
   const SITIO = location.hostname.replace(/^www\./, "").replace(/\.$/, "");   // como en panel.js
   const POR_SITIO = 60;   // como MAX_OCULTOS_POR_SITIO en comun.js
   let L = X.crear(X.resolver("auto"));
@@ -65,7 +65,37 @@
     }
     return e;
   }
-  let fase = "apuntar", elegido = null, menores = [], conParecidos = false, puestos = [];
+  // ¿Dejó la web sujeta la página al sacar un aviso por encima? Ver poner.js.
+  function ataduras() {
+    const html = getComputedStyle(document.documentElement), body = getComputedStyle(document.body);
+    const larga = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) > innerHeight + 40;
+    return [
+      larga && /hidden|clip/.test(html.overflowY + body.overflowY) && "@desplazar",
+      larga && body.position === "fixed" && "@colocar",
+      (html.pointerEvents === "none" || body.pointerEvents === "none") && "@pulsar"
+    ].filter(Boolean);
+  }
+  const fijo = (e) => getComputedStyle(e).position === "fixed";
+  const flota = (e) => !e.checkVisibility() || fijo(e) || e.matches("dialog:modal") || (sinCuerpo(e) && [...e.children].every(flota));
+  const sinCuerpo = (e) => { const r = recuadro(e); return r.width < 1 || r.height < 1; };
+  const encima = (e) => { for (let n = e; elegible(n); n = n.parentElement) if (fijo(n) || n.matches("dialog:modal")) return true; return sinCuerpo(e) && flota(e); };
+  const tapa = (e) => { const r = recuadro(e); return fijo(e) && r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9; };
+  // Cuánto se lee en la página fuera de él: si no queda casi nada, él es la página.
+  const leido = new WeakMap(), leer = (e) => { if (!leido.has(e)) leido.set(e, e.innerText?.length || 0); return leido.get(e); };
+  const quedaPagina = (e) => leer(document.body) - leer(e) > 200;
+  // Si está en un aviso de los que tapan la página, se toma el aviso entero, con
+  // el velo que lo acompaña.
+  function aviso(e) {
+    let todo = e.closest("dialog:modal");
+    if (!todo) {
+      for (let n = e; elegible(n); n = n.parentElement) if (fijo(n)) todo = n;
+      if (!todo || !(ataduras().length || [...todo.parentElement.children].some(tapa))) return null;
+    }
+    while (elegible(todo.parentElement) && sinCuerpo(todo.parentElement) && flota(todo.parentElement)) todo = todo.parentElement;
+    return quedaPagina(todo) ? todo : null;
+  }
+  let fase = "apuntar", elegido = null, menores = [], conParecidos = false;
+  let puestos = [], ultimos = [], cerradas = [];   // reglas en vigor, las del último cambio y las ventanas que cerró
 
   // ------------------------------------------------------------- el mostrador
   const h = (etiqueta, props, ...hijos) => {
@@ -140,7 +170,7 @@
     if (fase === "apuntar") {
       piezas.push(h("p", { text: t("senalaD") }), h("div", { class: "botones" }, boton("cancelar", cerrar)));
     } else if (fase === "confirmar") {
-      const r = recuadro(elegido), grande = r.width * r.height > innerWidth * innerHeight * 0.6;
+      const r = recuadro(elegido), grande = encima(elegido) ? !quedaPagina(elegido) : r.width * r.height > innerWidth * innerHeight * 0.6;
       const otros = parecidos(elegido);
       piezas.push(
         h("p", { class: grande ? "ojo" : "", text: grande ? t("grande") : t("confirmaD", { sitio: SITIO }) }),
@@ -148,11 +178,12 @@
           otros && h("label", {}, h("input", { type: "checkbox", checked: conParecidos, onchange: (e) => { conParecidos = e.target.checked; alumbrar(); } }), t("parecidos", { n: otros.n })),
           h("div", { class: "botones" },
             boton("ocultar", ocultar, "prim"),
-            boton("mas", () => { menores.push(elegido); elegir(elegido.parentElement, menores); }, "", { disabled: !elegible(elegido.parentElement) }),
-            boton("menos", () => { const e = menores.pop(); elegir(e, menores); }, "", { disabled: !menores.length })),
+            boton("mas", mayor, "", { disabled: !elegible(elegido.parentElement) }),
+            boton("menos", menor, "", { disabled: !menores.length })),
           h("div", { class: "botones" }, boton("otro", apuntar, "enlace"), boton("cancelar", cerrar, "enlace"))));
     } else {
-      piezas.push(h("p", { text: fase === "fallo" ? t("fallo") : t("hechoD") }),
+      const suelta = ultimos.length > 1 || cerradas.length > 0;
+      piezas.push(h("p", { text: fase === "fallo" ? t("fallo") : suelta ? t("suelta") + " " + t("hechoD") : t("hechoD") }),
         h("div", { class: "botones" }, boton("listo", cerrar, "prim"), boton("seguir", apuntar), fase === "hecho" && boton("deshacer", deshacer, "enlace")));
     }
     const titulo = { apuntar: "senala", confirmar: "confirma", hecho: "hecho", fallo: "titulo" }[fase];
@@ -177,16 +208,39 @@
     while (luces.children.length > todos.length) luces.lastChild.remove();
     while (luces.children.length < todos.length) luces.append(h("div", { class: "luz" }));
     todos.forEach((e, i) => {
-      const r = recuadro(e), luz = luces.children[i];
+      const luz = luces.children[i];
+      let { left, top, right, bottom } = recuadro(aLaVista(e));
+      // Si se sale de la ventana, el borde de luz se ve por dentro.
+      if (right > 0 && bottom > 0 && left < innerWidth && top < innerHeight) {
+        left = Math.max(left, 5);
+        top = Math.max(top, 5);
+        right = Math.min(right, document.documentElement.clientWidth - 5);
+        bottom = Math.min(bottom, innerHeight - 5);
+      }
       luz.classList.toggle("una", i === 0);
-      luz.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+      luz.style.cssText = `left:${left}px;top:${top}px;width:${Math.max(0, right - left)}px;height:${Math.max(0, bottom - top)}px`;
     });
+  }
+  // De un envoltorio vacío, lo que flota dentro y no es el velo.
+  function aLaVista(e) {
+    if (!sinCuerpo(e)) return e;
+    const dentro = [...e.querySelectorAll("*")].filter((n) => !sinCuerpo(n) && fijo(n));
+    return dentro.find((n) => !tapa(n)) || dentro[0] || e;
   }
   const realumbrar = () => { cuadro ||= requestAnimationFrame(alumbrar); };
 
+  // Lo que hay bajo el puntero y, dentro de ello, lo más pequeño que se podría
+  // elegir en su lugar.
   function debajo(x, y) {
-    const e = document.elementsFromPoint(x, y).find((n) => n !== host);
-    return elegible(e) ? agrandar(e) : null;
+    let e = document.elementsFromPoint(x, y).find((n) => n !== host);
+    if (!elegible(e)) return { e: null, dentro: [] };
+    e = agrandar(e);
+    const todo = aviso(e), dentro = [];
+    for (; todo && e !== todo; e = agrandar(e.parentElement)) {
+      if (!todo.contains(e)) return { e: todo, dentro };
+      dentro.push(e);
+    }
+    return { e, dentro };
   }
   function elegir(e, antes = []) {
     if (!elegible(e)) return;
@@ -196,6 +250,8 @@
     fase = "confirmar";
     pintar();
   }
+  const mayor = () => { if (elegible(elegido.parentElement)) elegir(agrandar(elegido.parentElement), [...menores, elegido]); };
+  const menor = () => { if (menores.length) elegir(menores.at(-1), menores.slice(0, -1)); };
   function apuntar() {
     fase = "apuntar";
     elegido = null;
@@ -205,7 +261,7 @@
   }
 
   // ------------------------------------------------------ guardar y deshacer
-  const aplicar = () => oculta.replaceSync(puestos.map((s) => s + "{display:none!important}").join("\n"));
+  const aplicar = () => oculta.replaceSync(puestos.map((s) => poner.SOLTAR[s] || s + "{display:none!important}").join("\n"));
   async function anotar(cambiar) {
     const { ocultos } = await chrome.storage.local.get("ocultos");
     const todos = { ...(ocultos && typeof ocultos === "object" ? ocultos : {}) };
@@ -213,51 +269,65 @@
     if (!todos[SITIO].length) delete todos[SITIO];
     await chrome.storage.local.set({ ocultos: todos });
   }
-  let ultimo = null;
   async function ocultar() {
     const selector = (conParecidos && parecidos(elegido)?.selector) || camino(elegido);
-    ultimo = selector;
-    puestos.push(selector);
+    ultimos = [selector, ...(encima(elegido) ? ataduras() : [])];
+    puestos.push(...ultimos);
     aplicar();
+    cerradas = poner.cerrarOcultas();
+    colocar();
     try {
-      await anotar((lista) => [...lista.filter((s) => s !== selector), selector]);
+      await anotar((lista) => [...lista.filter((s) => !ultimos.includes(s)), ...ultimos]);
       fase = "hecho";
     } catch {
-      puestos.pop();
-      aplicar();
+      quitar();
       fase = "fallo";
     }
     pintar();
   }
-  async function deshacer() {
-    puestos = puestos.filter((s) => s !== ultimo);
+  function quitar() {
+    puestos = puestos.filter((s) => !ultimos.includes(s));
     aplicar();
-    try { await anotar((lista) => lista.filter((s) => s !== ultimo)); } catch { /* al recargar se verá como estaba */ }
+    for (const d of cerradas) if (d.isConnected && !d.open) d.showModal();
+    colocar();
+  }
+  async function deshacer() {
+    quitar();
+    try { await anotar((lista) => lista.filter((s) => !ultimos.includes(s))); } catch { /* al recargar se verá como estaba */ }
     apuntar();
   }
 
   // ------------------------------------------------------------------- manos
   capa.addEventListener("pointermove", (e) => {
     if (fase !== "apuntar") return;
-    const nuevo = debajo(e.clientX, e.clientY);
+    const nuevo = debajo(e.clientX, e.clientY).e;
     if (nuevo !== elegido) { elegido = nuevo; realumbrar(); }
   });
   capa.addEventListener("click", (e) => {
     if (!e.isTrusted || fase === "hecho" || fase === "fallo") return;
-    elegir(debajo(e.clientX, e.clientY));
+    const { e: nuevo, dentro } = debajo(e.clientX, e.clientY);
+    elegir(nuevo, dentro);
   });
   function tecla(e) {
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); cerrar(); return; }
     if (fase !== "confirmar" || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (e.key === "ArrowUp" && elegible(elegido.parentElement)) { menores.push(elegido); elegir(elegido.parentElement, menores); }
-    if (e.key === "ArrowDown" && menores.length) { const n = menores.pop(); elegir(n, menores); }
+    if (e.key === "ArrowUp") mayor(); else menor();
   }
   addEventListener("keydown", tecla, true);
   addEventListener("scroll", realumbrar, { capture: true, passive: true });
   addEventListener("resize", realumbrar, { passive: true });
+  // La web no se entera de lo que haces en la ficha: ni cierra sus menús por
+  // tus clics ni se lleva el foco de vuelta a su ventana.
+  for (const que of ["click", "contextmenu", "pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "mousemove", "keydown", "keyup"]) host.addEventListener(que, (e) => e.stopPropagation());
+  const callar = (e) => { if (e.target === host) e.stopImmediatePropagation(); };
+  for (const que of ["focus", "focusin"]) addEventListener(que, callar, true);
+  const vigia = new MutationObserver(() => colocar());
+  vigia.observe(document, { subtree: true, attributes: true, attributeFilter: ["open"] });
   function cerrar() {
+    vigia.disconnect();
+    for (const que of ["focus", "focusin"]) removeEventListener(que, callar, true);
     removeEventListener("keydown", tecla, true);
     removeEventListener("scroll", realumbrar, true);
     removeEventListener("resize", realumbrar);
@@ -269,10 +339,19 @@
   }
 
   // ------------------------------------------------------------------- abrir
+  // En la capa más alta del navegador, por encima de avisos y ventanas de la
+  // web. Con una ventana modal abierta solo responde lo que está dentro de ella:
+  // entonces se pone dentro.
+  function colocar() {
+    const modales = [...document.querySelectorAll("dialog:modal")];
+    const donde = modales.find((d) => d.contains(document.activeElement)) || modales.at(-1) || document.documentElement;
+    if (host.parentNode === donde) return;
+    donde.append(host);
+    try { host.showPopover(); } catch { /* queda por z-index */ }
+  }
+  host.setAttribute("popover", "manual");
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, oculta];
-  document.documentElement.append(host);
-  // En la capa más alta del navegador, por encima de avisos y ventanas de la web.
-  try { host.setAttribute("popover", "manual"); host.showPopover(); } catch { /* queda por z-index */ }
+  colocar();
   chrome.storage.local.get(["idioma", "ajustes"]).then((v) => {
     L = X.crear(X.resolver(v.idioma));
     const tema = v.ajustes?.tema;

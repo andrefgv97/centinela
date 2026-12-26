@@ -45,6 +45,13 @@ function copiaDePrueba(permisos = []) {
   return dir;
 }
 
+// Cambia en esa copia las listas de verdad por las de pruebas/listas, inventadas:
+// así se sabe qué tiene que pasar en cada web aunque las de verdad cambien.
+function conListasDePrueba(ext) {
+  execFileSync("python3", ["-I", path.join(RAIZ, "herramientas", "convertir.py"), ext, "--listas", path.join(RAIZ, "pruebas", "listas")], { stdio: ["ignore", "ignore", "inherit"] });
+  return ext;
+}
+
 // Un servidor para todas las webs. `responder(url, petición)` devuelve el HTML
 // de una página, un objeto { tipo, cuerpo, estado, cabeceras } o nada (404).
 // Con `{ cifrado: true }` atiende también por https, con un certificado hecho
@@ -129,10 +136,12 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
   if (!ventana) throw new Error("la ventana del icono no se abrió");
   const { sessionId } = await nav.send("Target.attachToTarget", { targetId: ventana.targetId, flatten: false });
   let n = 0;
-  const esperando = new Map();
+  const esperando = new Map(), errores = [];
   nav.on("Target.receivedMessageFromTarget", (e) => {
     if (e.sessionId !== sessionId) return;
     const m = JSON.parse(e.message), p = esperando.get(m.id);
+    if (m.method === "Runtime.exceptionThrown") errores.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errores.push(m.params.entry.text);
     if (!p) return;
     esperando.delete(m.id);
     if (m.error) p.no(new Error(m.error.message)); else p.si(m.result);
@@ -147,8 +156,11 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
     return r.result.value;
   };
+  await pedir("Runtime.enable");
+  await pedir("Log.enable");
   return {
     evaluar,
+    errores,
     // Un clic de ratón en el centro de un elemento, como lo daría una persona.
     async pulsar(selector) {
       const [x, y] = await evaluar((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, selector);
@@ -161,4 +173,4 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
   };
 }
 
-module.exports = { RAIZ, marcador, copiaDePrueba, servidor, abrirNavegador, PULSAR_ICONO, pulsarIcono };
+module.exports = { RAIZ, marcador, copiaDePrueba, conListasDePrueba, servidor, abrirNavegador, PULSAR_ICONO, pulsarIcono };
