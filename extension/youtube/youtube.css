@@ -17,6 +17,7 @@ ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]{dis
 ytd-rich-item-renderer:has(ytd-ad-slot-renderer){display:none!important}
 ytd-rich-section-renderer:has(ytd-statement-banner-renderer){display:none!important}
 ytd-reel-video-renderer:has(ytd-ad-slot-renderer){display:none!important}
+#shorts-inner-container > .ytd-shorts:has(ytd-ad-slot-renderer){display:none!important}
 .ytp-ad-overlay-container{display:none!important}
 .ytp-ad-image-overlay{display:none!important}
 .ytp-ad-message-container{display:none!important}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-titulo="mando.titulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centinela</title>
+<meta name="theme-color" content="#e9e0cf">
+<link rel="preload" href="fuentes/AtkinsonHyperlegibleNext.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fuentes/BigShouldersStencil.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="correo/paginas.css">
+<link rel="stylesheet" href="opciones.css">
+<script src="textos.js"></script>
+<script src="dibujos.js"></script>
+<script src="tema.js"></script>
+</head>
+<body class="pagina mando">
+<a class="boton lleno salto" href="#contenido" data-t="comun.saltar"></a>
+<header class="cabecera">
+  <div class="marca">
+    <span id="farol"></span>
+    <div><strong translate="no">Centinela</strong><span data-t="mando.titulo"></span></div>
+  </div>
+  <nav class="acciones" data-t-aria="comun.secciones">
+    <a class="boton" href="correo/demo.html" data-t="panel.practicar"></a>
+    <a class="boton" href="correo/analizar.html" data-t="panel.revisar"></a>
+    <button type="button" class="boton" id="ajustes" data-t="ajustes.titulo"></button>
+  </nav>
+</header>
+<main id="contenido">
+  <section class="portada">
+    <div class="titular">
+      <h1 id="titulo"></h1>
+      <p class="lema" id="lema"></p>
+      <p id="intro"></p>
+      <p class="chapa" id="fijar" data-t="mando.fijar" hidden></p>
+    </div>
+    <div class="garita">
+      <p class="dicho" id="parte" role="status"></p>
+      <span id="guardia"></span>
+    </div>
+  </section>
+
+  <section class="tablero" aria-labelledby="t-bloqueo">
+    <h2 id="t-bloqueo" data-t="panel.seccionBloqueo"></h2>
+    <label class="fila general">
+      <span><strong id="n-global" data-t="panel.bloqueo"></strong><small id="d-global" data-t="mando.globalD"></small></span>
+      <input type="checkbox" id="global" name="global" role="switch" class="interruptor" aria-labelledby="n-global" aria-describedby="d-global">
+    </label>
+    <div class="mandos">
+      <label class="fila">
+        <span><strong id="n-emergentes" data-t="mando.emergentes"></strong><small id="d-emergentes" data-t="mando.emergentesD"></small></span>
+        <input type="checkbox" id="emergentes" name="emergentes" role="switch" class="interruptor" aria-labelledby="n-emergentes" aria-describedby="d-emergentes">
+      </label>
+      <label class="fila">
+        <span><strong id="n-peligrosos" data-t="mando.peligrosos"></strong><small id="d-peligrosos" data-t="mando.peligrososD"></small></span>
+        <input type="checkbox" id="peligrosos" name="peligrosos" role="switch" class="interruptor" aria-labelledby="n-peligrosos" aria-describedby="d-peligrosos">
+      </label>
+      <label class="fila">
+        <span><strong id="n-ocultar" data-t="panel.ocultar"></strong><small id="d-ocultar" data-t="mando.ocultarD"></small><small class="pide" data-t="mando.permisoTodas"></small></span>
+        <input type="checkbox" id="ocultar" name="ocultar" role="switch" class="interruptor" aria-labelledby="n-ocultar" aria-describedby="d-ocultar">
+      </label>
+      <label class="fila">
+        <span><strong id="n-youtube" data-t="panel.youtube"></strong><small id="d-youtube" data-t="mando.youtubeD"></small><small class="pide" data-t="mando.permisoYoutube"></small></span>
+        <input type="checkbox" id="youtube" name="youtube" role="switch" class="interruptor" aria-labelledby="n-youtube" aria-describedby="d-youtube">
+      </label>
+      <label class="fila">
+        <span><strong id="n-cookies" data-t="panel.cookies"></strong><small id="d-cookies" data-t="mando.cookiesD"></small><small class="pide" data-t="mando.permisoTodas"></small></span>
+        <input type="checkbox" id="cookies" name="cookies" role="switch" class="interruptor" aria-labelledby="n-cookies" aria-describedby="d-cookies">
+      </label>
+      <label class="fila">
+        <span><strong id="n-enlaces" data-t="mando.enlaces"></strong><small id="d-enlaces" data-t="mando.enlacesD"></small><small class="pide" data-t="mando.permisoTodas"></small></span>
+        <input type="checkbox" id="enlaces" name="enlaces" role="switch" class="interruptor" aria-labelledby="n-enlaces" aria-describedby="d-enlaces">
+      </label>
+    </div>
+    <details>
+      <summary data-t="mando.porque"></summary>
+      <p data-t="mando.porqueD"></p>
+    </details>
+  </section>
+
+  <div class="hojas">
+    <section class="hoja" aria-labelledby="t-correo">
+      <div class="franja" aria-hidden="true"></div>
+      <h2 id="t-correo" data-t="panel.seccionCorreo"></h2>
+      <label class="fila">
+        <span><strong id="n-correo" data-t="panel.correo"></strong><small id="d-correo" data-t="panel.correoD"></small></span>
+        <input type="checkbox" id="correo" name="correo" role="switch" class="interruptor" aria-labelledby="n-correo" aria-describedby="d-correo">
+      </label>
+      <label class="fila">
+        <span><strong id="n-limpios" data-t="panel.limpios"></strong><small id="d-limpios" data-t="panel.limpiosD"></small></span>
+        <input type="checkbox" id="limpios" name="limpios" role="switch" class="interruptor" aria-labelledby="n-limpios" aria-describedby="d-limpios">
+      </label>
+      <h3 id="t-confiables" data-t="mando.confiables"></h3>
+      <div class="listado" id="confiables"></div>
+    </section>
+
+    <section class="hoja" aria-labelledby="t-pausas">
+      <div class="franja" aria-hidden="true"></div>
+      <h2 id="t-pausas" data-t="mando.pausas"></h2>
+      <p class="suave" data-t="mando.pausasD"></p>
+      <form id="pausar" class="alta" novalidate>
+        <label for="nueva" data-t="mando.pausaNueva"></label>
+        <input type="text" id="nueva" name="sitio" class="maquina" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="nueva-mal">
+        <button type="submit" class="boton" data-t="mando.pausar"></button>
+        <p class="mal menor" id="nueva-mal" role="alert"></p>
+      </form>
+      <div class="listado" id="pausas"></div>
+    </section>
+
+    <section class="hoja" aria-labelledby="t-ocultos">
+      <div class="franja" aria-hidden="true"></div>
+      <h2 id="t-ocultos" data-t="mando.ocultos"></h2>
+      <p class="suave" data-t="mando.ocultosD"></p>
+      <div class="listado" id="ocultos"></div>
+    </section>
+
+    <section class="hoja" aria-labelledby="t-listas">
+      <div class="franja" aria-hidden="true"></div>
+      <h2 id="t-listas" data-t="mando.listas"></h2>
+      <p id="edad"></p>
+      <p class="suave" data-t="mando.listasD"></p>
+      <table>
+        <thead><tr><th scope="col" data-t="mando.colLista"></th><th scope="col" class="cifra" data-t="mando.colReglas"></th><th scope="col" data-t="mando.colRevision"></th></tr></thead>
+        <tbody id="listas"></tbody>
+      </table>
+      <p class="version"><span id="version"></span> <a class="enlace" id="versiones" target="_blank" rel="noopener noreferrer" data-t="mando.versiones"></a></p>
+    </section>
+
+    <section class="hoja" aria-labelledby="t-copia">
+      <div class="franja" aria-hidden="true"></div>
+      <h2 id="t-copia" data-t="mando.copia"></h2>
+      <p class="suave" data-t="mando.copiaD"></p>
+      <div class="acciones">
+        <button type="button" class="boton lleno" id="guardar" data-t="mando.guardar"></button>
+        <input type="file" id="recuperar" class="solo-lector" accept="application/json,.json">
+        <label class="boton" for="recuperar" data-t="mando.recuperar"></label>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="opciones.js"></script>
+</body>
+</html>

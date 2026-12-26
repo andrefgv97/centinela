@@ -1,10 +1,11 @@
+// La ventana del icono: qué vigila Centinela, qué ha hecho en la página que
+// tienes delante y lo que se puede cambiar en ella.
 import {
-  bloqueoActivo, activarBloqueo, sitiosEnPausa, pausarSitio, sincronizar,
-  permisoCosmetico, pedirCosmetico, quitarCosmetico,
-  youtubeActivo, pedirYoutube, guardarYoutube,
-  correoActivo, pedirCorreo, guardarCorreo,
-  preferencias, guardarLimpios, vaciarConfiables
+  sitiosEnPausa, enPausa, pausarSitio, parteDePagina, preferencias, vaciarConfiables,
+  ocultosAMano, volverAMostrar, permisoDeSitio, pedirSitio, elegirEn, DOMINIO
 } from "./comun.js";
+import { conectarMandos, pintarMandos } from "./mandos.js";
+import { LISTAS } from "./listas.js";
 
 const T = globalThis.CentinelaTema, P = globalThis.CentinelaDibujos;
 const h = T.h, $ = (id) => document.getElementById(id);
@@ -21,89 +22,107 @@ function celebrar() {
   festejo = setTimeout(() => { festejo = 0; pintar(); }, 2400);
 }
 
-async function dominioActual() {
-  // activeTab da acceso a la URL de la pestaña solo al abrir este panel.
+// La pestaña que tienes delante. activeTab da acceso a su dirección solo al
+// abrir esta ventana.
+async function pestana() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  let dominio = null;
   try {
     const u = new URL(tab?.url ?? "");
-    if (u.protocol === "http:" || u.protocol === "https:") {
-      return u.hostname.replace(/^www\./, "");
-    }
+    if (u.protocol === "http:" || u.protocol === "https:") dominio = u.hostname.replace(/^www\./, "").replace(/\.$/, "");
   } catch { /* URL no válida */ }
-  return null;
+  return { id: tab?.id, dominio: dominio && DOMINIO.test(dominio) ? dominio : null };
 }
+// Lo que hizo en ella hasta ahora: se pregunta una vez, al abrir.
+const loHecho = pestana().then(({ id, dominio }) => (dominio ? parteDePagina(id) : null)).catch(() => null);
 
+let vuelta = 0;
 async function pintar() {
-  const L = T.L;
-  const activo = await bloqueoActivo();
-  $("global").checked = activo;
-  $("estado").textContent = L.t(activo ? "panel.bloqueoSi" : "panel.bloqueoNo");
+  const mia = ++vuelta, L = T.L;
+  const [estado, { dominio }, sitios, hecho, pref, ocultos] = await Promise.all([pintarMandos(), pestana(), sitiosEnPausa(), loHecho, preferencias(), ocultosAMano()]);
+  if (mia !== vuelta) return;   // otro repintado empezó después: vale el suyo
+  const activo = estado.global, pausa = dominio ? enPausa(dominio, sitios) : null, cerrada = activo && !pausa ? hecho?.cerrada : null;
 
-  const dominio = await dominioActual();
-  $("sitio").textContent = dominio ?? L.t("panel.pausaNo");
-  $("sitio").classList.toggle("maquina", !!dominio);
+  $("estado").textContent = !activo ? L.t("panel.bloqueoNo")
+    : !hecho || pausa ? L.t("panel.bloqueoSi")
+      : L.t(hecho.bloqueadas === 0 ? "panel.bloqueo0" : hecho.bloqueadas === 1 ? "panel.bloqueo1" : "panel.bloqueoN", { n: hecho.bloqueadas.toLocaleString(L.idioma) });
+  $("sitio").textContent = !dominio ? L.t("panel.pausaNo") : cerrada ? L.t("panel.pausaEntrar", { sitio: dominio }) : dominio;
+  $("sitio").classList.toggle("maquina", !!dominio && !cerrada);
   $("pausa").disabled = !dominio || !activo;
-  $("pausa").checked = !!dominio && (await sitiosEnPausa()).some((s) => s.dominio === dominio);
-
-  $("youtube").checked = await youtubeActivo();
-  $("youtube").disabled = !activo;
-  $("cosmetico").checked = await permisoCosmetico();
-
-  const correo = await correoActivo();
-  const pref = await preferencias();
-  $("correo").checked = correo;
-  $("limpios").checked = pref.limpios;
-  $("limpios").disabled = !correo;
+  $("pausa").checked = !!pausa;
+  $("elegir").disabled = !dominio || !activo || !!pausa || !!cerrada;
+  pintarOcultos(activo && dominio ? (ocultos[dominio] || []).length : 0, dominio);
   pintarConfiables(pref.confiables.length);
+  $("nota").textContent = L.t("panel.nota", { fecha: new Date(LISTAS.fecha + "T12:00").toLocaleDateString(L.idioma, { day: "numeric", month: "short", year: "numeric" }) });
 
   // La pausa es del bloqueo en este sitio: con el bloqueo apagado no cuenta.
-  const deGuardia = activo || correo, enPausa = activo && $("pausa").checked;
-  P.encender(guardia, !deGuardia ? "apagado" : enPausa ? "precaucion" : "sin-alertas");
-  if (!festejo) P.posar(guardia, !deGuardia ? "dormido" : enPausa ? "atento" : "guardia");
+  const deGuardia = activo || estado.correo, enPausaAqui = activo && !!pausa;
+  P.encender(guardia, !deGuardia ? "apagado" : cerrada ? "peligroso" : enPausaAqui ? "precaucion" : "sin-alertas");
+  if (!festejo) P.posar(guardia, !deGuardia ? "dormido" : cerrada ? "alto" : enPausaAqui ? "atento" : "guardia");
   // Su parte: qué vigila ahora mismo, en un solo renglón (la ventana del icono
   // no puede crecer). Solo se reescribe si cambia, para que los lectores de
   // pantalla no lo repitan.
-  const parte = L.t(enPausa ? "panel.partePausa" : activo && correo ? "panel.parteTodo" : activo ? "panel.parteBloqueo" : correo ? "panel.parteCorreo" : "panel.parteNada");
+  const parte = L.t(cerrada ? (cerrada === "peligrosos" ? "panel.partePeligro" : "panel.parteTrampa")
+    : enPausaAqui ? "panel.partePausa" : activo && estado.correo ? "panel.parteTodo" : activo ? "panel.parteBloqueo" : estado.correo ? "panel.parteCorreo" : "panel.parteNada");
   if ($("parte").textContent !== parte) $("parte").textContent = parte;
 }
 
-$("global").addEventListener("change", async (e) => {
-  await activarBloqueo(e.target.checked);
-  if (e.target.checked) celebrar();
+// Los cambios se ven al recargar: se ofrece hacerlo desde aquí.
+async function ofrecerRecarga() {
+  $("recargar").hidden = !(await pestana()).dominio;
+}
+async function recargar() {
+  await chrome.tabs.reload((await pestana()).id);
+  window.close();
+}
+$("recargar").addEventListener("click", recargar);
+
+conectarMandos(async (id, encendido, denegado, festejar) => {
+  if (denegado) T.avisar(T.L.t("panel.sinPermiso"));
+  else if (id !== "limpios") await ofrecerRecarga();
+  if (encendido && festejar) celebrar();
   await pintar();
 });
 
 $("pausa").addEventListener("change", async (e) => {
-  // Lo que pediste se lee antes de esperar nada: si otro repintado llega
-  // mientras tanto, devuelve el interruptor a como estaba y el clic se perdería.
+  // Se lee antes de esperar nada, por lo mismo que en mandos.js.
   const pausar = e.target.checked;
-  const dominio = await dominioActual();
-  if (dominio) await pausarSitio(dominio, pausar);
+  const { dominio } = await pestana();
+  if (dominio) {
+    const cerrada = (await loHecho)?.cerrada;
+    const donde = enPausa(dominio, await sitiosEnPausa());
+    await pausarSitio(pausar ? dominio : donde?.dominio ?? dominio, pausar);
+    if (pausar && cerrada) return recargar();   // era para entrar
+    await ofrecerRecarga();
+  }
   await pintar();
 });
 
-$("youtube").addEventListener("change", async (e) => {
-  const quiere = e.target.checked;
-  const concedido = quiere ? await pedirYoutube() : false;
-  await guardarYoutube(quiere && concedido);
-  await sincronizar();
-  if (quiere && concedido) celebrar();
-  await pintar();
+// «Ocultar algo de esta página»: para recordarlo hace falta el permiso de este
+// sitio. Con él, se abre el selector en la página y esta ventana se cierra.
+let abierta = null;
+pestana().then((p) => { abierta = p; });
+$("elegir").addEventListener("click", async () => {
+  if (!abierta?.dominio) return;
+  try {
+    if (!(await pedirSitio(abierta.dominio, abierta.id))) return T.avisar(T.L.t("panel.sinPermiso"));
+    await chrome.storage.local.remove("encender");
+    await elegirEn(abierta.id);
+    window.close();
+  } catch { T.avisar(T.L.t("panel.elegirNo")); }
 });
-
-$("correo").addEventListener("change", async (e) => {
-  const quiere = e.target.checked;
-  const concedido = quiere ? await pedirCorreo() : false;
-  await guardarCorreo(quiere && concedido);
-  await sincronizar();
-  if (quiere && concedido) celebrar();
-  await pintar();
-});
-
-$("limpios").addEventListener("change", async (e) => {
-  await guardarLimpios(e.target.checked);
-  await pintar();
-});
+function pintarOcultos(n, dominio) {
+  const L = T.L;
+  $("a-mano").hidden = n === 0;
+  $("a-mano").replaceChildren(...(n === 0 ? [] : [
+    h("span", { text: L.t(n === 1 ? "panel.ocultos1" : "panel.ocultosN", { n }) }),
+    h("button", { type: "button", class: "enlace bajo", id: "mostrar", text: L.t("panel.mostrar"), onclick: async () => {
+      await volverAMostrar(dominio);
+      await ofrecerRecarga();
+      await pintar();
+      $("elegir").focus();
+    } })]));
+}
 
 // La lista de remitentes de confianza. «Vaciar» la borra entera y no se puede
 // deshacer: antes pregunta, en el mismo renglón.
@@ -138,13 +157,6 @@ function pintarConfiables(n) {
   }
   $("fila-confiables").replaceChildren(...piezas);
 }
-
-$("cosmetico").addEventListener("change", async (e) => {
-  if (e.target.checked) await pedirCosmetico();
-  else await quitarCosmetico();
-  await sincronizar();
-  await pintar();
-});
 
 // Idioma, tema y fondo: el mismo diálogo de ajustes que en las páginas.
 $("ajustes").addEventListener("click", () => T.abrirAjustes());

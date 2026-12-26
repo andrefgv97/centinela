@@ -19,7 +19,10 @@
     <span id="guardia"></span>
     <div><h1 translate="no">Centinela</h1><p class="dicho" id="parte" role="status"></p></div>
   </div>
-  <button type="button" class="boton" id="ajustes" data-t="ajustes.titulo"></button>
+  <nav class="acciones" data-t-aria="comun.secciones">
+    <a class="boton" id="opciones" href="opciones.html" target="_blank" rel="noopener" data-t="panel.opciones"></a>
+    <button type="button" class="boton" id="ajustes" data-t="ajustes.titulo"></button>
+  </nav>
 </header>
 <main>
   <section class="hoja" aria-labelledby="t-bloqueo">
@@ -34,14 +37,21 @@
       <input type="checkbox" id="pausa" name="pausa" role="switch" class="interruptor" aria-labelledby="n-pausa" aria-describedby="sitio">
     </label>
     <label class="fila">
+      <span><strong id="n-ocultar" data-t="panel.ocultar"></strong><small id="d-ocultar" data-t="panel.ocultarD"></small></span>
+      <input type="checkbox" id="ocultar" name="ocultar" role="switch" class="interruptor" aria-labelledby="n-ocultar" aria-describedby="d-ocultar">
+    </label>
+    <label class="fila">
+      <span><strong id="n-cookies" data-t="panel.cookies"></strong><small id="d-cookies" data-t="panel.cookiesD"></small></span>
+      <input type="checkbox" id="cookies" name="cookies" role="switch" class="interruptor" aria-labelledby="n-cookies" aria-describedby="d-cookies">
+    </label>
+    <label class="fila">
       <span><strong id="n-youtube" data-t="panel.youtube"></strong><small id="d-youtube" data-t="panel.youtubeD"></small></span>
       <input type="checkbox" id="youtube" name="youtube" role="switch" class="interruptor" aria-labelledby="n-youtube" aria-describedby="d-youtube">
     </label>
-    <label class="fila">
-      <span><strong id="n-cosmetico" data-t="panel.huecos"></strong><small id="d-cosmetico" data-t="panel.huecosD"></small></span>
-      <input type="checkbox" id="cosmetico" name="cosmetico" role="switch" class="interruptor" aria-labelledby="n-cosmetico" aria-describedby="d-cosmetico">
-    </label>
-    <p class="menor suave al-pie" data-t="panel.nota1"></p>
+    <div class="accesos">
+      <button type="button" class="boton" id="elegir" data-t="panel.elegir"></button>
+      <p class="a-mano" id="a-mano" hidden></p>
+    </div>
   </section>
 
   <section class="hoja" aria-labelledby="t-correo">
@@ -63,7 +73,8 @@
   </section>
 </main>
 <footer>
-  <p class="menor suave" data-t="panel.nota2"></p>
+  <p class="menor suave" id="nota"></p>
+  <button type="button" class="enlace bajo menor" id="recargar" data-t="panel.recargar" hidden></button>
 </footer>
 <script type="module" src="panel.js"></script>
 </body>

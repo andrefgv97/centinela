@@ -18,8 +18,9 @@ body.panel { width: 716px; min-height: 0; padding: 6px 12px 10px; font-size: .93
 .panel .marca > div { display: grid; gap: 4px; padding-bottom: 12px; justify-items: start; }
 .panel .marca h1 { font-size: 2.125rem; letter-spacing: .07em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
 :root[data-tema="noche"] .panel .marca h1 { text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
-.panel .dicho { --pico: 46%; margin-left: 3px; max-width: 30rem; font-size: .9375rem; color: var(--tinta); }
-.panel #ajustes { align-self: flex-start; margin-top: 6px; }
+.panel .dicho { --pico: 46%; margin-left: 3px; max-width: 36rem; padding-block: 7px; font-size: .9375rem; line-height: 20px; color: var(--tinta); }
+/* Arriba a la derecha, sin quitarle renglón a lo que dice el centinela. */
+.panel .acciones { position: absolute; top: 6px; right: 0; }
 
 .panel main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .panel .hoja { display: flex; flex-direction: column; padding: 0 14px 6px; }
@@ -29,12 +30,13 @@ body.panel { width: 716px; min-height: 0; padding: 6px 12px 10px; font-size: .93
 div.fila { cursor: default; }
 .fila > span { display: flex; flex-direction: column; min-width: 0; }
 .fila strong { font-weight: 650; }
-.fila small { font-size: .8125rem; line-height: 1.35; color: var(--suave); }
+.fila small { font-size: .8125rem; line-height: 18px; color: var(--suave); }
 .fila:has(input:disabled) { cursor: not-allowed; }
 .fila:has(input:disabled) > span { opacity: .6; }
 .fila .pregunta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .fila .pregunta .boton { padding: .3rem .9rem; font-size: .875rem; }
-.panel .al-pie { margin-top: auto; padding: 10px 0 6px; border-top: 1px dashed var(--linea); }
 .accesos { display: grid; gap: 8px; margin-top: auto; padding: 10px 0 8px; border-top: 1px dashed var(--linea); }
 .accesos .boton { font-size: .9375rem; }
-.panel footer { padding: 8px 4px 0; }
+.a-mano { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: -4px; }
+.a-mano .enlace, .panel footer .enlace { font-size: .875rem; }
+.panel footer { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 32px; padding: 6px 4px 0; }
