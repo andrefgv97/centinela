@@ -1,11 +1,18 @@
 # Pasa las pruebas en cada propuesta de cambios y en cada cambio de main, en
 # Linux, Windows y Mac. Solo lee el repositorio: no publica ni modifica nada.
+# Si la propuesta lleva la etiqueta «firmas», el antivirus se prueba además con
+# las firmas oficiales de ClamAV. También se puede lanzar a mano, y elegirlo ahí.
 name: Pruebas
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      firmas:
+        description: Probar el antivirus con las firmas oficiales (descarga unos 113 MB por sistema)
+        type: boolean
 
 permissions:
   contents: read
@@ -23,6 +30,7 @@ env:
   ORIGEN: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
   # La versión 1.5.0, para probar que se actualiza desde ella sin perder nada.
   ANTERIOR: 21cdbf734037a115415e1b2d6bafd2771451f50e
+  CENTINELA_FIRMAS: ${{ (inputs.firmas || contains(github.event.pull_request.labels.*.name, 'firmas')) && '1' || '' }}
 
 jobs:
   codigo:

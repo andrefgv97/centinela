@@ -52,8 +52,7 @@ async function puesto(permisos, opciones = {}) {
   const { ctx, fondo, base } = await abrirNavegador(ext, web.puerto, { ...opciones, args: [PULSAR_ICONO] });
   await espera(500);
   await fondo.evaluate(() => chrome.storage.local.set({ idioma: "es" }));
-  // Si la extensión cierra la página, hay que esperar a que salga la de error:
-  // al cambiar de página, Chrome retira el permiso que da pulsar el icono.
+  // Las páginas que la extensión cierra no se abren: sale la de error de Chrome.
   const ir = async (url) => { const p = await ctx.newPage(); await p.goto(url).catch(() => hasta(() => p.url().startsWith("chrome-error:"))); await p.waitForTimeout(150); return p; };
   const icono = (p, url) => pulsarIcono(ctx, base, p, url);
   return {
@@ -94,10 +93,16 @@ async function ventana() {
   const abrir = async (p, url) => { const v = await n.icono(p, url); errores.push(v.errores); return v; };
   try {
     for (const [url, dicho] of [["blog.test", "2 peticiones bloqueadas en esta página"], ["uno.test", "1 petición bloqueada en esta página"], ["limpia.test", "Nada que bloquear en esta página"]]) {
-      const p = await n.ir(`http://${url}/`), v = await abrir(p), r = await ver(v, (x) => x.estado === dicho);
+      // Chrome empieza a contar al dar por abierta la página: en un equipo muy
+      // cargado se le escapa lo primero que bloqueó, y entonces se abre otra vez.
+      let r;
+      for (let i = 0; i < 3 && r?.estado !== dicho; i++) {
+        const p = await n.ir(`http://${url}/`), v = await abrir(p);
+        r = await ver(v);
+        await v.cerrar();
+        await p.close();
+      }
       comprobar(r.estado === dicho && r.sitio === url, `icono: en ${url} dice «${dicho}» (${r.estado})`);
-      await v.cerrar();
-      await p.close();
     }
 
     const p = await n.ir("http://www.blog.test/");
@@ -297,18 +302,23 @@ async function mando() {
     comprobar(/^centinela-\d{4}-\d\d-\d\d\.json$/.test(bajada.suggestedFilename()) && igual(c.pausas, ["banco.example", "xn--and-6ma2c.example"]) && c.peligrosos === false && c.emergentes === true && igual(c.confiables, ["ana@uno.example"]), "mando: guarda tus decisiones en un archivo");
     const q = vigilar(await bienvenida(m));
     await m.fondo.evaluate(() => chrome.storage.local.set({ ocultos: { "foro.example": [".mio"] }, correoConfiables: ["eva@tres.example"] }));
-    await q.setInputFiles("#recuperar", copia);
+    // Recupera un archivo y espera a lo que diga la página al terminar.
+    const recuperar = async (archivo, dicho) => {
+      await q.evaluate(() => { const a = document.querySelector(".aviso-breve"); if (a) a.textContent = ""; });
+      await q.setInputFiles("#recuperar", archivo);
+      return hasta(() => q.evaluate((t) => document.querySelector(".aviso-breve")?.textContent.startsWith(t), dicho));
+    };
+    await recuperar(copia, "Copia recuperada");
     const g = await m.guardado((x) => x.ajustes && x.correoConfiables?.length === 2 && x.ocultos?.["diario.example"]);
     comprobar(igual(g.ocultos, { "foro.example": [".mio", "#c"], "diario.example": [".a", ".b", "@desplazar"] }) && igual(g.correoConfiables, ["eva@tres.example", "ana@uno.example"]) && g.peligrosos === false && g.ajustes?.tema === "noche", "mando: en otro equipo se suma a lo que ya había, sin borrar nada");
     comprobar((await m.reglas((r) => r.pausas.length === 2)).pausas.length === 2 && !g.cookies && !g.enlaces, "mando: con los sitios en pausa, y sin encender lo que pide permiso");
     const mala = path.join(path.dirname(copia), "mala.json");
     fs.writeFileSync(mala, '{"centinela":"1.6.0","pausas":["a b","ok.example"],"ocultos":{"x.example":["a{}","@import url(x)",7],"../y":[".z"]},"confiables":["no"],"idioma":"fr"}');
-    await q.setInputFiles("#recuperar", mala);
+    await recuperar(mala, "Copia recuperada");
     const tres = (await m.reglas((r) => r.pausas.length === 3)).pausas.length === 3, h = await m.guardado();
     comprobar(tres && igual(h.ocultos, g.ocultos) && h.idioma === "es", "mando: de una copia estropeada solo toma lo que tiene buena forma");
     fs.writeFileSync(mala, "hola");
-    await q.setInputFiles("#recuperar", mala);
-    comprobar(await hasta(async () => /no es una copia|no parece|No pude/i.test(await q.locator("body").innerText())), "mando: y si no es una copia, lo dice");
+    comprobar(await recuperar(mala, "Ese archivo no es una copia"), "mando: y si no es una copia, lo dice");
 
     await p.goto("about:blank");
     await p.goto(n.base + "opciones.html");

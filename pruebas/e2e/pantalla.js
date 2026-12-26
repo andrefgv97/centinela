@@ -3,6 +3,8 @@
 // de las páginas. Lo usan permisos.js, actualizar.js y nativo.js.
 "use strict";
 const { execFile, spawn, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { promisify } = require("node:util");
 const { espera, hasta, copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO, pulsarIcono } = require("./ayuda.js");
@@ -25,16 +27,16 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
   const xvfb = spawn("Xvfb", ["-displayfd", "3", "-screen", "0", "1600x1200x24", "-nolisten", "tcp"], { stdio: ["ignore", "ignore", "ignore", "pipe"] });
   const DISPLAY = ":" + String(await new Promise((r) => xvfb.stdio[3].once("data", r))).trim();
   const web = await servidor((url) => `<!doctype html><html lang="es"><title>${url.hostname}</title><h1>${url.hostname}</h1><div class="promocion" style="width:300px;height:200px">Suscríbete</div><p>Una noticia</p>`);
-  let { ctx, fondo, base } = await abrirNavegador(carpeta ? null : copiaDePrueba(), web.puerto, {
-    perfil, headless: false, viewport: null, env: { ...process.env, DISPLAY }, args: [PULSAR_ICONO, "--window-size=1300,900", "--window-position=0,0"],
-  });
+  const enPantalla = { env: { ...process.env, DISPLAY } };
+  perfil ||= fs.mkdtempSync(path.join(os.tmpdir(), "centinela-perfil-"));
+  const abrir = (ext) => abrirNavegador(ext, web.puerto, { perfil, headless: false, viewport: null, ...enPantalla, args: [PULSAR_ICONO, "--window-size=1300,900", "--window-position=0,0"] });
+  let { ctx, fondo, base } = await abrir(carpeta ? null : copiaDePrueba());
   if (carpeta) ({ fondo, base } = await cargarDescomprimida(ctx, carpeta));
   await espera(900);
   await fondo.evaluate(() => chrome.storage.local.set({ idioma: "es" }));
   const page = await ctx.newPage();
   await page.goto("http://blog.com/");
   let foto = 0;
-  const enPantalla = { env: { ...process.env, DISPLAY } };
   const manos = (...ordenes) => ejecutar("python3", [RATON, ...ordenes], enPantalla);
   const centro = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(screenX + r.left + r.width / 2), Math.round(screenY + (outerHeight - innerHeight) + r.top + r.height / 2)]; };
   // Hace clic en un punto de la pantalla cuando ya no se mueve de sitio.
@@ -56,12 +58,13 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
     page, base, ctx, web,
     // Pulsa el icono y, en su ventana, lo que se diga. Devuelve la ventana.
     async pulsar(selector) {
-      const ventana = await pulsarIcono(ctx, base, page);
+      const ventana = await pulsarIcono(ctx, base, p.page);
       await apuntar(() => ventana.evaluar(centro, selector));
       return ventana;
     },
     async pulsarEn(pagina, selector) {
       await pagina.bringToFront();
+      await pagina.waitForLoadState();   // a medio cargar, un interruptor no responde
       await pagina.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), selector);
       await apuntar(() => pagina.evaluate(centro, selector));
     },
@@ -70,6 +73,21 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
     async cargar(otra) {
       ({ fondo, base: p.base } = await cargarDescomprimida(ctx, otra));
       await espera(900);
+    },
+    // Cierra el navegador y lo vuelve a abrir. Chrome olvida al cerrar las
+    // extensiones que carga un programa y recuerda las que cargas tú: de su
+    // apunte se borra esa marca, que es la única diferencia.
+    async reabrir() {
+      await ctx.close();
+      const ruta = path.join(perfil, "Default", "Preferences"), apunte = JSON.parse(fs.readFileSync(ruta, "utf8"));
+      apunte.extensions.settings[new URL(p.base).host].creation_flags &= ~(1 << 15);
+      apunte.extensions.ui = { ...apunte.extensions.ui, developer_mode: true };
+      fs.writeFileSync(ruta, JSON.stringify(apunte));
+      p.ctx = ({ ctx } = await abrir()).ctx;
+      fondo = await hasta(() => ctx.serviceWorkers().find((w) => w.url().startsWith(p.base)));
+      if (!fondo) throw new Error("al volver a abrir el navegador, la extensión no está");
+      p.page = await ctx.newPage();
+      await p.page.goto("http://blog.com/");
     },
     fondo: () => fondo,
     async teclas(...t) { await manos(...t); await espera(300); },

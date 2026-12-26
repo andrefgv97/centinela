@@ -74,6 +74,12 @@ const CASOS = {
     comprobar(await ventana.evaluar(() => ["global", "youtube", "ocultar", "correo"].every((id) => document.getElementById(id)?.checked)), "la ventana del icono enseña todo encendido");
     comprobar(ventana.errores.length === 0, "sin errores: " + (ventana.errores[0] || "ninguno"));
     await ventana.cerrar();
+
+    await p.reabrir();
+    const tras = await p.estado((x) => x.scripts === e.scripts && x.reglas.length === e.reglas.length);
+    comprobar(igual(tras, e) && igual(await p.fondo().evaluate(pausados), ["blog.com"]), "al cerrar el navegador y volver a abrirlo, todo sigue como estaba");
+    await espera(500);
+    comprobar(!p.ctx.pages().some((x) => x.url().startsWith(p.base)), "y tampoco entonces se abre ninguna página");
   },
   async "recién instalada"(p) {
     await p.cargar(copiaDePrueba());

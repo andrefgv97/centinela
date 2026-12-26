@@ -5,15 +5,20 @@
 //   node pruebas/e2e/nativo.js CARPETA_DEL_PAQUETE
 //
 // CARPETA_DEL_PAQUETE es el ZIP ya descomprimido. Todo ocurre en una cuenta de
-// mentira en la carpeta temporal. No descarga firmas: comprueba que sin ellas no
-// se da un archivo por bueno. En Linux contesta también a la pregunta de Chrome
-// (hace falta lo mismo que para permisos.js); en Mac ese permiso va puesto. El
-// conector se niega a trabajar como root.
+// mentira en la carpeta temporal. En Linux contesta también a la pregunta de
+// Chrome (hace falta lo mismo que para permisos.js); en Mac ese permiso va
+// puesto. El conector se niega a trabajar como root.
+//
+// Lo normal es no descargar firmas: se comprueba que sin ellas no se da ningún
+// archivo por bueno. Con CENTINELA_FIRMAS=1 se piden las oficiales de ClamAV,
+// como haría cualquiera con «Actualizar firmas» (unos 113 MB), y se analiza con
+// ellas. Úsalo de vez en cuando: ese servidor limita a quien descarga de más.
 "use strict";
 const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const { espera, hasta, marcador, copiaDePrueba, servidor, abrirNavegador, cargarDescomprimida, PULSAR_ICONO } = require("./ayuda.js");
 const { exigirPantalla, puesto } = require("./pantalla.js");
+const zip = require("../zip.js");
 
 const MAC = process.platform === "darwin";
 const paquete = process.argv[2] && path.resolve(process.argv[2]);
@@ -70,8 +75,8 @@ const { comprobar, cerrar } = marcador();
     pulsar = (s) => p.pulsarEn(page, s);
   }
   try {
-    const dice = async (id, texto) => {
-      try { await page.waitForFunction(([i, t]) => document.querySelector(i)?.textContent.includes(t), [id, texto], { timeout: 25000 }); return true; } catch { return false; }
+    const dice = async (id, texto, ms = 25000) => {
+      try { await page.waitForFunction(([i, t]) => document.querySelector(i)?.textContent.includes(t), [id, texto], { timeout: ms }); return true; } catch { return false; }
     };
     const permiso = () => p.fondo().evaluate(() => chrome.permissions.contains({ permissions: ["nativeMessaging"] }));
     await page.goto(p.base + "correo/analizar.html");
@@ -96,12 +101,31 @@ const { comprobar, cerrar } = marcador();
     await instalador();
     await pulsar("#ver-motor");
     comprobar(await dice("#motor-estado", "Faltan las firmas"), "y al volver a vincularlo, responde otra vez");
+    if (process.env.CENTINELA_FIRMAS) {
+      await pulsar("#actualizar-motor");
+      const vigentes = await dice("#motor-estado", "Firmas vigentes", 11 * 60e3);
+      comprobar(vigentes, `«Actualizar firmas» trae las oficiales y el motor las da por buenas (${await page.textContent(vigentes ? "#motor-datos" : "#motor-estado")})`);
+      // La prueba EICAR es un texto inofensivo que todos los antivirus reconocen.
+      const EICAR = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$" + "EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
+      const analizar = async (name, datos) => {
+        await page.setInputFiles("#archivo", { name, mimeType: "application/octet-stream", buffer: Buffer.from(datos) });
+        await dice("#clam-estado", "sin iniciar");
+        await pulsar("#clam");
+      };
+      await analizar("nota.txt", "Ensayo el jueves a las ocho.\n");
+      comprobar(await dice("#clam-estado", "no informó de amenazas", 90e3), "con ellas, un archivo corriente pasa sin avisos");
+      await analizar("prueba.txt", EICAR);
+      comprobar(await dice("#clam-estado", "reconoció la prueba EICAR", 90e3), "y ClamAV reconoce la prueba EICAR");
+      // Centinela mira el primer nivel de un ZIP; ClamAV, también los de dentro.
+      await analizar("fotos.zip", zip([["mas-fotos.zip", zip([["prueba.txt", EICAR]])]]));
+      comprobar(await dice("#clam-estado", "reconoció la prueba EICAR", 90e3), "también dentro de un ZIP metido en otro ZIP");
+    }
     if (!MAC) {
       await page.click("#ayuda-motor summary");
       await pulsar("#revocar");
       comprobar(await hasta(async () => !(await permiso())), "«Retirar permiso local» lo devuelve");
       await pulsar("#ver-motor");
-      comprobar(await dice("#motor-estado", "Faltan las firmas"), "Chrome recuerda que ya lo habías aceptado");
+      comprobar(await dice("#motor-estado", process.env.CENTINELA_FIRMAS ? "Firmas vigentes" : "Faltan las firmas"), "Chrome recuerda que ya lo habías aceptado");
     }
   } finally { await p.cerrar(); }
   cerrar();

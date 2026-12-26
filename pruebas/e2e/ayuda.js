@@ -152,8 +152,12 @@ async function cargarDescomprimida(ctx, carpeta) {
 // navegador. Pide abrir el navegador con args: [PULSAR_ICONO].
 const PULSAR_ICONO = "--enable-unsafe-extension-debugging";
 async function pulsarIcono(ctx, base, page, url = page.url()) {
-  const nav = await ctx.browser().newBrowserCDPSession();
+  const nav = await ctx.browser().newBrowserCDPSession(), suya = await ctx.newCDPSession(page);
   await page.bringToFront();
+  // Playwright puede ver la página antes de que Chrome la dé por abierta, y al
+  // darla por abierta Chrome retira el permiso que da pulsar el icono: se espera.
+  await hasta(async () => { const { currentIndex, entries } = await suya.send("Page.getNavigationHistory"); return entries[currentIndex]?.url === url; });
+  await suya.detach();
   // Si la página está bloqueada, Playwright ve la de error; la pestaña conserva
   // la dirección que se quiso abrir, y es la que hay que pasar en `url`.
   const pestana = await hasta(async () => (await nav.send("Target.getTargets", { filter: [{ type: "tab" }] })).targetInfos.find((t) => t.url === url));
@@ -198,9 +202,18 @@ async function pulsarIcono(ctx, base, page, url = page.url()) {
     evaluar,
     errores,
     abierta,
-    // Un clic de ratón en el centro de un elemento, como lo daría una persona.
+    // Un clic de ratón en el centro de un elemento, como lo daría una persona:
+    // cuando ya no se mueve de sitio, está encendido y no tiene nada encima.
     async pulsar(selector) {
-      const [x, y] = await evaluar((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, selector);
+      const punto = await hasta(() => evaluar(async (s) => {
+        const e = document.querySelector(s), centro = () => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+        const antes = centro();
+        await new Promise((r) => setTimeout(r, 60));
+        const [x, y] = centro(), encima = document.elementFromPoint(x, y);
+        return !e.disabled && antes.join() === [x, y].join() && encima && (e.contains(encima) || encima.contains(e)) && [x, y];
+      }, selector));
+      if (!punto) throw new Error(`en la ventana del icono no se puede pulsar ${selector}`);
+      const [x, y] = punto;
       for (const type of ["mousePressed", "mouseReleased"]) await pedir("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
       await espera(250);
     },
