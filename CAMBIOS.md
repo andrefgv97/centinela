@@ -11,12 +11,12 @@ Bloquea más, molesta menos y se deja ajustar. Sigue sin telemetría y sin conec
 - **Seis listas en lugar de dos**, del 26 de diciembre de 2026: a EasyList y EasyPrivacy se suman EasyList Spanish, AdGuard español y portugués, las páginas peligrosas de uBlock Origin y los avisos de cookies de EasyList. Van dentro de la extensión y pasaron por la misma [auditoría](https://github.com/andrefgv97/centinela/blob/main/AUDITORIA.md).
 - **Ventanas emergentes y páginas trampa.** Centinela ya no deja que se abran las que solo traen publicidad, ni las páginas conocidas por estafas o programas dañinos.
 - **Ocultar anuncios** conoce ahora más de 11 000 webs una por una, además de los huecos de siempre.
-- **Quitar avisos de cookies** esconde los avisos que tapan la página. Nunca acepta nada en tu nombre.
+- **Ocultar avisos de cookies** quita de la vista los que tapan la página. Nunca acepta nada en tu nombre.
 - **Enlaces sin rastreo** quita `utm_source`, `fbclid`, `gclid` y parecidos de las direcciones que abres.
 - **Ocultar algo de esta página**: señalas lo que sobra, el centinela lo alumbra y no vuelve a salir. También quita los avisos que tapan la página y no te dejan bajar.
 - **Puesto de mando**, una página para ver y cambiar todo: qué se bloquea, sitios en pausa, lo que ocultaste, la edad de las listas y una copia de tus ajustes para otro equipo.
 - La ventana del icono dice **cuántas cosas bloqueó en la página** que estás viendo.
-- **YouTube reforzado**: Shorts, la espera antes del vídeo y los anuncios que se cuelan.
+- **YouTube reforzado**: Shorts, la espera antes del video y los anuncios que se cuelan.
 - Un paquete **para cualquier sistema, también Windows**, además de los de Mac y Linux con antivirus.
 
 ### Corregido

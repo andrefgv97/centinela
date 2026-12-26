@@ -1,7 +1,8 @@
 // Pregunta a Chrome qué expresiones regulares de las listas admite y anota las
 // que no en listas/regex-fuera.json, para que el conversor no las empaquete
 // (Chrome las ignoraría sin avisar). Hay que repetirlo al traer listas nuevas.
-// Uso: node herramientas/regex-chrome.js     (necesita Playwright con Chromium)
+// Uso: node herramientas/regex-chrome.js     (necesita Playwright con Chromium;
+// CENTINELA_CHROMIUM permite indicar otro ejecutable)
 "use strict";
 const { chromium } = require("playwright");
 const { execFileSync } = require("node:child_process");
@@ -21,7 +22,10 @@ const RAIZ = path.join(__dirname, ".."), FUERA = path.join(RAIZ, "listas", "rege
     fs.mkdirSync(ext);
     fs.writeFileSync(path.join(ext, "manifest.json"), JSON.stringify({ manifest_version: 3, name: "regex", version: "1", permissions: ["declarativeNetRequest"], background: { service_worker: "f.js" } }));
     fs.writeFileSync(path.join(ext, "f.js"), "");
-    const ctx = await chromium.launchPersistentContext(path.join(tmp, "perfil"), { headless: true, channel: "chromium", args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+    const ctx = await chromium.launchPersistentContext(path.join(tmp, "perfil"), {
+      headless: true, channel: "chromium", executablePath: process.env.CENTINELA_CHROMIUM || undefined,
+      args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
+    });
     const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
     const resultados = await sw.evaluate(async (xs) => {
       const r = [];

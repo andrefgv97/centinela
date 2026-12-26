@@ -66,6 +66,7 @@
 .hojas th { text-align: left; font-weight: 650; padding: .4rem .6rem .4rem 0; }
 .hojas td { padding: .45rem .6rem .45rem 0; border-top: 1px dashed var(--linea); }
 .hojas .cifra { text-align: right; font-variant-numeric: tabular-nums; }
+.hojas .cifra + * { padding-left: .6rem; }
 .hojas td:last-child { font-size: .8125rem; }
 .hojas .ojo { font-weight: 650; color: var(--rojo-letra); }
 .version { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-top: .5rem; }

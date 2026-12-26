@@ -27,16 +27,20 @@ case $sistema in
   *) programa=chrome ;;
 esac
 
-destino="$RUNNER_TEMP/navegador"
+# En Windows las rutas se escriben D:/así: las entienden Node y las órdenes de aquí.
+temporal=$RUNNER_TEMP
+! command -v cygpath > /dev/null || temporal=$(cygpath -m "$temporal")
+destino="$temporal/navegador"
 mkdir -p "$destino"
 npm install --no-save --no-audit --no-fund --ignore-scripts --prefix "$destino" playwright@1.63.0
 curl -sSf --retry 3 -o "$destino/chrome.zip" "$almacen/$version/$sistema/chrome-$sistema.zip"
 echo "$huella  $destino/chrome.zip" | if command -v sha256sum > /dev/null; then sha256sum -c -; else shasum -a 256 -c -; fi
-unzip -q "$destino/chrome.zip" -d "$destino"
+case $sistema in   # en Windows no hay unzip, pero su tar abre los ZIP
+  win64) "$SYSTEMROOT/System32/tar.exe" -xf "$destino/chrome.zip" -C "$destino" ;;
+  *) unzip -q "$destino/chrome.zip" -d "$destino" ;;
+esac
 # La pantalla virtual, con ratón y teclado, que usan permisos.js y compañía.
 [ "$sistema" != linux64 ] || sudo apt-get install -y -qq xvfb libxtst6 > /dev/null
 
-# En Windows, Node quiere la ruta a la manera de Windows.
-if command -v cygpath > /dev/null; then destino=$(cygpath -m "$destino"); fi
 echo "NODE_PATH=$destino/node_modules" >> "$GITHUB_ENV"
 echo "CENTINELA_CHROMIUM=$destino/chrome-$sistema/$programa" >> "$GITHUB_ENV"
