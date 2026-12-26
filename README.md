@@ -24,7 +24,7 @@ Descarga el ZIP que te toque de [la última versión](https://github.com/andrefg
 2. Abre `chrome://extensions` (o `edge://extensions`, `brave://extensions`…) y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige la carpeta `extension`. Se abre el puesto de mando, donde decides qué más encender.
 
-**Con antivirus, en Mac o Linux.** Abre **Iniciar Centinela** y elige tu navegador; en Linux, `"./Iniciar Centinela" chrome` en una terminal, sin sudo. Prepara el motor para tu usuario y te dice qué carpeta cargar en el paso 3. Los detalles, y cómo quitarlo, están en [su guía](antivirus/LEEME.md). El paquete de Mac lleva firma de desarrollo, sin notarizar por Apple.
+**Con antivirus, en Mac o Linux.** Abre **Iniciar Centinela** y elige tu navegador; en Linux, `"./Iniciar Centinela" chrome` en una terminal, sin sudo. Prepara el motor para tu usuario y te dice qué carpeta cargar en el paso 3. Los detalles, y cómo quitarlo, están en [su guía](antivirus/LEEME.md). El paquete de Mac no está notarizado por Apple: si el sistema no lo deja abrir, la guía dice qué hacer.
 
 **Si ya tenías Centinela**, repite los pasos con la versión nueva en otra carpeta. Desde la 1.5.0 ocupa el sitio de la anterior y conserva tus ajustes, permisos, sitios en pausa y remitentes de confianza. Las anteriores son otra extensión para el navegador: quítalas para no tener dos.
 
@@ -41,7 +41,7 @@ Pulsa el icono. Arriba está el centinela, un autómata de latón con un farol p
 - **Anuncios de YouTube** quita los de los videos, los Shorts y la portada.
 - **Ocultar algo de esta página**: señalas lo que sobra y no vuelve a salir. Si es un aviso que dejaba la página sin poder bajar, también la suelta. Se deshace desde el mismo icono.
 
-Ocultar anuncios, ocultar avisos de cookies y los enlaces sin rastreo necesitan permiso para todas las webs; YouTube y Correo seguro, solo para las suyas; ocultar algo de una página, solo para esa. Chrome lo anuncia como «leer y cambiar tus datos» porque no distingue para qué se usa. Centinela no lee lo que escribes ni envía nada.
+Ocultar anuncios, ocultar avisos de cookies y los enlaces sin rastreo necesitan permiso para todas las webs; YouTube y Correo seguro, solo para las suyas; ocultar algo de una página, solo para esa. Chrome lo anuncia como «leer y cambiar tus datos» porque no distingue para qué se usa. Centinela no guarda ni envía nada de lo que hay en las páginas.
 
 **Correo seguro**
 
@@ -206,9 +206,13 @@ Las de `pruebas/e2e/` cargan la extensión en un Chromium de verdad, con [Playwr
 | `navegador.js` | Correo seguro, el revisor y la práctica. `correo-local.js` repasa el aviso sin cargar la extensión |
 | `antivirus.js`, `nativo.js` | El antivirus: la página, y el paquete completo con su motor |
 
-En cada propuesta de cambios, [GitHub las pasa](.github/workflows/pruebas.yml) en Linux, Windows y Mac, también con el Chrome más antiguo que se admite, y construye y prueba los paquetes. La evaluación con correos históricos necesita datos que no se incluyen: está en [PRUEBAS-CORREO.md](PRUEBAS-CORREO.md).
+En cada propuesta de cambios, [GitHub las pasa](.github/workflows/pruebas.yml) en Linux, Windows y Mac, también con el Chrome más antiguo que se admite, y construye y prueba los paquetes. Si la propuesta lleva la etiqueta **firmas**, prueba además el antivirus con las firmas oficiales de ClamAV. La evaluación con correos históricos necesita datos que no se incluyen: está en [PRUEBAS-CORREO.md](PRUEBAS-CORREO.md).
 
-Cómo reconstruir los paquetes: [integrado/AVISOS.md](integrado/AVISOS.md). Qué cambió en cada versión: [CAMBIOS.md](CAMBIOS.md).
+Qué cambió en cada versión: [CAMBIOS.md](CAMBIOS.md). Cómo reconstruir los paquetes: [integrado/AVISOS.md](integrado/AVISOS.md). El de la extensión sola sale idéntico, byte a byte, así que cualquiera puede comprobar que la descarga es este código:
+
+```sh
+python3 integrado/distribuir.py salida --solo-extension   # su huella es la que se publica al lado del ZIP
+```
 
 ## Licencias
 

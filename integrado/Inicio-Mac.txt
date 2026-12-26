@@ -24,9 +24,19 @@ ClamAV 1.4.7 incluido · Apple Silicon e Intel · macOS 14.8 o posterior
 4. Elige un archivo y pulsa Analizar con ClamAV. El análisis es local.
    No abras un adjunto solo porque no haya alertas.
 
-Es una compilación privada con firma de desarrollo ad hoc. No tiene Developer ID
-ni notarización de Apple y no se ha ejecutado en macOS. Si macOS bloquea la app,
-no desactives sus protecciones. El navegador necesita el componente local.
+SI MACOS NO DEJA ABRIR LA APLICACIÓN
+
+Lleva una firma de desarrollo, sin la notarización de Apple, y macOS puede
+bloquearla la primera vez. Si la descargaste de la página de versiones de
+Centinela en GitHub, puedes permitir solo esta aplicación, sin desactivar ninguna
+protección:
+
+  a. Intenta abrir Iniciar Centinela y cierra el aviso.
+  b. Abre Configuración del Sistema → Privacidad y seguridad y baja al final.
+  c. Pulsa Abrir igualmente (o Abrir de todos modos) y, cuando vuelva a salir el
+     aviso, Abrir.
+
+Si la descargaste de otro sitio, no lo hagas.
 
 Consulta Guia-del-antivirus.md para comprobar los permisos y desvincular.
 Las licencias y el origen del motor aparecen en Licencias/AVISOS.md.

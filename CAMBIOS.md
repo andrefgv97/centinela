@@ -17,7 +17,8 @@ Bloquea más, molesta menos y se deja ajustar. Sigue sin telemetría y sin conec
 - **Puesto de mando**, una página para ver y cambiar todo: qué se bloquea, sitios en pausa, lo que ocultaste, la edad de las listas y una copia de tus ajustes para otro equipo.
 - La ventana del icono dice **cuántas cosas bloqueó en la página** que estás viendo.
 - **YouTube reforzado**: Shorts, la espera antes del video y los anuncios que se cuelan.
-- Un paquete **para cualquier sistema, también Windows**, además de los de Mac y Linux con antivirus.
+- Un paquete **para cualquier sistema, también Windows**, además de los de Mac y Linux con antivirus. El de Mac se probó en dos equipos de verdad, con Apple Silicon y con Intel.
+- **Puedes comprobar la descarga**: el ZIP de la extensión sale idéntico, con la misma huella, si lo construyes tú a partir del código.
 
 ### Corregido
 

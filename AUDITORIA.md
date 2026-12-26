@@ -1,27 +1,29 @@
 # Informe de auditoría
 
-Primera auditoría: 8 de diciembre de 2026 (v1.0.0). Revisión de correo y antivirus del 22 de diciembre de 2026 (v1.4.0).
+Última revisión: 26 de diciembre de 2026, para la versión 1.6.0. La primera es del 8 de diciembre de 2026 (1.0.0).
+
+**En pocas palabras.** Ni las listas ni el código envían nada a ninguna parte, ni descargan código. Las seis listas son texto, y de ellas solo salen reglas para bloquear, permitir u ocultar: lo que pide algo más se descarta al convertirlas y se cuenta en la sección 2. Las páginas y el fondo de la extensión no pueden conectarse a Internet, porque su propia política se lo prohíbe.
+
+Las secciones 1, 2, 3, 5 y 7 describen la versión actual. La 4 y la 6 guardan también las pruebas de las versiones anteriores, con las cifras de su momento.
 
 ## 1. Qué recursos externos se usan
 
-| Recurso | Origen | Tipo | Uso |
+### Dentro de la extensión
+
+| Recurso | Origen y revisión exacta | Qué es | Licencia |
 |---|---|---|---|
-| EasyList | github.com/easylist/easylist (rama `master`, archivos fuente unidos según `easylist.template`) | Texto con reglas, sin código | Bloqueo de anuncios |
-| EasyPrivacy | mismo repositorio, según `easyprivacy.template` | Texto con reglas, sin código | Bloqueo de rastreadores |
-| Atkinson Hyperlegible Next | github.com/google/fonts, `ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext[wght].ttf` | Tipografía (datos, sin código) | Texto de las páginas de la extensión |
-| Atkinson Hyperlegible Mono | mismo repositorio, `ofl/atkinsonhyperlegiblemono/AtkinsonHyperlegibleMono[wght].ttf` | Tipografía | Direcciones, nombres de archivo y huellas |
-| Big Shoulders Stencil | mismo repositorio, `ofl/bigshouldersstencil/BigShouldersStencil[opsz,wght].ttf` | Tipografía | Títulos y sellos |
-| Huellas de muestras | [ESET, revisión del 15 de diciembre de 2026](https://github.com/eset/malware-ioc/tree/b32ec0c4fba9c45421d72749fe09ae8b703d318f) | 6 162 SHA-256 distintos, BSD de dos cláusulas | Antivirus incluido |
-| ClamAV | [Motor externo opcional](https://docs.clamav.net/manual/Usage/Scanning.html) instalado por el usuario | Programa local con sus propias firmas | Segunda opinión bajo demanda |
+| EasyList | `easylist/easylist` · `a1cb67354c58` | Reglas contra anuncios | GPLv3 o CC BY-SA 3.0 |
+| EasyPrivacy | mismo repositorio y revisión | Reglas contra rastreadores | GPLv3 o CC BY-SA 3.0 |
+| EasyList Cookie List | mismo repositorio y revisión | Reglas para avisos de cookies | GPLv3 o CC BY-SA 3.0 |
+| EasyList Spanish | `easylist/easylistspanish` · `d8473abb445f` | Anuncios de webs en español | GPLv3 o CC BY-SA 3.0 |
+| AdGuard Spanish/Portuguese | `AdguardTeam/FiltersRegistry` · `8b5838e9d5d7` | Anuncios de webs en español y portugués | GPLv3 |
+| uBlock filters – Badware risks | `uBlockOrigin/uAssets` · `c8abbc6b4c1e` | Páginas peligrosas | GPLv3 |
+| Huellas de muestras | [ESET](https://github.com/eset/malware-ioc/tree/b32ec0c4fba9c45421d72749fe09ae8b703d318f), 15 de diciembre de 2026 | 6.162 huellas SHA-256 de programas maliciosos | BSD de dos cláusulas |
+| Atkinson Hyperlegible Next y Mono, Big Shoulders Stencil | `google/fonts` · `214da10a99e5` | Tipografías | SIL OFL 1.1 |
 
-Huellas SHA-256 de las copias auditadas de las listas (en `listas/SHA256SUMS`):
+Todo eso son datos. **El código de la extensión es propio**: no lleva ninguna biblioteca ni ningún trozo de otro bloqueador. uBlock Origin y AdGuard sirvieron de referencia para entender la sintaxis de sus listas y qué datos de YouTube son anuncios. La mascota, la señal de los iconos, las texturas y los sellos son dibujos propios hechos con código (`extension/dibujos.js`, tres SVG en `extension/imagenes/` y `herramientas/iconos.js`).
 
-```
-4450f4d51a7008cf6e4f2828d12723aa8635268aebc1779fd9340fb65b06e25d  easylist.txt     (82.049 líneas)
-8f6462c22a41f4ee7cf4e0a3621da449719aca6eb0344f903e8ba3fe92452527  easyprivacy.txt  (57.738 líneas)
-```
-
-Tipografías: descargadas de la revisión `214da10a99e5a6d390cb7465c4bd217f4d3f41ce` de google/fonts y guardadas sin modificar en `extension/fuentes/` (solo se les cambió el nombre de archivo), cada una con el texto de su licencia, la SIL Open Font License 1.1:
+La revisión completa y la huella SHA-256 de cada lista están en `listas/FUENTES.json`. Se traen con `herramientas/listas.py` en esa revisión, nunca «la última que haya», y cualquier cambio posterior en un archivo hace fallar las pruebas. Las huellas de las tipografías, que tampoco se tocaron:
 
 ```
 5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745  AtkinsonHyperlegibleNext.ttf
@@ -29,80 +31,143 @@ Tipografías: descargadas de la revisión `214da10a99e5a6d390cb7465c4bd217f4d3f4
 758ec880296a8bdaf736a31fc57e90fa16673d8c357efc3c36bdb6582d625f0a  BigShouldersStencil.ttf
 ```
 
-Una prueba (`pruebas/empaquetado.test.js`) comprueba estas huellas antes de cada release: si alguien cambia un archivo de tipografía, la publicación se detiene.
+### Solo en los paquetes con antivirus
 
-La extensión empaquetada no incluye código de terceros. El conector opcional invoca una instalación externa de ClamAV. uBlock Origin Lite solo sirvió de referencia conceptual (mismo enfoque: listas convertidas a `declarativeNetRequest`); no se copió nada de él. La revisión incluida no requiere bibliotecas externas. El conector usa la biblioteca estándar de Python. La mascota (el centinela, un autómata de latón con un farol por cabeza), la señal de alto de los iconos, la filigrana del fondo, la fibra del papel y la tinta de los sellos son dibujos propios, hechos con código: `extension/dibujos.js`, tres archivos SVG en `extension/imagenes/` que no cargan nada de fuera y `herramientas/iconos.js`, que dibuja los cuatro iconos.
+[ClamAV 1.4.7](https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.4.7), los programas oficiales para Linux y Mac, comprobados por su huella. El conector que los une al navegador es propio, en Go y sin más biblioteca que la del lenguaje. El detalle, la procedencia y las licencias están en `integrado/AVISOS.md`.
+
+### Solo para construir y probar
+
+No van en ningún paquete: Playwright 1.63.0 y dos Chrome for Testing de Google (159.0.8154.112 y 120.0.6099.109), en las pruebas; `apple-codesign` 0.29.0, para la firma de desarrollo del paquete de Mac; y `actions/upload-artifact`, de GitHub. Los navegadores y la herramienta de firma se comprueban por su huella, Playwright va en su versión exacta y sin sus scripts de instalación, y la acción, fijada a una revisión.
 
 ## 2. Auditoría de las listas
 
-Las listas son datos, no programas. En el navegador no pueden ejecutar nada por sí solas: el riesgo está en ciertas *opciones* de regla que, en otros bloqueadores, sí tienen efectos activos. Se buscaron todas:
+Una lista de filtros es texto y no puede ejecutar nada por sí sola. El riesgo está en ciertas reglas que otros bloqueadores sí obedecen: las que meten código en las webs, cambian lo que contestan o abren la mano en todas partes. `herramientas/auditar.py` las busca en las listas tal como vienen, sin pasar por el conversor:
 
-| Qué se buscó | EasyList | EasyPrivacy | Riesgo | Decisión |
-|---|---|---|---|---|
-| Scriptlets (`##+js`, `#$#`, `#%#`): inyectan JavaScript en páginas | 0 | 39 | Ejecución de código en webs | **Descartados todos** |
-| Redirecciones (`$redirect`, `$rewrite`) | 7 | 31 | Sustituyen recursos | **Descartadas** |
-| Cabeceras CSP (`$csp`) | 3 | 2 | Modifican la página | **Descartadas** |
-| `$removeparam`, `$replace`, `$header` | 0 | 0 | Modifican peticiones | No presentes; el conversor las rechaza igualmente |
-| Ventanas emergentes (`$popup`) | 2.701 | 0 | No representables en MV3 | Descartadas |
-| Excepciones de página completa (`@@…$document`, `$generichide`) | 727 | 0 | Desactivan todo el bloqueo en una web | **Descartadas** |
-| Excepciones globales (sin dominio) a dominios que la propia lista bloquea | 14 | 38 | Dejan pasar un rastreador en todas las webs | **Descartadas** (lista completa en `informe-conversion.json`) |
-| Direcciones URL de contacto/descarga en comentarios | 40 | 67 | Solo texto informativo | Ignoradas, no generan reglas |
+| Qué se buscó | EasyList | EasyPrivacy | EasyList Spanish | AdGuard ES/PT | uBlock | Cookies | Qué se hace |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Reglas en total | 85.589 | 57.225 | 2.658 | 6.135 | 4.750 | 25.491 | |
+| Scriptlets: ejecutan JavaScript en las webs | 0 | 46 | 0 | 626 | 23 | 1 | **Fuera todas** |
+| Filtros de HTML: reescriben la página | 0 | 1 | 0 | 5 | 1 | 0 | **Fuera todas** |
+| Cambian un recurso por otro (`$redirect`, `$rewrite`) | 8 | 31 | 0 | 76 | 1 | 0 | **Fuera todas** |
+| Cambian cabeceras (`$csp`, `$permissions`, `$referrerpolicy`) | 3 | 2 | 0 | 1 | 0 | 0 | **Fuera todas** |
+| Cambian peticiones o respuestas (`$replace`, `$jsonprune`, `$header`…) | 0 | 0 | 0 | 9 | 2 | 0 | **Fuera todas** |
+| Excepciones de página entera (`@@…$document`, `$elemhide`) | 4 | 0 | 0 | 3 | 2 | 0 | Solo dejan abrir la página o no ocultar en ella; el bloqueo sigue |
+| Excepciones de lo genérico (`$generichide`) | 167 | 0 | 2 | 73 | 0 | 2 | En esas webs solo se oculta lo suyo propio |
+| Ventanas emergentes (`$popup`) | 2.767 | 0 | 69 | 3 | 9 | 0 | Se bloquean si las abre otra web; no si escribes la dirección o llegas desde un buscador |
+| Cierran una página entera (`$document`) | 562 | 1 | 0 | 3 | 4.305 | 0 | Páginas trampa y peligrosas; se puede entrar pausando el sitio |
+| Llevan `javascript:` o `<script` | 7 | 0 | 0 | 1 | 0 | 0 | Es texto que se busca en la página; aquí nada lo ejecuta |
+| Direcciones en los comentarios | 40 | 67 | 1 | 780 | 1.400 | 18 | No generan reglas |
 
-**Resultado: no hay puertas traseras ni telemetría.** Las listas no contienen ningún mecanismo para enviar datos ni para descargar código.
+**Resultado: no hay puertas traseras ni telemetría.** Ninguna lista lleva nada que envíe datos o descargue código. Dos hallazgos que conviene conocer; no son maliciosos, pero van contra tu privacidad y aquí no se aplican:
 
-Hallazgos que conviene conocer (no son maliciosos, pero se eliminaron por ir contra el objetivo de privacidad):
+- **Dos scriptlets de EasyPrivacy apagan la señal de privacidad GPC** (`navigator.globalPrivacyControl = false`) en 58 webs, entre ellas Spotify, X, Uber y Vimeo. Evitan fallos en esas webs a cambio de tu privacidad.
+- **56 excepciones dejarían cargar en todas partes algo que las propias listas bloquean**, como `cdn.segment.com/analytics-next/`, `adobedtm.com/launch-` o `pubads.g.doubleclick.net/ssai/`. Se descartan todas y la lista completa está en `informe-conversion.json`. Si por eso falla alguna web, para eso está **Pausar en este sitio**. Solo se respeta una, revisada a mano: `||c.paypal.com/da/r/fb.js`, la comprobación contra fraude sin la que PayPal no deja pagar.
 
-- EasyPrivacy incluye 2 scriptlets que **desactivan la señal de privacidad GPC** (`navigator.globalPrivacyControl = false`) en 57 webs (Spotify, X/Twitter, Uber, Vimeo…). Sirven para evitar fallos en esas webs, pero reducen tu privacidad. Esta extensión no ejecuta scriptlets, así que no se aplican.
-- Hay excepciones globales que dejan cargar bibliotecas de analítica en todas partes (por ejemplo `cdn.segment.com/analytics-next/`, `adobedtm.com/launch-`, `ensighten.com`, `pubads.g.doubleclick.net/ssai/`). Se añadieron para evitar roturas. Aquí se descartaron: más privacidad a cambio de que alguna web concreta pueda fallar (para eso está "Pausar en este sitio").
-- Las excepciones que se mantienen (1.309) están limitadas a un sitio concreto, a recursos propios de la web o a dominios que la lista no bloquea (p. ej. captchas). Solo pueden *permitir* una petición, nunca enviar nada.
+### Qué sale de las listas
 
-Conversión resultante: 3.824 reglas de anuncios + 9.322 de rastreadores (las reglas de solo-dominio se agrupan, así que cubren unos 97.000 dominios), más 13.634 selectores CSS genéricos. Solo se generan acciones `block` y `allow`; el conversor no sabe producir redirecciones ni cambios de cabeceras.
+El conversor (`herramientas/convertir.py`) solo sabe escribir `block` y `allow`: no puede producir una redirección ni un cambio de cabeceras. Una opción que no conoce descarta la regla entera.
 
-### Tipografías (v1.3.0)
+| Conjunto | Reglas | Bloquean | Permiten | Viene |
+|---|---:|---:|---:|---|
+| Anuncios | 3.768 | 3.263 | 505 | Encendido |
+| Rastreadores | 9.373 | 8.559 | 814 | Encendido |
+| Webs en español y portugués | 1.702 | 1.208 | 494 | Encendido |
+| Ventanas emergentes y páginas trampa | 260 | 240 | 20 | Encendido |
+| Páginas peligrosas | 1.342 | 1.340 | 2 | Encendido |
+| Avisos de cookies | 1.790 | 1.369 | 421 | Apagado |
+
+Las que solo nombran un dominio se agrupan: esas reglas cubren más de 100.000. Las que permiten solo valen en una web concreta, para recursos de la propia web o para algo que las listas no bloquean, y nunca envían nada.
+
+De las reglas de aspecto solo sale CSS: 13.979 selectores que valen en todas las webs, 354 con alguna web exceptuada y reglas propias para 11.567 webs (15.275, 226 y 18.305 en los avisos de cookies). Casi todas son `display: none`; unas pocas recolocan la página con propiedades inofensivas, siempre `nombre: valor` y nunca con `url()`. Las que solo se reconocen por lo que dicen («Publicidad», «Patrocinado») se guardan como datos: una serie de pasos de búsqueda que interpreta `ocultar.js`, sin ejecutar nada de la lista.
+
+Hay dos conjuntos más, propios y escritos a mano: `youtube.json` (6 reglas `block`) y `enlaces.json` (7 reglas). Este es el único con `redirect`, y solo para abrir la misma dirección sin etiquetas de rastreo como `utm_source` o `fbclid`. Las pruebas comprueban que esas reglas no puedan hacer otra cosa que quitar parámetros.
+
+### Tipografías
 
 Una tipografía es un archivo de datos, pero la interpreta el navegador, así que se revisó igual que las listas:
 
-- Origen fijado: una revisión concreta del repositorio de Google Fonts, no la «última versión». Las huellas de arriba permiten comprobar que son esos archivos.
-- Contenido: las tres son TrueType variables con las tablas habituales de contornos, métricas y sustituciones (`glyf`, `gvar`, `cmap`, `GSUB`, `GPOS`, `name`…). No llevan tablas con otros formatos dentro (ni `SVG `, ni imágenes, ni `CFF`), ni firma, ni programas de ajuste propios: solo el `prep` estándar de 7 bytes.
-- Uso: solo las cargan las páginas de la propia extensión (`font-src 'self'`). **No se inyectan en Gmail ni en Outlook**: el aviso dentro del correo usa las letras del sistema, así que la web de correo no puede saber por ellas que Centinela está instalado.
-- Licencia: SIL Open Font License 1.1, que permite redistribuirlas dentro de un programa. El texto va junto a cada archivo.
+- Las tres son TrueType variables con las tablas habituales de contornos, métricas y sustituciones (`glyf`, `gvar`, `cmap`, `GSUB`, `GPOS`, `name`…). No llevan tablas con otros formatos dentro (ni `SVG `, ni imágenes, ni `CFF`), ni programas de ajuste propios: solo el `prep` estándar de 7 bytes.
+- Solo las cargan las páginas de la propia extensión (`font-src 'self'`). **No se ponen en Gmail ni en Outlook**: el aviso dentro del correo usa las letras del sistema, así que la web de correo no puede saber por ellas que Centinela está instalado.
 
 ## 3. Auditoría del código propio
 
-- Ninguna llamada de red: no hay `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` ni URLs remotas. Se comprueba con una búsqueda en todo `extension/` antes de cada release, y la misma búsqueda forma parte de las pruebas.
-- Sin `eval`, `new Function` ni código remoto. La política de seguridad del manifiesto lo prohíbe explícitamente (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`), así que aunque alguien añadiera una llamada de red, el navegador la bloquearía en las páginas de la extensión. Esas páginas no llevan código ni estilos en línea.
-- `declarativeNetRequest` hace que sea el navegador quien filtra: el módulo de bloqueo de red no inspecciona el contenido de las peticiones.
-- `activeTab` solo da acceso a la dirección de la pestaña actual cuando abres el panel, para el botón "Pausar en este sitio".
-- No hay permiso `tabs`, ni `history`, ni `cookies`, ni `webRequest`, ni `clipboardRead`.
-- Los permisos de sitios son todos opcionales y se piden al encender cada módulo: todos los sitios para "Ocultar huecos" (inyecta un archivo CSS, no JavaScript), YouTube para su módulo, y Gmail y Outlook web para Correo seguro.
-- El paquete lleva solo archivos que se pueden leer y revisar. Las versiones 1.0.0 y 1.1.0 llevaban además `_metadata/`: dos índices binarios de las reglas que Chrome genera él solo al cargar la extensión y que se colaron en el repositorio al probar la 1.0.0. Se quitaron en la 1.3.0. Al cargar la extensión, Chrome los crea de nuevo a partir de `reglas/*.json`, que es lo que se audita; se comprobó cargándola desde una carpeta limpia (los índices que generó eran idénticos, byte a byte, a los que había).
+### La red
 
-La extensión guarda preferencias y reglas en el navegador. La instalación opcional del conector guarda su configuración aparte.
+- **No hay ninguna llamada de red**: ni `fetch`, ni `XMLHttpRequest`, ni `WebSocket`, ni `sendBeacon`. Tampoco código remoto, `eval` ni `new Function`. Se busca en todo `extension/` en las pruebas y otra vez antes de publicar.
+- La política del manifiesto lo impide además en el fondo y en todas las páginas de la extensión (`default-src 'none'; connect-src 'none'; script-src 'self'…`): aunque alguien añadiera una llamada, el navegador la cortaría. Los scripts que corren dentro de una web no están bajo esa política; ahí la garantía es el propio código, que es corto y se puede leer.
+- Solo hay un enlace a Internet, el de la página de versiones en el puesto de mando, y se abre si lo pulsas tú. Está escrito en dos trozos para que la búsqueda anterior no lo tome por una llamada.
+- **Bloquea el navegador, no la extensión.** Con `declarativeNetRequest`, Centinela entrega sus reglas a Chrome y no ve las peticiones. Solo le pregunta cuántas bloqueó en la pestaña donde pulsas el icono.
+
+### Los permisos
+
+Al instalarla, Chrome avisa de una sola cosa: que puede bloquear contenido en cualquier página. Lo demás se pide cuando hace falta.
+
+| Permiso | Para qué | Cuándo |
+|---|---|---|
+| `declarativeNetRequest` | Que Chrome aplique las reglas de bloqueo | Siempre |
+| `storage` | Guardar tus preferencias en el navegador | Siempre |
+| `scripting` | Poner estilos y scripts en las webs que hayas permitido; sin ese otro permiso no hace nada | Siempre |
+| `activeTab` | Saber qué web tienes delante y cuánto se bloqueó en ella | Solo en la pestaña donde pulsas el icono |
+| Todas las webs | Ocultar anuncios, ocultar avisos de cookies y enlaces sin rastreo | Al encender el primero de los tres |
+| YouTube (3 dominios) | Su módulo | Al encenderlo |
+| Gmail y Outlook web (5 dominios) | Correo seguro | Al encenderlo |
+| Un solo sitio | Recordar lo que ocultaste en él | Al pulsar «Ocultar algo de esta página» |
+| `nativeMessaging` | Hablar con ClamAV en tu equipo | Al pulsar su botón en el revisor |
+
+Al apagar un módulo, Centinela devuelve a Chrome los permisos que ya no usa nada. No pide `tabs`, `history`, `cookies`, `webRequest` ni `clipboardRead`.
+
+### Lo que corre dentro de las webs
+
+El permiso para todas las webs es el más amplio: Chrome avisa de que permite leer y cambiar lo que hay en ellas. Esto es todo lo que Centinela pone en una web, y lo que mira:
+
+| Qué | Dónde | Qué mira |
+|---|---|---|
+| Hojas de estilo (`ocultar/*.css`) | Todas las webs, con «Ocultar anuncios» u «Ocultar avisos de cookies» | Nada: es CSS |
+| `ocultar.js`, `poner.js` y sus tablas de datos | Las mismas | El nombre del sitio y, si una regla busca un texto («Publicidad»), si está en la página |
+| `propios.js` y `poner.js` | Solo los sitios donde ocultaste algo | Tu lista de ese sitio |
+| `elegir.js` | Solo la pestaña donde lo pides | Lo que señalas. Guarda un selector CSS, nunca lo que pone |
+| `youtube.js` | YouTube | Los datos que recibe el reproductor |
+| `correo/*.js` | Gmail y Outlook web | El correo que tienes abierto |
+
+Menos `youtube.js`, todos corren aislados: la web no puede leer ni cambiar ese código. Ninguno guarda ni envía lo que hay en la página.
+
+Esos scripts solo pueden pedirle tres cosas al fondo, y este solo atiende a los de la propia extensión; una web no puede escribirle.
+
+- **Poner unas reglas de estilo** en la página que lo pide y en ninguna otra. Cada una tiene que ser un selector con propiedades sencillas, sin `url()` ni otras reglas dentro, y caben 4.000 como mucho. Van como «hoja del usuario», que la web no puede ver ni quitar; solo un instante, mientras la página se abre, están en una hoja corriente.
+- **Avisar de que se cerró el selector.** Si no ocultaste nada, el permiso de ese sitio se devuelve.
+- **Abrir el revisor de archivos**, que es una página de la extensión.
+
+### Lo que se guarda
 
 | Dato | Contenido |
 |---|---|
-| Reglas dinámicas del navegador | Si el bloqueo está activo y los sitios en pausa |
-| `youtube`, `correo` | Sí o no: si cada módulo está encendido |
-| `idioma` | `auto`, `es` o `en` |
-| `ajustes` | Tema, animaciones (fondo y centinela) sí o no y opacidad de los paneles |
+| `bloqueo`, `emergentes`, `peligrosos`, `ocultar`, `cookies`, `enlaces`, `youtube`, `correo` | Sí o no: lo que tienes encendido |
+| Reglas dinámicas del navegador | Los sitios en pausa |
+| `ocultos` | Cómo encontrar lo que ocultaste en cada sitio: selectores CSS, 60 por sitio como mucho |
+| `correoConfiables` | Las direcciones de correo en las que dijiste confiar, 500 como mucho |
 | `correoLimpios` | Sí o no: si se muestra la línea de «sin alertas» |
-| `correoConfiables` | Las direcciones de correo en las que dijiste confiar (500 como mucho) |
-| `localStorage` de las páginas de la extensión | Una copia del idioma y de los ajustes, para pintar a la primera sin parpadeo |
+| `idioma`, `ajustes` | Idioma, tema, animaciones y opacidad de los paneles |
+| `localStorage` de las páginas de la extensión | Una copia de esos dos, para pintar a la primera sin parpadeo |
 
-La lista de remitentes de confianza es el único dato personal que Centinela guarda. Se vacía desde el panel. La extensión no guarda el contenido de los correos ni de los adjuntos. Al pedir una revisión adicional, ClamAV puede usar archivos temporales locales. El botón «Copiar la huella» del revisor escribe en el portapapeles cuando lo pulsas; Centinela no lo lee en ningún caso.
+Los sitios en pausa, los que tienen algo oculto y los remitentes de confianza dicen algo de ti. Están solo en tu navegador, se ven en el puesto de mando y ahí mismo se borran uno por uno. No hay historial, ni cuentas, ni ningún identificador. Lo que pides mientras Chrome pregunta por un permiso se apunta solo en memoria, nunca en el disco.
 
-### Módulo de YouTube (v1.1.0)
+«Guardar una copia» crea un archivo con esas decisiones y lo deja en tu equipo. Al recuperarla, lo que no tiene la forma esperada se ignora, y nada que pida un permiso se enciende solo.
 
-- Es opcional y está apagado por defecto. Al activarlo, Chrome pide permiso solo para `youtube.com`, `youtube-nocookie.com` y `youtubekids.com`.
-- Es el único código de Centinela que se ejecuta en el contexto de una web: lo hace en el de la página de YouTube, porque necesita interceptar los datos del reproductor.
-- Lo que hace: envuelve `JSON.parse` y `Response.json` y vigila `ytInitialPlayerResponse` para borrar las claves `adPlacements`, `adSlots`, `playerAds` y `adBreakHeartbeatParams`, además de los Shorts marcados como anuncio. No lee, guarda ni envía nada. Tampoco usa `eval` ni hace peticiones de red.
-- Es código propio. Para saber qué claves borrar se consultaron como referencia las reglas públicas de YouTube de uBlock Origin (uAssets, `filters.txt` y `quick-fixes.txt`), que son texto. No se copió ningún código.
-- Se añadió el permiso `storage`, que no muestra aviso, para guardar las preferencias locales.
-- Reglas de red de YouTube (`reglas/youtube.json`, 6 reglas, solo `block`): `api/stats/ads`, `pagead/`, `ptracking` y `get_midroll_`.
+La extensión no guarda el contenido de los correos ni de los archivos que revisas. Si pides la segunda opinión de ClamAV, el motor puede usar archivos temporales en tu equipo mientras dura. El botón «Copiar la huella» escribe en el portapapeles cuando lo pulsas; Centinela no lo lee nunca.
 
-### Módulo Correo seguro (v1.2.0, rehecho en la v1.3.0)
+El paquete solo lleva archivos que se pueden leer. Las versiones 1.0.0 y 1.1.0 llevaban además `_metadata/`, dos índices de las reglas que Chrome genera al cargar la extensión y que se colaron en el repositorio. Se quitaron en la 1.3.0.
 
-- Es opcional y está apagado por defecto. Al activarlo, Chrome pide permiso solo para Gmail (`mail.google.com`) y Outlook web (`outlook.live.com`, `outlook.office.com`, `outlook.office365.com`, `outlook.cloud.microsoft`). Funciona aunque el bloqueo de anuncios esté apagado.
+### Módulo de YouTube
+
+- Es opcional y está apagado de fábrica. Al encenderlo, Chrome pide permiso solo para `youtube.com`, `youtube-nocookie.com` y `youtubekids.com`.
+- Es el único código de Centinela que corre en el entorno de la propia web, porque necesita estar delante de los datos del reproductor. Por eso YouTube podría notar que está ahí.
+- Envuelve `JSON.parse` y `Response.json`, también en los marcos vacíos que YouTube crea, y vigila `ytInitialPlayerResponse` para borrar cuatro claves (`adPlacements`, `adSlots`, `playerAds` y `adBreakHeartbeatParams`) y los Shorts marcados como anuncio.
+- Desde la 1.6.0 acorta la espera de 17 segundos que YouTube pone a quien bloquea anuncios. Y si un anuncio se cuela, lo silencia, pulsa «Omitir» y lo lleva al final. Si dura más de tres minutos no lo toca, porque podría ser parte del video.
+- No lee, guarda ni envía nada tuyo, y no hace peticiones. Es código propio: para saber qué claves borrar se consultaron las reglas públicas de YouTube de uBlock Origin, que son texto.
+
+### Módulo Correo seguro
+
+- Es opcional y está apagado de fábrica. Al encenderlo, Chrome pide permiso solo para Gmail (`mail.google.com`) y Outlook web (`outlook.live.com`, `outlook.office.com`, `outlook.office365.com`, `outlook.cloud.microsoft`). Funciona aunque el bloqueo de anuncios esté apagado.
 - Se ejecuta en el entorno aislado de la extensión (no en el de la página), así que la web de correo no puede ver ni cambiar su código.
 - Lee solo lo que ya está en pantalla del correo abierto: remitente, destinatarios, asunto, texto, enlaces y **nombres** de adjuntos. No abre ni descarga adjuntos, no lee cabeceras y no envía nada. No guarda el contenido de los correos: el resultado vive en memoria mientras el mensaje está abierto.
 - Sin `eval`, sin `innerHTML` (todo el texto del correo se escribe con `textContent`) y sin peticiones de red. El aviso va en un Shadow DOM cerrado con una hoja de estilos construida, que funciona aunque la web tenga una política de seguridad estricta.
@@ -147,7 +212,6 @@ Errores de la demo corregidos en la v1.2.0 (cada uno tiene su prueba en `pruebas
 - Los clics en enlaces peligrosos se interceptan antes de que la página los vea (también con la rueda y con el teclado). Si un enlace aparece y se pulsa antes de que dé tiempo a revisarlo, el propio clic dispara la revisión.
 - El aviso no deja pasar al correo las teclas que pulsas dentro de él, para que no se disparen los atajos de Gmail.
 - La página de práctica usa este mismo código en un modo en el que ningún enlace se abre. Ese modo solo existe en las páginas de la propia extensión: un sitio web no puede encenderlo.
-- Para abrir el revisor de archivos, el aviso manda un mensaje al trabajador de fondo. Este solo atiende ese mensaje exacto, solo si viene de la propia extensión, y lo único que hace es abrir la página `correo/analizar.html`. La extensión no acepta mensajes de sitios web.
 
 **El revisor de archivos** (`extension/correo/archivo.js`).
 
@@ -172,11 +236,36 @@ Errores de la demo corregidos en la v1.2.0 (cada uno tiene su prueba en `pruebas
 - No frena un enlace abierto desde el menú del botón derecho ni arrastrado a otra pestaña.
 - La imitación de un conocido necesita con quién comparar. Si el impostor escribe el primer mensaje de una conversación y no está en tu lista de confianza, esa regla no puede saltar (las demás siguen).
 - Las estafas que usan la infraestructura real de una marca (una factura enviada desde su propio servicio, con un teléfono al que llamar) pasan las comprobaciones de dominio. Las atrapan, cuando lo hacen, las reglas de texto.
-- En un mensaje con más de 300 enlaces solo se revisan los 300 primeros.
+- En un mensaje con más de 300 enlaces solo se marcan de antemano los 300 primeros. Los demás se revisan al pulsarlos.
 
 ## 4. Pruebas realizadas
 
-En Chrome 158 (headless) con la extensión cargada:
+### Versión 1.6.0
+
+Se pasan en GitHub con cada cambio (`.github/workflows/pruebas.yml`) y se pueden repetir en cualquier equipo. El navegador es siempre uno completo, con la extensión cargada y sin salida a Internet; las webs son simuladas.
+
+| Qué se prueba | Dónde | Comprobaciones |
+|---|---|---:|
+| Bloqueo, ocultación, avisos de cookies, enlaces y selector | Chrome 159 en Linux, Windows y Mac; Chrome 120 en Linux | 65 |
+| YouTube | Las mismas | 15 |
+| Correo seguro, revisor, práctica y accesibilidad | Las mismas | 167 |
+| Ventana del icono y puesto de mando | Chrome 159 en Linux, Windows y Mac | 63 |
+| Permisos, contestando a la pregunta de Chrome con un ratón y un teclado del sistema | Linux | 24 |
+| Pasar de la 1.5.0 a la 1.6.0, y cerrar y volver a abrir el navegador | Linux | 16 |
+| Paquetes con antivirus: instalar, vincular, hablar con el motor y desvincular | Linux, macOS 26 (Apple Silicon) y macOS 15 (Intel) | 11 y 7 |
+| Eso mismo, con las firmas oficiales de ClamAV de ese día (base 28222) | Los mismos | 15 y 11 |
+
+Además, 113 pruebas de código en Node (también en Windows y Mac), 27 en Python y 15 en Go. Chrome aceptó las 16.445 reglas de fábrica sin saltarse ninguna. Con las firmas oficiales, un archivo corriente pasó sin avisos y ClamAV reconoció la prueba EICAR, suelta y dentro de un ZIP metido en otro.
+
+**Lo que no se ha probado:**
+
+- YouTube, Gmail y Outlook de verdad, ni otras webs reales con sus anuncios. El entorno de pruebas no puede abrirlas.
+- En Mac, el aviso que pone el sistema a un programa descargado sin notarizar. Y la pregunta de permiso de Chrome solo se contestó en Linux.
+- Programas maliciosos: con ClamAV solo se usó EICAR, un archivo de prueba inofensivo.
+
+### Versiones anteriores
+
+**1.0.0 y 1.1.0**, en Chrome 158 (headless) con la extensión cargada:
 
 - Las 13.146 reglas se aceptaron sin errores.
 - Bloqueados: `pagead2.googlesyndication.com`, `ad.doubleclick.net`, `sb.scorecardresearch.com`. Permitido: un dominio normal.
@@ -184,29 +273,29 @@ En Chrome 158 (headless) con la extensión cargada:
 - Las 13.634 reglas CSS son válidas y ocultan los elementos marcados; se desactivan al apagar el bloqueo.
 - Sin errores de JavaScript en el panel ni en el trabajador de fondo.
 
-Módulo de YouTube, sobre una página de prueba servida como `www.youtube.com` (la nube de pruebas no puede abrir YouTube real):
+El módulo de YouTube, sobre una página de prueba servida como `www.youtube.com`:
 
 - Con el módulo activo se borran los datos de anuncios de los datos incrustados, de `Response.json`, de `JSON.parse` y de las respuestas anidadas, y se quitan los Shorts publicitarios. Los datos del vídeo quedan intactos.
 - Los recuadros de anuncio se ocultan con CSS y el resto de la página no cambia.
 - Al pausar el sitio o apagar el bloqueo, el módulo deja de actuar. No hubo errores de JavaScript.
 
-Módulo Correo seguro (v1.3.0):
+**1.3.0**, Correo seguro:
 
 - `node --test pruebas/*.test.js`: 58 pruebas. Cubren el motor (27), el corpus de correos (4), el revisor de archivos (11), los textos en los dos idiomas (6), los correos de la práctica (4) y el empaquetado (6: ni red ni `eval`, permisos mínimos, páginas sin código en línea, recursos que existen, tipografías intactas). Se ejecutan también antes de cada release.
 - `node pruebas/e2e/navegador.js`: 140 comprobaciones en un Chromium real con la extensión cargada, sobre páginas servidas como `mail.google.com` y `outlook.live.com` con una política de seguridad estricta. El navegador de la prueba tiene la salida a Internet cortada, y la prueba comprueba además que ninguna página de la extensión pide nada de fuera. Cubre el aviso (veredicto, par Dice/Es, letras rodeadas, clic frenado con botón izquierdo, rueda y teclado, enlace recién llegado, enlace legítimo intacto, tema oscuro, conversación con un dominio parecido, confiar y dejar de confiar, línea discreta, Outlook con Safe Links), el alto con su barrera (también con movimiento reducido), el panel (cabe en la ventana del icono, que no puede pasar de 800 × 600, también en su caso más alto: con un sitio en pausa y la pregunta de vaciar a la vista), los ajustes, el revisor de archivos, una ronda completa de práctica en los dos idiomas, en escritorio y en celular, y los gestos del centinela en cada pantalla (incluido que se queda quieto al apagar las animaciones). Terminó sin errores ni avisos en la consola.
 - Rendimiento: un boletín de 64.000 caracteres con 300 enlaces se analiza en unos 25 ms en la máquina de pruebas; un correo corriente, en menos de 1 ms.
 
-### Correo seguro y antivirus en la v1.4.0
+**1.4.0**, correo y antivirus
 
-**Correo.** Se añadió la [comparación reproducible de dos colecciones históricas](PRUEBAS-CORREO.md). Sobre 8 157 mensajes distintos, el umbral «Sospechoso o Peligroso» detectó 3 153 de 4 897 fraudes y marcó 46 de 3 260 legítimos. Se revisaron las negaciones en español e inglés, el contexto de peticiones bancarias, las redirecciones, los dominios internacionales y las extensiones de archivos. Los mensajes y enlaces visibles se vuelven a comprobar cuando cambian. El enlace se revisa de nuevo al pulsar, aunque esté más allá de los primeros 300. Se retiran marcas y avisos al desactivar el módulo.
+*Correo.* Se añadió la [comparación reproducible de dos colecciones históricas](PRUEBAS-CORREO.md). Sobre 8 157 mensajes distintos, el umbral «Sospechoso o Peligroso» detectó 3 153 de 4 897 fraudes y marcó 46 de 3 260 legítimos. Se revisaron las negaciones en español e inglés, el contexto de peticiones bancarias, las redirecciones, los dominios internacionales y las extensiones de archivos. Los mensajes y enlaces visibles se vuelven a comprobar cuando cambian. El enlace se revisa de nuevo al pulsar, aunque esté más allá de los primeros 300. Se retiran marcas y avisos al desactivar el módulo.
 
-**Catálogo local.** El generador solo lee las listas llamadas samples.sha256 de la revisión fijada en herramientas/firmas.py. Se validaron 154 listas y se eliminaron duplicados. El resultado ordenado, con un salto de línea entre huellas y sin salto final, tiene SHA-256 2f8ecb78822bb652cd998da234b7b2544df478f8ed6113da6b895ee27da68063. Se comprueba la integridad antes de usarlo y en las pruebas. La licencia se conserva en extension/correo/ESET-LICENSE.txt. Para reproducir el catálogo se puede ejecutar python3 herramientas/firmas.py RUTA_DEL_CLON_LOCAL desde el repositorio. Para renovar la lista, revisa el origen, la licencia, el identificador de la nueva revisión y el resultado antes de actualizar las referencias de pruebas.
+*Catálogo local.* El generador solo lee las listas llamadas samples.sha256 de la revisión fijada en herramientas/firmas.py. Se validaron 154 listas y se eliminaron duplicados. El resultado ordenado, con un salto de línea entre huellas y sin salto final, tiene SHA-256 2f8ecb78822bb652cd998da234b7b2544df478f8ed6113da6b895ee27da68063. Se comprueba la integridad antes de usarlo y en las pruebas. La licencia se conserva en extension/correo/ESET-LICENSE.txt. Para reproducir el catálogo se puede ejecutar python3 herramientas/firmas.py RUTA_DEL_CLON_LOCAL desde el repositorio. Para renovar la lista, revisa el origen, la licencia, el identificador de la nueva revisión y el resultado antes de actualizar las referencias de pruebas.
 
-**Frontera con el equipo.** La revisión por firmas no necesita permisos nuevos. El permiso opcional nativeMessaging se pide solo desde el revisor, al pulsar el botón de ClamAV. La [mensajería nativa de Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) no queda limitada por la política de red de las páginas. Este código abre únicamente com.centinela.clamav. El instalador restringe el registro a un origen de extensión por navegador y lo comprueba también en el proceso. La confianza en la instalación local de Python y de ClamAV es necesaria.
+*Frontera con el equipo.* La revisión por firmas no necesita permisos nuevos. El permiso opcional nativeMessaging se pide solo desde el revisor, al pulsar el botón de ClamAV. La [mensajería nativa de Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) no queda limitada por la política de red de las páginas. Este código abre únicamente com.centinela.clamav. El instalador restringe el registro a un origen de extensión por navegador y lo comprueba también en el proceso. La confianza en la instalación local de Python y de ClamAV es necesaria.
 
 Se transmite un archivo elegido, en bloques de 192 KiB con acuse de recibo, sin ruta, nombre, mensaje de correo ni credenciales. El proceso comprueba los tamaños, el orden y la huella antes de invocar clamscan por entrada estándar con opciones fijas y sin intérprete de órdenes. ClamAV puede crear temporales en un directorio privado. El análisis tiene límites de tiempo, tamaño y recursión. Errores, cancelaciones, límites notificados y bases ausentes o antiguas generan una revisión incompleta. La página muestra los resultados como texto. Para actualizar firmas de ClamAV se usa [FreshClam](https://docs.clamav.net/manual/Usage/SignatureManagement.html) por separado.
 
-**Pruebas efectivamente realizadas en Linux.**
+*Pruebas efectivamente realizadas en Linux.*
 
 - Pasaron 93 pruebas de Node.js, incluida la comprobación histórica opcional, y 7 de Python. La prueba de motor utilizó ClamAV 1.4.6 con una base temporal de una firma EICAR, un control de texto y el marcador suelto y comprimido. Se verificó también la comunicación por tuberías desde JavaScript con el conector instalado para una cuenta temporal, una firma de control y un archivo en varios bloques. En esa prueba se simuló el dato de fecha de la base.
 - Pasaron 25 comprobaciones dinámicas en Chrome Headless Shell 151 con DOM de prueba de Gmail y Outlook. También se ejercitó el revisor real en los dos idiomas, con permisos y puerto nativo simulados, comprobando selección, sustitución, cancelación, alertas y ausencia del motor.
@@ -214,18 +303,26 @@ Se transmite un archivo elegido, en bloques de 192 KiB con acuse de recibo, sin 
 
 ## 5. Cómo repetir la auditoría
 
-Con las listas nuevas en `listas/`:
-
 ```sh
-grep -cE '#@?(\+js|\$#|%#)' listas/*.txt          # scriptlets (se descartan igual)
-grep -cE '\$.*(redirect|rewrite|csp|removeparam|replace|header)' listas/*.txt
-./construir.sh && cat informe-conversion.json      # qué se descartó y por qué
+python3 -I herramientas/listas.py --comprobar    # las listas son las de FUENTES.json, byte a byte
+python3 -I herramientas/auditar.py               # la tabla de la sección 2
+python3 -I herramientas/auditar.py scriptlets    # las líneas de una de sus filas
+node herramientas/regex-chrome.js                # pregunta a Chrome qué expresiones regulares admite
+./construir.sh && git status --short             # las reglas salen de esas listas: no debe cambiar nada
 grep -rnE 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|eval\(|new Function|importScripts|https?://[a-z0-9]' --include='*.js' --include='*.html' extension
-sha256sum extension/fuentes/*.ttf                  # deben coincidir con las de la sección 1
+sha256sum extension/fuentes/*.ttf                # las huellas de la sección 1
 node --test pruebas/*.test.js
 ```
 
-Lo esencial es que el conversor solo genera `block` y `allow`, así que una lista modificada podría como mucho bloquear o permitir peticiones de más, nunca enviar tus datos.
+La búsqueda con `grep` no debe encontrar nada.
+
+**Si las listas son nuevas** (`herramientas/listas.py` sin `--comprobar`, o la propuesta que abre **Renovar las listas**), conviene mirar esto antes de aceptarlas:
+
+1. Que en `extension/` solo cambien `reglas/`, `ocultar/` y `listas.js`. Si cambia otra cosa, no viene de las listas.
+2. El cambio en `informe-conversion.json`: qué se descartó, qué excepciones globales aparecieron y que las revisadas a mano sigan siendo las mismas.
+3. La tabla de `auditar.py`. Que crezca no es un problema, porque todo lo que pide de más se descarta, pero dice hacia dónde va la lista.
+
+Lo esencial: el conversor solo escribe `block`, `allow` y estilos con propiedades de una lista corta. Una lista manipulada podría, como mucho, bloquear, permitir u ocultar de más. No puede enviar tus datos ni ejecutar código.
 
 ## 6. Integración de ClamAV en la edición 1.5.0 · 22 de diciembre de 2026
 
@@ -235,7 +332,7 @@ Se mantiene la evaluación histórica de correo de 1.4.0. Los cambios de 1.5.0 a
 - El componente nativo procesa una solicitud por puerto. El protocolo 1 transmite los bytes en bloques de 192 KiB y coteja la huella completa. El protocolo 2 consulta el estado o solicita una actualización. Rechaza rutas, opciones del motor, direcciones de red y campos inesperados. La extensión conserva su política de contenido sin conexiones externas.
 - El motor se instala en la cuenta del usuario con comprobación de huellas. FreshClam utiliza una configuración privada. La conexión de actualización puede usar el proxy HTTPS del entorno. La base diaria debe tener como máximo siete días. Tras actualizar, el conector exige una prueba de lectura con el motor y guarda huellas locales de main, daily y bytecode. Una actualización de las bases no sustituye al motor.
 - Se probaron las bases oficiales main 63, daily 28219 y bytecode 339 en Linux x86_64 con ClamAV 1.4.7. Se verificaron la descarga inicial con FreshClam y la actualización del conjunto desde el conector. Pasaron el control inocuo y EICAR, directos y dentro de ZIP. También se verificaron la ausencia de bases, la detección de truncamiento, la exclusión mutua, la conservación de registros ajenos, la revocación, la reinstalación y el rechazo de orígenes distintos.
-- Las pruebas de Node con los CSV externos pasaron 97 casos, Go pasó 12 funciones de prueba con el detector de carreras y Python pasó 7 casos del conector legado. En Chrome Headless Shell 151 se probó el revisor ES/EN y se conectó a un host real mediante un adaptador de prueba para los permisos y el puerto. El entorno bloqueó el arranque del perfil completo de Chrome por la restricción de sockets. Falta probar la comunicación nativa propia del navegador y ejecutar la aplicación en macOS.
+- Las pruebas de Node con los CSV externos pasaron 97 casos, Go pasó 12 funciones de prueba con el detector de carreras y Python pasó 7 casos del conector legado. En Chrome Headless Shell 151 se probó el revisor ES/EN y se conectó a un host real mediante un adaptador de prueba para los permisos y el puerto. El entorno bloqueó el arranque del perfil completo de Chrome por la restricción de sockets. Quedó pendiente probar la comunicación nativa propia del navegador y ejecutar la aplicación en macOS: se hizo para la 1.6.0 (sección 7).
 - En la app universal se verifican las dos arquitecturas, las rutas de las bibliotecas, las huellas de los recursos y las páginas de código. La firma ad hoc no acredita al editor ni equivale a notarización. No se cambian las protecciones de macOS.
 
 ### Repetir el ensayo de instalación en Linux
@@ -250,8 +347,17 @@ Añade `--actualizar` para solicitar las bases oficiales a través de FreshClam 
 
 ~~~sh
 export HOME="/ruta/nueva/Perfil con espacios"
-export XDG_CONFIG_HOME="$HOME/.config"
-export CENTINELA_HOST="$XDG_CONFIG_HOME/Centinela/Integrado/1.5.0/centinela"
+export XDG_CONFIG_HOME="$HOME/.config" VERSION=$(python3 -I herramientas/version.py)
+export CENTINELA_HOST="$XDG_CONFIG_HOME/Centinela/Integrado/$VERSION/centinela"
 export CENTINELA_CHROMIUM="/ruta/a/chrome-headless-shell"
 node pruebas/e2e/integrado.js
 ~~~
+
+## 7. Paquetes, instalador y publicación en la 1.6.0
+
+- **La extensión se puede reconstruir y comparar.** `python3 integrado/distribuir.py salida --solo-extension` hace el ZIP **Extension** a partir de este repositorio, sin descargar nada, y su huella SHA-256 tiene que ser la publicada. Se comprobó construyéndolo en dos máquinas distintas. Si tu Python comprime de otra manera, la huella cambia: entonces hay que comparar el contenido.
+- **Motor y herramientas de construcción**: cada archivo se descarga de su página oficial y se compara con una huella fijada en el código antes de usarlo.
+- **Instalador.** El de la 1.5.0 se negaba a pasar a una versión nueva: tomaba por ajeno el registro que él mismo había dejado en el navegador. El de ahora solo tiene por suyo el que es, letra por letra, el que escribiría alguna de sus versiones. Ese lo sustituye y cualquier otro lo respeta. Se probó con el paquete publicado de la 1.5.0. Sigue negándose a funcionar como administrador, a propósito.
+- **Comunicación con el motor**, lo que quedó pendiente en la 1.5.0: probada en un navegador completo en Linux y en dos Mac, desde la extensión hasta ClamAV, con el registro que deja el instalador. También la descarga de las firmas oficiales.
+- **Flujos de GitHub.** `pruebas.yml` solo puede leer el repositorio. `listas.yml` se lanza a mano, abre una propuesta y no toca `main` ni publica. `release.yml` es el único que publica, y se lanza a mano o al subir una etiqueta. El código se descarga con `git`, sin acciones de terceros: la única que se usa es `actions/upload-artifact`, de GitHub, fijada a una revisión exacta.
+- **Límites.** El paquete de Mac lleva una firma de desarrollo, sin identidad ni notarización de Apple. En Windows no hay paquete con ClamAV: el revisor funciona con sus propias comprobaciones y las huellas de ESET.

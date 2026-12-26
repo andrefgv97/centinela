@@ -1,4 +1,4 @@
-# Antivirus local de Centinela 1.5.0
+# Antivirus local de Centinela
 
 ## La revisión incluida
 
@@ -13,15 +13,27 @@ Abre **Correo seguro → Revisar un archivo** y selecciona un adjunto descargado
 
 El ZIP para Mac o Linux incluye ClamAV 1.4.7 LTS, FreshClam y el componente local. Los navegadores Chromium requieren registrar el componente por usuario. Centinela prepara los tres en una sola activación. Solo instala en tu perfil y no reemplaza una instalación global existente. No requiere Python, Homebrew ni sudo. Elige Chrome, Microsoft Edge, Brave o Chromium instalado de forma nativa. Otros navegadores, perfiles empresariales y versiones aisladas como Snap o Flatpak pueden impedir el acceso.
 
+Para Windows no hay paquete con ClamAV. Ahí el revisor funciona con la revisión incluida, la del apartado anterior.
+
 ### Primera vez
 
 1. Descomprime el ZIP completo. En **macOS 14.8 o posterior** abre **Iniciar Centinela**, elige tu navegador y pulsa **Activar**. En **Linux x86_64** con glibc 2.34 o posterior y libgcc_s.so.1 ejecuta `"./Iniciar Centinela" chrome` desde la carpeta extraída. Puedes sustituir chrome por edge, brave o chromium.
-2. Desactiva la versión anterior si la usabas. El identificador de esta edición es estable y puede diferir del anterior. Los ajustes y remitentes de confianza no se transfieren automáticamente. No hace falta copiar ningún ID.
+2. Si ya tenías la 1.5.0 o una posterior, la nueva ocupa su sitio y conserva tus ajustes, permisos y firmas. Para el navegador, la 1.4.0 y las anteriores son otra extensión: quítalas de la lista para no tener dos.
 3. Abre la página de extensiones del navegador, por ejemplo `chrome://extensions`, `edge://extensions` o `brave://extensions`. Activa el modo de desarrollador, pulsa **Cargar descomprimida** y selecciona la carpeta **extension** señalada por el instalador. En Mac se abre Finder. El navegador necesita que esa carpeta permanezca en su sitio.
 4. En **Correo seguro → Revisar un archivo**, pulsa **Actualizar firmas** y concede el permiso de comunicación local si se solicita. FreshClam contacta con la infraestructura de ClamAV para descargar y comprobar las bases. El servidor recibe datos de conexión como la dirección IP. Nunca se le envía el archivo elegido. La primera descarga fue de unos 113 MB en las pruebas y puede variar. Mantén la pestaña abierta hasta ver **Firmas vigentes**.
 5. Elige un archivo y pulsa **Analizar con ClamAV**. El primer cotejo de Centinela sigue funcionando aunque todavía no se hayan descargado las firmas de ClamAV.
 
-Esta compilación de Mac tiene firma de desarrollo ad hoc, sin Developer ID ni notarización. macOS podría bloquear su apertura. No desactives las protecciones del sistema. El motor y el instalador se probaron en Linux. En Mac se verificaron las dos arquitecturas y las huellas, sin ejecutar la aplicación.
+### Si macOS no deja abrir la aplicación
+
+El paquete de Mac lleva una firma de desarrollo, sin la notarización de Apple, así que macOS puede bloquearlo la primera vez. Si lo descargaste de la [página de versiones de Centinela](https://github.com/andrefgv97/centinela/releases), puedes permitir solo esta aplicación, sin tocar las protecciones del sistema:
+
+1. Intenta abrir **Iniciar Centinela** y cierra el aviso.
+2. Abre **Configuración del Sistema → Privacidad y seguridad** y baja hasta el final.
+3. Junto al nombre de la aplicación, pulsa **Abrir igualmente** (en algunas versiones, **Abrir de todos modos**). Cuando vuelva a salir el aviso, pulsa **Abrir**.
+
+Es el [camino que indica Apple](https://support.apple.com/es-lamr/102445). Si la descargaste de otro sitio, no lo hagas.
+
+La 1.6.0 se probó en dos Mac, uno con Apple Silicon y macOS 26 y otro con Intel y macOS 15: la aplicación instala, el motor contesta desde la extensión, las firmas oficiales se descargan y ClamAV reconoce el archivo de prueba EICAR. No se probó el aviso que pone macOS a un programa recién descargado.
 
 ### Funcionamiento y límites
 

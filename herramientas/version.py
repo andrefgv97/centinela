@@ -27,7 +27,7 @@ DESCARGAS = """
 | Archivo | Para quién |
 | --- | --- |
 | `Centinela-{v}-Extension.zip` | Cualquier sistema: Windows, Mac, Linux o ChromeOS. Todo menos el antivirus ClamAV |
-| `Centinela-{v}-Mac-Universal.zip` | macOS 14.8 o posterior, con ClamAV. Lleva firma de desarrollo, sin notarizar: macOS puede bloquearla |
+| `Centinela-{v}-Mac-Universal.zip` | macOS 14.8 o posterior, con ClamAV. Sin notarizar por Apple: si macOS no la deja abrir, `LEEME.txt` dice qué hacer |
 | `Centinela-{v}-Linux-x64.zip` | Linux x86_64 con glibc 2.34 o posterior, con ClamAV |
 | `Centinela-{v}-Fuentes.zip` | El código, las listas y las fuentes de ClamAV |
 

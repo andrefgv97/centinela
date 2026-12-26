@@ -1,7 +1,8 @@
 // Centinela — oculta en cada web los anuncios que las listas señalan para ella.
 // Es opcional y corre aislado de la página: la web no puede ver ni cambiar este
-// código. Solo mira el nombre del sitio para saber qué reglas le tocan. No lee
-// lo que escribes, no guarda nada, no usa eval y no se conecta a ninguna parte.
+// código. Mira el nombre del sitio, para saber qué reglas le tocan, y si en la
+// página están los textos que buscan algunas. No guarda nada, no usa eval y no se
+// conecta a ninguna parte.
 //
 // Los datos (sitios.js y, si lo activas, cookies-sitios.js) salen de las listas
 // auditadas y son texto: selectores CSS y, para lo que solo se reconoce por lo
