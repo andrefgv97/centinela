@@ -11,7 +11,6 @@
 //   correoLimpios          avisar también de los correos sin alertas (sí/no)
 //   correoConfiables       direcciones de los remitentes en los que confías
 //   ajustes                tema, fondo animado y opacidad de las páginas
-//   encender               lo que acabas de pedir, mientras Chrome te pregunta
 // Nada de esto sale del navegador.
 import { EXCEPTO } from "./ocultar/excepciones.js";
 
@@ -52,25 +51,25 @@ const guardar = (cambios) => enTurno(() => almacen.set(cambios));
 // exige un gesto tuyo. En algunos sistemas la ventana del icono se cierra al
 // salir la pregunta de Chrome y se pierde quien esperaba la respuesta; por eso
 // lo que querías encender queda apuntado antes y, si dices que sí, lo termina
-// el fondo (fondo.js).
-const apuntar = (encargo) => almacen.set({ encender: { ...encargo, hora: Date.now() } });
-export function pedirPermiso(modulo) {
-  apuntar({ modulo });
-  return chrome.permissions.request(PERMISOS[modulo]);
+// el fondo (fondo.js). El apunte está solo en memoria, nunca en el disco: puede
+// llevar el nombre de un sitio al que al final le dices que no.
+const memoria = chrome.storage.session;
+export const olvidarEncargo = () => memoria.remove("encender");
+function pedir(encargo, permisos) {
+  memoria.set({ encender: { ...encargo, hora: Date.now() } });
+  return chrome.permissions.request(permisos).then(async (si) => { if (!si) await olvidarEncargo(); return si; });
 }
-export function pedirSitio(dominio, tabId) {
-  apuntar({ modulo: "elegir", dominio, tabId });
-  return chrome.permissions.request({ origins: deSitio(dominio) });
-}
+export const pedirPermiso = (modulo) => pedir({ modulo }, PERMISOS[modulo]);
+export const pedirSitio = (dominio, tabId) => pedir({ modulo: "elegir", dominio, tabId }, { origins: deSitio(dominio) });
 // Cumple el encargo pendiente, si el permiso ya está. Devuelve la pestaña en la
 // que hay que abrir el selector, cuando lo pendiente era eso.
 export async function cumplirEncargo() {
-  const e = await leer("encender");
+  const { encender: e } = await memoria.get("encender");
   if (!e || !(Date.now() - e.hora < 10 * 60e3)) return null;
   const sitio = e.modulo === "elegir";
   if (!sitio && !PERMISOS[e.modulo]) return null;
   if (!(await chrome.permissions.contains(sitio ? { origins: deSitio(e.dominio) } : PERMISOS[e.modulo]))) return null;
-  await almacen.remove("encender");
+  await olvidarEncargo();
   if (sitio) return e.tabId;
   await guardar({ [e.modulo]: true });
   return null;
@@ -103,6 +102,15 @@ export async function devolverPermisos() {
     await chrome.permissions.remove({ origins: sobran });
     if (perdidos.length) await chrome.permissions.request({ origins: perdidos });
   } catch { /* se quedan como estaban */ }
+}
+
+// Enciende o apaga un módulo. Con esto queda cumplido lo que hubiera pendiente:
+// si no, un permiso que dieras después para otra cosa lo volvería a encender.
+async function ponerModulo(modulo, activo) {
+  await guardar({ [modulo]: !!activo });
+  await olvidarEncargo();
+  if (!activo) await devolverPermisos();
+  await sincronizar();
 }
 
 // --- Interruptor general ---
@@ -177,33 +185,20 @@ export async function parteDePagina(tabId) {
 const permisoTotal = () => chrome.permissions.contains(ORIGENES_TODOS);
 export const moduloActivo = async (nombre) => (await leer(nombre)) === true && (await permisoTotal());
 
-export async function guardarModulo(nombre, activo) {
-  if (!EN_TODAS.includes(nombre)) return;
-  await guardar({ [nombre]: !!activo });
-  if (!activo) await devolverPermisos();
-  await sincronizar();
-}
+export const guardarModulo = async (nombre, activo) => { if (EN_TODAS.includes(nombre)) await ponerModulo(nombre, activo); };
 
 // --- YouTube ---
 export async function youtubeActivo() {
   return (await leer("youtube")) === true && (await chrome.permissions.contains(ORIGENES_YT));
 }
-export async function guardarYoutube(activo) {
-  await guardar({ youtube: !!activo });
-  if (!activo) await devolverPermisos();
-  await sincronizar();
-}
+export const guardarYoutube = (activo) => ponerModulo("youtube", activo);
 
 // --- Correo seguro (Gmail y Outlook web) ---
 // No depende del bloqueo de anuncios: protege aunque el bloqueo esté apagado.
 export async function correoActivo() {
   return (await leer("correo")) === true && (await chrome.permissions.contains(ORIGENES_CORREO));
 }
-export async function guardarCorreo(activo) {
-  await guardar({ correo: !!activo });
-  if (!activo) await devolverPermisos();
-  await sincronizar();
-}
+export const guardarCorreo = (activo) => ponerModulo("correo", activo);
 
 // Preferencias de Correo seguro y del idioma (las lee también correo.js).
 export async function preferencias() {

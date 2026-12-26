@@ -2,7 +2,7 @@
 // tienes delante y lo que se puede cambiar en ella.
 import {
   sitiosEnPausa, enPausa, pausarSitio, parteDePagina, preferencias, vaciarConfiables,
-  ocultosAMano, cuantosOcultos, volverAMostrar, pedirSitio, elegirEn, DOMINIO
+  ocultosAMano, cuantosOcultos, volverAMostrar, pedirSitio, olvidarEncargo, elegirEn, DOMINIO
 } from "./comun.js";
 import { conectarMandos, pintarMandos } from "./mandos.js";
 import { LISTAS } from "./listas.js";
@@ -109,10 +109,10 @@ $("elegir").addEventListener("click", async () => {
   if (!abierta?.dominio) return;
   try {
     if (!(await pedirSitio(abierta.dominio, abierta.id))) return T.avisar(T.L.t("panel.sinPermiso"));
-    await chrome.storage.local.remove("encender");
     await elegirEn(abierta.id);
+    await olvidarEncargo();
     window.close();
-  } catch { T.avisar(T.L.t("panel.elegirNo")); }
+  } catch { await olvidarEncargo(); T.avisar(T.L.t("panel.elegirNo")); }
 });
 function pintarOcultos(n, dominio) {
   const L = T.L;

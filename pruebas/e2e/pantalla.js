@@ -117,7 +117,7 @@ async function puesto(nombre, { capturas, carpeta, perfil } = {}) {
       const ruta = path.join(carpeta, `${path.basename(process.argv[1], ".js")}-${nombre}`);
       await manos(`foto:${ruta}.png`);
       const paginas = await Promise.all(ctx.pages().map((x) => x.evaluate(() => [location.href, document.visibilityState, document.hasFocus(), document.activeElement?.id]).catch((e) => e.message)));
-      fs.writeFileSync(`${ruta}.json`, JSON.stringify({ paginas, guardado: await fondo.evaluate(() => chrome.storage.local.get()), estado: await p.estado() }, null, 1));
+      fs.writeFileSync(`${ruta}.json`, JSON.stringify({ paginas, guardado: await fondo.evaluate(async () => [await chrome.storage.local.get(), await chrome.storage.session.get()]), estado: await p.estado() }, null, 1));
     },
     async cerrar() { await ctx.close(); await web.cerrar(); xvfb.kill(); },
   };

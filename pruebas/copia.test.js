@@ -6,16 +6,17 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 // Lo justo de Chrome: almacén, reglas dinámicas, permisos y scripts registrados.
-const almacen = {}, dinamicas = [], pedidos = [], registrados = new Map();
+const almacen = {}, memoria = {}, dinamicas = [], pedidos = [], registrados = new Map();
 const tiene = (id, si) => { if (registrados.has(id) !== si) throw new Error(`${id}: ${si ? "no está" : "ya está"} registrado`); };
-let concedidos = [], clic = true;
+let concedidos = [], clic = true, dices = true;
 const cubre = (ancho, o) => ancho === o || ancho === "<all_urls>" || (ancho.startsWith("*://*.") && ("." + o.replace(/^\*:\/\/(\*\.)?/, "")).endsWith(ancho.slice(5)));
+const zona = (datos) => ({
+  get: async (k) => { const claves = k == null ? Object.keys(datos) : [k].flat(); return structuredClone(Object.fromEntries(claves.filter((x) => x in datos).map((x) => [x, datos[x]]))); },
+  set: async (v) => { Object.assign(datos, structuredClone(v)); },
+  remove: async (k) => { delete datos[k]; },
+});
 globalThis.chrome = {
-  storage: { local: {
-    get: async (k) => { const claves = k == null ? Object.keys(almacen) : [k].flat(); return structuredClone(Object.fromEntries(claves.filter((x) => x in almacen).map((x) => [x, almacen[x]]))); },
-    set: async (v) => { Object.assign(almacen, structuredClone(v)); },
-    remove: async (k) => { delete almacen[k]; },
-  } },
+  storage: { local: zona(almacen), session: zona(memoria) },
   declarativeNetRequest: {
     getDynamicRules: async () => dinamicas,
     updateDynamicRules: async ({ addRules = [], removeRuleIds = [] }) => { for (const id of removeRuleIds) dinamicas.splice(dinamicas.findIndex((r) => r.id === id), 1); dinamicas.push(...addRules); },
@@ -32,7 +33,7 @@ globalThis.chrome = {
     getAll: async () => ({ origins: [...concedidos] }),
     // Como Chrome: quitar uno se lleva los más estrechos que caben en él.
     remove: async ({ origins }) => { concedidos = concedidos.filter((c) => !origins.some((o) => cubre(o, c))); return true; },
-    request: async ({ origins }) => { if (!clic) throw new Error("hace falta un gesto"); pedidos.push(origins); concedidos = [...new Set([...concedidos, ...origins])]; return true; },
+    request: async ({ origins }) => { if (!clic) throw new Error("hace falta un gesto"); if (!dices) return false; pedidos.push(origins); concedidos = [...new Set([...concedidos, ...origins])]; return true; },
   },
   runtime: { getManifest: () => ({ version: "1.6.0" }) },
 };
@@ -41,7 +42,12 @@ const locks = { request: (_, tarea) => (turno = turno.then(() => tarea(), () => 
 Object.defineProperty(globalThis, "navigator", { value: { locks, get userActivation() { return { isActive: clic }; } }, configurable: true });
 const comun = import("../extension/comun.js"), copia = import("../extension/copia.js");
 const YT = ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.youtubekids.com/*"];
-const limpiar = (v = {}, permisos = []) => { for (const k of Object.keys(almacen)) delete almacen[k]; Object.assign(almacen, v); registrados.clear(); dinamicas.length = 0; pedidos.length = 0; concedidos = permisos; clic = true; };
+const limpiar = (v = {}, permisos = [], encender) => {
+  for (const datos of [almacen, memoria]) for (const k of Object.keys(datos)) delete datos[k];
+  Object.assign(almacen, v);
+  if (encender) memoria.encender = encender;
+  registrados.clear(); dinamicas.length = 0; pedidos.length = 0; concedidos = permisos; clic = dices = true;
+};
 
 test("de lo oculto a mano solo se guarda lo que tiene forma de selector", async () => {
   const { depurarOcultos, cuantosOcultos, selectorSano } = await comun;
@@ -113,25 +119,34 @@ test("los permisos que ya no usa nada se devuelven, y solo esos", async () => {
 });
 
 test("lo que pediste se cumple cuando llega el permiso, una vez y si es reciente", async () => {
-  const { pedirPermiso, pedirSitio, cumplirEncargo } = await comun;
+  const { pedirPermiso, pedirSitio, cumplirEncargo, guardarModulo } = await comun;
   limpiar();
   await pedirPermiso("youtube");
   assert.equal(await cumplirEncargo(), null);
   assert.equal(almacen.youtube, true);
-  assert.equal(almacen.encender, undefined);
   await pedirSitio("a.com", 42);
   assert.equal(await cumplirEncargo(), 42, "la pestaña donde abrir el selector");
   assert.equal(await cumplirEncargo(), null);
   // Rechazado, viejo o raro: no se enciende nada.
-  limpiar({ encender: { modulo: "correo", hora: Date.now() } });
+  limpiar({}, [], { modulo: "correo", hora: Date.now() });
   assert.equal(await cumplirEncargo(), null);
-  assert.equal(almacen.correo, undefined);
-  limpiar({ encender: { modulo: "youtube", hora: Date.now() - 11 * 60e3 } }, YT);
+  limpiar({}, YT, { modulo: "youtube", hora: Date.now() - 11 * 60e3 });
   await cumplirEncargo();
-  assert.equal(almacen.youtube, undefined);
-  limpiar({ encender: { modulo: "bloqueo", hora: Date.now() } }, ["<all_urls>"]);
+  limpiar({}, ["<all_urls>"], { modulo: "bloqueo", hora: Date.now() });
   await cumplirEncargo();
-  assert.equal(almacen.bloqueo, undefined);
+  assert.deepEqual(almacen, {});
+  // El sitio al que dices que no se olvida, y nunca se escribe en el disco.
+  limpiar();
+  dices = false;
+  assert.equal(await pedirSitio("a.com", 42), false);
+  assert.deepEqual([almacen, memoria], [{}, {}]);
+  // Lo que apagas no lo vuelve a encender un permiso que des para otra cosa.
+  limpiar({ ocultar: true }, ["<all_urls>"]);
+  assert.equal(await pedirPermiso("cookies"), true, "ya lo tenía: Chrome no pregunta");
+  await guardarModulo("cookies", true);
+  await guardarModulo("cookies", false);
+  await cumplirEncargo();
+  assert.equal(almacen.cookies, false);
 });
 
 test("cambios a la vez: queda lo último que elegiste y no se pierde ninguno", async () => {
